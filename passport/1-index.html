@@ -1,0 +1,1749 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob:; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline' blob: 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' data: blob:; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#0f2a24">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="أولد وولف">
+<title>أولد وولف — مكان الشغل</title>
+<style>
+  :root{
+    --ink:#0f1f1c; --ink-soft:#4c655f; --line:#e3eae7; --line-2:#eef3f1; --bg:#f1f5f3;
+    --card:#fff; --brand:#0f5d4c; --brand-2:#0c2620; --brand-soft:#e9f4f0; --gold:#b98a2f;
+    --ok:#0d7a4d; --ok-bg:#e6f6ee; --warn:#8a5a06; --warn-bg:#fdf3e0; --bad:#9b2226; --bad-bg:#fdeaea;
+    --r:16px; --r-sm:12px; --shadow:0 1px 2px rgba(12,38,32,.05),0 14px 30px -24px rgba(12,38,32,.55);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-size:15px;line-height:1.55;-webkit-text-size-adjust:100%;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif}
+  .wrap{max-width:880px;margin:0 auto;padding:0 16px 108px}
+  header.top{background:linear-gradient(155deg,#0c2620 0%,#12594a 145%);color:#fff;padding:18px;margin:0 -16px 16px;border-radius:0 0 22px 22px;display:flex;align-items:center;gap:12px;box-shadow:0 18px 34px -30px rgba(12,38,32,.95)}
+  header.top h1{margin:0;font-size:19px;font-weight:700;letter-spacing:-.2px;flex:1}
+  header.top .sub{font-size:11.5px;color:#a6c7bd;font-weight:400;display:block;margin-top:3px;letter-spacing:.1px}
+  .iconbtn{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.18);color:#fff;padding:0 13px;height:36px;border-radius:11px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:14px;box-shadow:var(--shadow)}
+  .card h2{margin:0 0 4px;font-size:15.5px;font-weight:700;letter-spacing:-.1px}
+  .card h2 + .muted{margin:0 0 14px}
+  .btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:11px 16px;border-radius:var(--r-sm);border:1px solid transparent;background:var(--brand);color:#fff;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit;width:100%;text-align:center;box-shadow:0 10px 20px -16px rgba(15,93,76,.95);transition:background .15s,transform .1s}
+  .btn:active{transform:translateY(1px)}
+  .btn.ghost{background:#fff;color:var(--brand);border-color:var(--line);box-shadow:none}
+  .btn.sm{min-height:38px;font-size:13px;padding:6px 12px;width:auto;border-radius:10px}
+  .btn.danger{background:#fff;color:var(--bad);border-color:#f0cfcf;box-shadow:none}
+  .btn[disabled]{opacity:.5;pointer-events:none}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .row3{display:grid;grid-template-columns:2fr .6fr .8fr auto;gap:10px;align-items:end}
+  label.lb{font-size:11.5px;color:var(--ink-soft);display:block;margin:0 0 5px;font-weight:600}
+  input[type=text],input[type=tel],input[type=date],input[type=number],select,textarea{
+    width:100%;min-height:46px;border:1px solid var(--line);border-radius:var(--r-sm);padding:11px 13px;font-size:15px;
+    font-family:inherit;background:#fcfdfd;color:var(--ink);transition:border-color .15s,box-shadow .15s,background .15s
+  }
+  input:focus,select:focus,textarea:focus{outline:0;border-color:#a6cdc0;box-shadow:0 0 0 3px rgba(166,205,192,.32);background:#fff}
+  .privacy{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;line-height:1.55;color:#1f5a4b;background:var(--brand-soft);border:1px solid #d6eae1;border-radius:var(--r-sm);padding:11px 13px}
+  .tabs{position:fixed;inset-inline:0;bottom:0;background:rgba(255,255,255,.97);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);z-index:20;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -10px 24px -22px rgba(12,38,32,.9)}
+  .tabs button{background:none;border:0;padding:10px 1px 11px;font-family:inherit;font-size:10.5px;letter-spacing:0;color:#7c968f;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;white-space:nowrap;min-width:0;position:relative}
+  .tabs button b{font-size:19px;font-weight:400;line-height:1}
+  .tabs button.on{color:var(--brand);font-weight:700}
+  .tabs button.on::after{content:"";position:absolute;top:0;width:26px;height:3px;border-radius:0 0 4px 4px;background:var(--brand)}
+  @media(min-width:820px){
+    .tabs{position:sticky;top:0;inset-inline:auto;bottom:auto;margin:0 -16px 16px;border-top:0;border-bottom:1px solid var(--line);border-radius:0 0 16px 16px;box-shadow:0 10px 24px -26px rgba(12,38,32,.8)}
+    .tabs button{font-size:13px;padding:13px 6px;flex-direction:row;gap:7px}
+    .tabs button b{font-size:17px}
+    .tabs button.on::after{display:none}
+    .wrap{padding-bottom:28px}
+  }
+  .pill{font-size:11px;padding:3px 9px;border-radius:99px;background:#eff4f2;color:#5b746e;white-space:nowrap;font-weight:600}
+  .pill.new{background:#eaf1fd;color:#22518f}
+  .pill.doing{background:var(--warn-bg);color:var(--warn)}
+  .pill.done{background:var(--ok-bg);color:var(--ok)}
+  .item{border:1px solid var(--line);border-radius:var(--r-sm);padding:12px 13px;margin-bottom:9px;background:#fff}
+  .item .t{display:flex;gap:8px;align-items:center;justify-content:space-between}
+  .item .n{font-weight:700;font-size:14.5px}
+  .item .m{font-size:12.5px;color:var(--ink-soft);margin-top:3px;direction:ltr;text-align:right;unicode-bidi:plaintext}
+  .item .acts{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}
+  .empty{text-align:center;color:#93aaa4;font-size:13px;padding:20px 8px}
+  .fld{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;border-bottom:1px solid var(--line-2);padding:10px 0}
+  .fld:last-child{border-bottom:0}
+  .fld .row{display:flex;gap:7px;align-items:center}
+  .fld input{border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:15px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;direction:ltr;text-align:left;background:#fcfdfd;min-width:0;flex:1;min-height:44px}
+  .fld input.empty{background:#fffdf5;border-color:#eadfbf}
+  .badge{font-size:10.5px;padding:2px 7px;border-radius:99px;background:#eef4fd;color:#28527a;margin-inline-start:6px;font-weight:600}
+  .copy{border:1px solid var(--line);background:#fff;color:var(--brand);border-radius:10px;min-width:46px;min-height:44px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;padding:0 8px}
+  .banner{border-radius:var(--r-sm);padding:12px 14px;font-size:13.5px;font-weight:600;margin-bottom:12px;line-height:1.5}
+  .banner.ok{background:var(--ok-bg);color:var(--ok);border:1px solid #c3e7d5}
+  .banner.warn{background:var(--warn-bg);color:var(--warn);border:1px solid #f0dcb4}
+  .banner.bad{background:var(--bad-bg);color:var(--bad);border:1px solid #f2c9c9}
+  .notes{margin:9px 0 0;padding:0 18px 0 0;font-size:12.5px;color:var(--warn);line-height:1.6}
+  .bar{height:6px;background:#e3ece8;border-radius:99px;overflow:hidden;margin-top:10px}
+  .bar i{display:block;height:100%;width:0;background:var(--brand);border-radius:99px;transition:width .3s}
+  .stage{font-size:12.5px;color:var(--ink-soft);margin-top:7px;min-height:20px}
+  .drop{border:2px dashed #bdd3cb;border-radius:var(--r);padding:18px;text-align:center;color:var(--ink-soft);font-size:13.5px;background:#fbfdfc;line-height:1.6}
+  .drop.over{border-color:var(--brand);background:var(--brand-soft)}
+  .preview{display:flex;gap:11px;align-items:center;margin-bottom:11px}
+  .preview img{width:96px;height:64px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+  pre.mrz{direction:ltr;text-align:left;background:#0c2620;color:#e8f3ee;border-radius:11px;padding:11px 13px;font-size:11.5px;overflow-x:auto;margin:8px 0 0;letter-spacing:.4px;line-height:1.6}
+  .toast{position:fixed;inset-inline:0;bottom:88px;margin:0 auto;width:max-content;max-width:90vw;background:#0c2620;color:#fff;padding:10px 18px;border-radius:99px;font-size:13.5px;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none;z-index:30;box-shadow:0 14px 30px -18px rgba(12,38,32,.9)}
+  .toast.show{opacity:1;transform:none}
+  .hidden{display:none !important}
+  .lgroup{margin:0 0 18px}
+  .lgroup:last-child{margin-bottom:0}
+  .lgroup h3{margin:0 0 9px;font-size:12px;font-weight:700;color:var(--brand);display:flex;align-items:center;gap:9px;letter-spacing:.1px}
+  .lgroup h3::after{content:"";flex:1;height:1px;background:var(--line)}
+  .links{display:grid;grid-template-columns:1fr;gap:8px}
+  .links a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r-sm);text-decoration:none;color:var(--ink);background:#fff;transition:border-color .15s,background .15s}
+  .links a:hover{border-color:#c2dbd1;background:#fbfdfc}
+  .links a b{font-size:14px;font-weight:600}
+  .links a span.u{font-size:11px;color:#8ba39c;direction:ltr;text-align:left;unicode-bidi:plaintext;display:block;margin-top:2px;word-break:break-all}
+  @media(min-width:700px){ .lgroup .links{grid-template-columns:1fr 1fr} }
+  .addrow{margin-top:16px;border-top:1px solid var(--line-2);padding-top:14px}
+  .total{display:flex;justify-content:space-between;font-size:15px;font-weight:700;margin-top:12px;padding-top:11px;border-top:1px dashed var(--line)}
+  .muted{font-size:12.5px;color:var(--ink-soft);line-height:1.6}
+  .chip{display:inline-flex;gap:5px;align-items:center;font-size:12px;border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 11px;cursor:pointer;font-family:inherit;color:var(--ink-soft);margin:0 0 8px 6px;font-weight:600}
+  .chip.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div style="flex:1">
+      <h1>أولد وولف <span class="sub">مكان الشغل — على الجهاز ده بس</span></h1>
+    </div>
+    <button class="iconbtn" id="btnSettings" type="button">الإعدادات</button>
+  </header>
+
+  <nav class="tabs" id="tabs">
+    <button data-view="requests" class="on" type="button"><b></b>الطلبات</button>
+    <button data-view="passport" type="button"><b></b>قاري الجوازات</button>
+    <button data-view="tasks" type="button"><b></b>المهام</button>
+    <button data-view="money" type="button"><b></b>الحسابات</button>
+    <button data-view="links" type="button"><b></b>الروابط</button>
+  </nav>
+
+  <!-- ================= SETTINGS ================= -->
+  <section class="card hidden" id="settingsPanel">
+    <h2>الإعدادات</h2>
+    <label class="lb">رقم واتساب المكتب (اللي صفحة العميل بتبعت عليه)</label>
+    <input type="tel" id="setOffice" placeholder="01xxxxxxxxx">
+    <div class="row2" style="margin-top:12px">
+      <button class="btn ghost sm" id="btnExport" type="button" style="width:100%"> نسخة احتياطية</button>
+      <button class="btn danger sm" id="btnWipe" type="button" style="width:100%"> مسح كل البيانات</button>
+    </div>
+    <p class="muted" style="margin:10px 0 0">البيانات محفوظة في المتصفح على الجهاز ده بس. النسخة الاحتياطية ملف على جهازك انت اللي تختار تحفظه فين.</p>
+  </section>
+
+  <!-- ================= REQUESTS ================= -->
+  <section class="view" id="view-requests">
+    <div class="card">
+      <div style="display:flex;align-items:center;gap:8px">
+        <h2 style="flex:1;margin:0">الطلبات الجاية</h2>
+        <button class="btn sm" id="btnNewRequest" type="button"> طلب جديد</button>
+      </div>
+      <div id="reqForm" class="hidden" style="margin-top:12px;border-top:1px solid var(--line);padding-top:12px">
+        <div class="row2">
+          <div><label class="lb">اسم العميل</label><input type="text" id="rName" placeholder="مثال: أحمد محمد"></div>
+          <div><label class="lb">الموبايل</label><input type="tel" id="rPhone" placeholder="01xxxxxxxxx" dir="ltr"></div>
+        </div>
+        <div style="margin-top:8px"><label class="lb">الخدمة</label>
+          <select id="rService">
+            <option>تأشيرة سياحية</option>
+            <option>موعد سفارة</option>
+            <option>تذاكر طيران</option>
+            <option>تصريح</option>
+            <option>توثيق مستندات</option>
+            <option>متابعة طلب</option>
+            <option>أخرى</option>
+          </select>
+        </div>
+        <div style="margin-top:8px"><label class="lb">ملاحظات</label><textarea id="rNote" rows="2" placeholder="تفاصيل الطلب"></textarea></div>
+        <div class="row2" style="margin-top:10px">
+          <button class="btn" id="btnSaveRequest" type="button">حفظ الطلب</button>
+          <button class="btn ghost" id="btnCancelRequest" type="button">إلغاء</button>
+        </div>
+      </div>
+    </div>
+    <div id="reqFilters" style="padding:0 2px"></div>
+    <div id="reqList"></div>
+  </section>
+
+  <!-- ================= PASSPORT ================= -->
+  <section class="view hidden" id="view-passport">
+    <div class="card">
+      <div class="privacy"><span></span><span>قراءة الجواز بتحصل جوه المتصفح. الصورة مش بتترفع على أي سيرفر ومش بتتحفظ.</span></div>
+    </div>
+    <section class="card" id="ppPick">
+      <div class="drop" id="ppDrop">صوّر صفحة البيانات اللي تحت فيها السطرين (MRZ)<br>أو اسحب الصورة هنا</div>
+      <button class="btn" id="btnCamera" type="button" style="margin-top:10px"> صوّر الجواز</button>
+      <button class="btn ghost" id="btnFile" type="button" style="margin-top:8px"> اختار صورة</button>
+      <p class="muted" style="margin:8px 0 0">الصفحة كلها في الكادر، إضاءة كويسة، من غير لمعة.</p>
+      <input type="file" id="fileCamera" accept="image/*" capture="environment" class="hidden">
+      <input type="file" id="filePick" accept="image/*" class="hidden">
+    </section>
+    <section class="card hidden" id="ppWork">
+      <div style="font-weight:600">بقرأ الصورة…</div>
+      <div class="bar"><i id="ppBar"></i></div>
+      <div class="stage" id="ppStage">جاري التجهيز…</div>
+    </section>
+    <section class="card hidden" id="ppResult">
+      <div class="preview"><img id="ppThumb" alt="صورة الجواز"><div style="flex:1"><div id="ppBanner" class="banner ok"></div></div></div>
+      <ul class="notes hidden" id="ppNotes"></ul>
+      <div id="ppFields"></div>
+      <div class="row2" style="margin-top:12px">
+        <button class="btn" id="btnCopyAll" type="button"> نسخ الكل</button>
+        <button class="btn ghost" id="btnReset" type="button"> جواز تاني</button>
+      </div>
+      <button class="btn ghost" id="btnSaveToRequest" type="button" style="margin-top:8px"> حفظ كطلب جديد</button>
+      <div id="ppMrzWrap" class="hidden">
+        <label class="lb" style="margin-top:12px">الـ MRZ</label>
+        <pre class="mrz" id="ppMrz"></pre>
+      </div>
+      <div id="ppSaveForm" class="hidden" style="margin-top:12px;border-top:1px solid var(--line);padding-top:12px">
+        <div class="row2">
+          <div><label class="lb">اسم العميل</label><input type="text" id="ppName"></div>
+          <div><label class="lb">الموبايل</label><input type="tel" id="ppPhone" dir="ltr"></div>
+        </div>
+        <div class="row2" style="margin-top:10px">
+          <button class="btn" id="btnConfirmSave" type="button">احفظ</button>
+          <button class="btn ghost" id="btnCancelSave" type="button">إلغاء</button>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ================= TASKS ================= -->
+  <section class="view hidden" id="view-tasks">
+    <div class="card">
+      <h2>مهمة جديدة</h2>
+      <div class="row3">
+        <div><label class="lb">المهمة</label><input type="text" id="tTitle" placeholder="مثال: أروح السفارة الإيطالية"></div>
+        <div><label class="lb">آخر معاد</label><input type="date" id="tDue"></div>
+        <div><label class="lb">مرتبطة بـ</label><input type="text" id="tWho" placeholder="عميل"></div>
+        <button class="btn sm" id="btnAddTask" type="button" style="height:42px"></button>
+      </div>
+    </div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">المهام</h2><span class="pill" id="taskCount">0</span></div>
+      <div id="taskList" style="margin-top:10px"></div>
+    </div>
+  </section>
+
+  <!-- ================= MONEY ================= -->
+  <section class="view hidden" id="view-money">
+    <div class="card">
+      <h2>حساب جديد</h2>
+      <div><label class="lb">البيان</label><input type="text" id="invTitle" placeholder="مثال: تأشيرة إيطاليا — أحمد"></div>
+      <div id="invRows" style="margin-top:10px"></div>
+      <button class="btn ghost sm" id="btnAddRow" type="button" style="margin-top:8px"> بند</button>
+      <div class="total"><span>الإجمالي</span><span id="invTotal">0</span></div>
+      <button class="btn" id="btnSaveInvoice" type="button" style="margin-top:12px">احفظ الحساب</button>
+    </div>
+    <div class="card">
+      <h2>الحسابات المحفوظة</h2>
+      <div id="invList"></div>
+      <div class="total"><span>المستحق</span><span id="invOutstanding">0</span></div>
+    </div>
+  </section>
+
+  <!-- ================= LINKS ================= -->
+  <section class="view hidden" id="view-links">
+    <div class="card">
+      <h2>روابط سريعة</h2>
+      <p class="muted">بتفتح في تاب جديد. من قارئ الجواز اضغط «نسخ الكل» ولسّق في الفورم.</p>
+      <div id="linkCats"></div>
+    </div>
+    <div class="card">
+      <h2>روابطك</h2>
+      <p class="muted">اللي بتضيفه انت، بيتخزن على الجهاز ده بس.</p>
+      <div class="links" id="linkList"></div>
+      <div class="addrow">
+        <div class="row2">
+          <div><label class="lb">اسم الرابط</label><input type="text" id="lkName" placeholder="مثال: سفارة ألمانيا"></div>
+          <div><label class="lb">اللينك</label><input type="text" id="lkUrl" placeholder="https://" dir="ltr"></div>
+        </div>
+        <button class="btn ghost sm" id="btnAddLink" type="button" style="margin-top:10px">ضيف رابط</button>
+      </div>
+    </div>
+  </section>
+
+  <p class="muted" style="text-align:center;margin:16px 0 0">أولد وولف — النسخة الأولى. البيانات على الجهاز ده بس.</p>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="tesseract.min.js"></script>
+<script>/* Passport data extraction engine (shared by the reader page and the client page).
+ * Everything runs in the page. No network calls: the OCR engine and its language
+ * data are loaded from the same site (or inlined in the offline file).
+ *
+ * Public API (window.PX):
+ *   PX.checkDigit(str)
+ *   PX.mrzFromText(text)          -> {ok, fields, checks, score, warnings, lines}
+ *   PX.vzFromLines(lines)         -> {fields, found}
+ *   PX.analyze(canvasFactory, cb) -> async, full pipeline
+ *   PX.buildCopyText(fields)
+ */
+(function () {
+  "use strict";
+
+  var WEIGHTS = [7, 3, 1];
+  var MRZ_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789<";
+
+  /* ------------------------------------------------------------------ *
+   * MRZ parsing (ICAO 9303 TD3 = passports, 2 lines x 44 chars)
+   * ------------------------------------------------------------------ */
+
+  function charValue(ch) {
+    if (ch >= "0" && ch <= "9") return ch.charCodeAt(0) - 48;
+    if (ch === "<") return 0;
+    if (ch >= "A" && ch <= "Z") return ch.charCodeAt(0) - 55;
+    return 0;
+  }
+
+  function checkDigit(str) {
+    var total = 0;
+    for (var i = 0; i < str.length; i++) total += charValue(str[i]) * WEIGHTS[i % 3];
+    return String(total % 10);
+  }
+
+  var CONFUSIONS = {
+    "0": ["O", "Q", "D", "8"],
+    O: ["0", "Q", "D"],
+    Q: ["0", "O"],
+    D: ["0", "O"],
+    "1": ["I", "L", "7", "T"],
+    I: ["1", "L", "T"],
+    L: ["1", "I"],
+    "2": ["Z", "7"],
+    Z: ["2"],
+    "3": ["8", "9"],
+    "4": ["A", "9"],
+    "5": ["S", "6"],
+    S: ["5", "8"],
+    "6": ["G", "5", "8"],
+    G: ["6", "C"],
+    "7": ["1", "2", "T"],
+    "8": ["B", "3", "6", "S"],
+    B: ["8"],
+    "9": ["4", "3", "7"],
+    A: ["4"],
+    C: ["G"],
+    K: ["X"],
+    X: ["K"],
+    T: ["7", "1"],
+    U: ["V"],
+    V: ["U"],
+    M: ["N"],
+    N: ["M"],
+    "<": ["K", "«", "L"],
+  };
+
+  function checkSet(l2) {
+    var num = l2.slice(0, 9),
+      numC = l2[9],
+      dob = l2.slice(13, 19),
+      dobC = l2[19],
+      exp = l2.slice(21, 27),
+      expC = l2[27],
+      per = l2.slice(28, 42),
+      perC = l2[42],
+      compC = l2[43];
+    var composite = num + numC + dob + dobC + exp + expC + per + perC;
+    return {
+      passport: checkDigit(num) === numC,
+      birth: checkDigit(dob) === dobC,
+      expiry: checkDigit(exp) === expC,
+      personal: checkDigit(per) === perC,
+      composite: checkDigit(composite) === compC,
+    };
+  }
+
+  function checkScore(checks) {
+    return (
+      (checks.passport ? 1 : 0) +
+      (checks.birth ? 1 : 0) +
+      (checks.expiry ? 1 : 0) +
+      (checks.personal ? 1 : 0) +
+      (checks.composite ? 2 : 0)
+    );
+  }
+
+  function allChecksPass(checks) {
+    return checks.passport && checks.birth && checks.expiry && checks.composite;
+  }
+
+  /* Try to repair a line-2 that failed its check digits, using the check
+   * digits themselves as the test. Only accepts an unambiguous fix. */
+  function repairLine2(l2) {
+    var checks = checkSet(l2);
+    if (allChecksPass(checks)) return { line: l2, fixes: 0, checks: checks };
+
+    var best = null;
+    for (var i = 0; i < l2.length; i++) {
+      var alts = CONFUSIONS[l2[i]] || [];
+      for (var a = 0; a < alts.length; a++) {
+        var cand = l2.slice(0, i) + alts[a] + l2.slice(i + 1);
+        var c = checkSet(cand);
+        var s = checkScore(c);
+        if (!best || s > best.score) best = { line: cand, score: s, checks: c, fixes: 1 };
+      }
+    }
+    if (best && best.score >= 6 && allChecksPass(best.checks)) return best;
+
+    // two-character fix, bounded to the most promising single fixes
+    var seeds = [];
+    for (var i2 = 0; i2 < l2.length; i2++) {
+      var alts2 = CONFUSIONS[l2[i2]] || [];
+      for (var a2 = 0; a2 < alts2.length; a2++) {
+        var cand2 = l2.slice(0, i2) + alts2[a2] + l2.slice(i2 + 1);
+        seeds.push({ line: cand2, score: checkScore(checkSet(cand2)) });
+      }
+    }
+    seeds.sort(function (x, y) {
+      return y.score - x.score;
+    });
+    seeds = seeds.slice(0, 24);
+    var best2 = null;
+    for (var s2 = 0; s2 < seeds.length; s2++) {
+      var base = seeds[s2].line;
+      for (var j = 0; j < base.length; j++) {
+        var alts3 = CONFUSIONS[base[j]] || [];
+        for (var b = 0; b < alts3.length; b++) {
+          var cand3 = base.slice(0, j) + alts3[b] + base.slice(j + 1);
+          var c3 = checkSet(cand3);
+          if (allChecksPass(c3)) {
+            var sc = checkScore(c3);
+            if (!best2 || sc > best2.score) best2 = { line: cand3, score: sc, checks: c3, fixes: 2 };
+          }
+        }
+      }
+      if (best2) break;
+    }
+    if (best2) return best2;
+    return { line: l2, fixes: 0, checks: checks, failed: true };
+  }
+
+  function cleanMrzLine(raw) {
+    var s = String(raw || "").toUpperCase();
+    s = s.replace(/[«‹·•|]/g, "<").replace(/[^A-Z0-9<]/g, "");
+    return s;
+  }
+
+  function padTo(line, len) {
+    if (line.length > len) {
+      // only trim when the overflow is padding
+      var extra = line.slice(len);
+      if (/^<+$/.test(extra)) return line.slice(0, len);
+      return line.slice(0, len);
+    }
+    return line + new Array(len - line.length + 1).join("<");
+  }
+
+  function expandDate(yymmdd, kind) {
+    if (!/^\d{6}$/.test(yymmdd)) return "";
+    var yy = parseInt(yymmdd.slice(0, 2), 10),
+      mm = parseInt(yymmdd.slice(2, 4), 10),
+      dd = parseInt(yymmdd.slice(4, 6), 10);
+    if (mm < 1 || mm > 12 || dd < 1 || dd > 31) return "";
+    var nowYear = new Date().getFullYear();
+    var year;
+    if (kind === "birth") {
+      year = 2000 + yy;
+      if (year > nowYear) year = 1900 + yy;
+    } else {
+      year = 2000 + yy;
+      if (year < nowYear - 30) year = 1900 + yy;
+    }
+    return year + "-" + ("0" + mm).slice(-2) + "-" + ("0" + dd).slice(-2);
+  }
+
+  function splitName(part) {
+    part = part.replace(/</g, " ").replace(/\s+/g, " ").trim();
+    var idx = part.indexOf("  ");
+    return part;
+  }
+
+  function parsePair(l1, l2) {
+    var warnings = [];
+    var fields = {};
+    var namePart = l1.slice(5);
+    var sep = namePart.indexOf("<<");
+    var surname = sep >= 0 ? namePart.slice(0, sep) : namePart;
+    var given = sep >= 0 ? namePart.slice(sep + 2) : "";
+    fields.surname = splitName(surname);
+    fields.given = splitName(given);
+    fields.number = l2.slice(0, 9).replace(/</g, "");
+    fields.nationality = l2.slice(10, 13).replace(/</g, "");
+    fields.dob = expandDate(l2.slice(13, 19), "birth");
+    fields.sex = l2[20] === "M" ? "M" : l2[20] === "F" ? "F" : "";
+    fields.expiry = expandDate(l2.slice(21, 27), "expiry");
+    fields.personal = l2.slice(28, 42).replace(/</g, "");
+    fields.mrzLine1 = l1;
+    fields.mrzLine2 = l2;
+    fields.issuingCountry = l1.slice(2, 5).replace(/</g, "");
+
+    if (/[0-9]/.test(fields.surname + fields.given)) {
+      warnings.push("الأسماء فيها أرقام، ممكن تكون قراءة غلط");
+    }
+    if (!fields.dob) warnings.push("تاريخ الميلاد مش مقروء");
+    if (!fields.expiry) warnings.push("تاريخ الانتهاء مش مقروء");
+    if (!/^[A-Z]{3}$/.test(fields.nationality)) warnings.push("كود الجنسية مش مقروء");
+    return { fields: fields, warnings: warnings };
+  }
+
+  /* Find the best (line1, line2) pair in OCR text. */
+  function mrzFromText(text) {
+    var rawLines = String(text || "").split(/\r?\n/);
+    var cleaned = [];
+    for (var i = 0; i < rawLines.length; i++) {
+      var c = cleanMrzLine(rawLines[i]);
+      if (c.length >= 30) {
+        if (c.length >= 80) {
+          cleaned.push(c.slice(0, 44));
+          cleaned.push(c.slice(44, 88));
+        } else {
+          cleaned.push(c);
+        }
+      }
+    }
+    // a line that came out a bit long can still be one of ours: try both ends
+    var candidates = [];
+    function addCandidate(v) {
+      if (candidates.indexOf(v) < 0 && candidates.length < 140) candidates.push(v);
+    }
+    for (var q = 0; q < cleaned.length; q++) {
+      var line = cleaned[q];
+      addCandidate(line);
+      if (line.length > 44) {
+        addCandidate(line.slice(0, 44));
+        addCandidate(line.slice(-44));
+      } else if (line.length < 44) {
+        // OCR often drops the trailing check digits: put them back
+        var short = 44 - line.length;
+        var pad = new Array(short + 1).join("<");
+        addCandidate(line + pad);
+        var digits = "0123456789";
+        if (short === 1) {
+          for (var d1 = 0; d1 < 10; d1++) addCandidate(line + digits[d1]);
+        } else if (short === 2) {
+          for (var d2 = 0; d2 < 10; d2++) for (var d3 = 0; d3 < 10; d3++) addCandidate(line + digits[d2] + digits[d3]);
+        }
+      }
+    }
+    cleaned = candidates;
+    if (!cleaned.length) {
+      return { ok: false, reason: "no-mrz", fields: {}, checks: {}, warnings: ["مفيش سطر MRZ مقروء في الصورة"] };
+    }
+
+    var best = null;
+    for (var a = 0; a < cleaned.length; a++) {
+      for (var b = 0; b < cleaned.length; b++) {
+        if (a === b) continue;
+        var cand1 = padTo(cleaned[a], 44);
+        var cand2 = padTo(cleaned[b], 44);
+        if (!/^[A-Z0-9<]{44}$/.test(cand1) || !/^[A-Z0-9<]{44}$/.test(cand2)) continue;
+        if (!/^P[A-Z<]/.test(cand1)) continue;
+        var rep = repairLine2(cand2);
+        var score = checkScore(rep.checks);
+        // names must be letters only, and a digit-heavy line 2 is a bad sign
+        var digitsInL2 = (cand2.match(/\d/g) || []).length;
+        score += digitsInL2 >= 6 ? 1 : 0;
+        if (!best || score > best.score) {
+          best = { score: score, line1: cand1, line2: rep.line, checks: rep.checks, fixes: rep.fixes };
+        }
+      }
+    }
+    if (!best) {
+      return {
+        ok: false,
+        reason: "no-pair",
+        fields: {},
+        checks: {},
+        warnings: ["لقيت نص شبه الـMRZ بس مش قادر أكمله لسطرين 44 خانة"],
+      };
+    }
+    var parsed = parsePair(best.line1, best.line2);
+    var ok = allChecksPass(best.checks);
+    var warnings = parsed.warnings.slice();
+    if (!ok) {
+      warnings.unshift("أرقام التحقق في الـMRZ مش مطابقة، البيانات تحتاج مراجعة");
+    } else if (best.fixes > 0) {
+      warnings.push("اتصلحت " + best.fixes + " حرف في القراءة عن طريق أرقام التحقق");
+    }
+    return {
+      ok: true,
+      verified: ok,
+      score: best.score,
+      checks: best.checks,
+      fixes: best.fixes,
+      fields: parsed.fields,
+      warnings: warnings,
+      lines: [best.line1, best.line2],
+    };
+  }
+
+  /* ------------------------------------------------------------------ *
+   * Visual zone (the printed page). Only used for fields the MRZ does not
+   * carry: place of birth, date of issue, issuing authority.
+   * ------------------------------------------------------------------ */
+
+  var LABELS = {
+    surname: ["surname", "family name", "nom"],
+    given: ["given names", "given name", "first name", "prenoms", "prenom"],
+    number: ["passport no", "passport number", "no. du passeport"],
+    nationality: ["nationality", "nationalite"],
+    dob: ["date of birth", "date de naissance"],
+    sex: ["sex", "sexe"],
+    place: ["place of birth", "lieu de naissance"],
+    issue: ["date of issue", "issue date", "date de delivrance"],
+    expiry: ["date of expiry", "expiry date", "date d'expiration", "date dexpiration"],
+    authority: ["issuing authority", "authority", "autorite"],
+  };
+
+  var MONTHS = {
+    JAN: 1, FEB: 2, MAR: 3, APR: 4, MAY: 5, JUN: 6,
+    JUL: 7, AUG: 8, SEP: 9, OCT: 10, NOV: 11, DEC: 12,
+  };
+
+  function pad2(n) {
+    return ("0" + n).slice(-2);
+  }
+
+  function normalizeDate(str) {
+    var s = String(str || "").toUpperCase().replace(/[.,]/g, " ").replace(/\s+/g, " ").trim();
+    var m;
+    // 12 MAR 1988  /  12 MARS 1988
+    m = s.match(/\b(\d{1,2})\s*([A-Z]{3,9})\s*(\d{4})\b/);
+    if (m) {
+      var mon = MONTHS[m[2].slice(0, 3)];
+      if (mon) return m[3] + "-" + pad2(mon) + "-" + pad2(m[1]);
+    }
+    // 12/03/1988 or 12.03.1988 or 12-03-1988
+    m = s.match(/\b(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})\b/);
+    if (m) {
+      var a = parseInt(m[1], 10),
+        b = parseInt(m[2], 10);
+      var d = a > 12 ? a : b > 12 ? b : a;
+      var mo = a > 12 ? b : b > 12 ? a : b;
+      if (mo >= 1 && mo <= 12 && d >= 1 && d <= 31) return m[3] + "-" + pad2(mo) + "-" + pad2(d);
+    }
+    // 1988-03-12
+    m = s.match(/\b(\d{4})[\/\-.](\d{1,2})[\/\-.](\d{1,2})\b/);
+    if (m) return m[1] + "-" + pad2(m[2]) + "-" + pad2(m[3]);
+    return "";
+  }
+
+  function tidyValue(v) {
+    return String(v || "")
+      .replace(/[|_]+/g, " ")
+      .replace(/\s+/g, " ")
+      .replace(/^[\s:.,\/\-]+/, "")
+      .replace(/[\s:.,\/\-]+$/, "")
+      .trim();
+  }
+
+  function vzFromLines(lines) {
+    var recs = [];
+    for (var i = 0; i < lines.length; i++) {
+      var words = (lines[i].words || []).filter(function (w) {
+        return w && w.t;
+      });
+      var text = words.length
+        ? words.map(function (w) { return w.t; }).join(" ")
+        : String(lines[i].text || "").replace(/\s+/g, " ").trim();
+      if (text) recs.push({ text: text, words: words });
+    }
+
+    function labelHits(rec) {
+      var low = rec.text.toLowerCase();
+      var hits = [];
+      Object.keys(LABELS).forEach(function (key) {
+        LABELS[key].forEach(function (al) {
+          var idx = low.indexOf(al);
+          while (idx >= 0) {
+            hits.push({ key: key, start: idx, end: idx + al.length });
+            idx = low.indexOf(al, idx + 1);
+          }
+        });
+      });
+      hits.sort(function (a, b) {
+        return a.start - b.start;
+      });
+      var kept = [];
+      hits.forEach(function (h) {
+        var overlaps = kept.some(function (c) {
+          return h.start < c.end && h.end > c.start;
+        });
+        if (!overlaps) kept.push(h);
+      });
+      return kept;
+    }
+
+    function wordAt(rec, charIndex) {
+      var pos = 0;
+      for (var i = 0; i < rec.words.length; i++) {
+        var len = rec.words[i].t.length;
+        if (charIndex <= pos + len) return rec.words[i];
+        pos += len + 1;
+      }
+      return rec.words[rec.words.length - 1] || null;
+    }
+
+    var found = {};
+    var keys = Object.keys(LABELS);
+    for (var r = 0; r < recs.length; r++) {
+      var rec = recs[r];
+      var hits = labelHits(rec);
+      for (var h = 0; h < hits.length; h++) {
+        var hit = hits[h];
+        if (found[hit.key]) continue;
+        var nextStart = hits[h + 1] ? hits[h + 1].start : rec.text.length;
+        var same = tidyValue(rec.text.slice(hit.end, nextStart));
+        if (same && !/^[:.\-–—]+$/.test(same)) {
+          found[hit.key] = same;
+          continue;
+        }
+        // label printed above its value: read the next line, in the same column
+        var nextRec = recs[r + 1];
+        if (!nextRec) continue;
+        var lw = wordAt(rec, hit.start);
+        var nw = hits[h + 1] ? wordAt(rec, hits[h + 1].start) : null;
+        var lo = lw && typeof lw.x0 === "number" ? lw.x0 - 25 : -Infinity;
+        var hi = nw && typeof nw.x0 === "number" ? nw.x0 - 25 : Infinity;
+        var picked;
+        if (nextRec.words.length && isFinite(lo)) {
+          picked = nextRec.words
+            .filter(function (w) {
+              return w.x0 >= lo && w.x0 < hi;
+            })
+            .map(function (w) {
+              return w.t;
+            })
+            .join(" ");
+        } else {
+          picked = nextRec.text;
+        }
+        picked = tidyValue(picked);
+        if (picked) found[hit.key] = picked;
+      }
+    }
+
+    var out = {};
+    if (found.surname) out.surname = found.surname.replace(/[^A-Za-z'\- ]/g, "").toUpperCase().trim();
+    if (found.given) out.given = found.given.replace(/[^A-Za-z'\- ]/g, "").toUpperCase().trim();
+    if (found.number) {
+      var num = found.number.replace(/[^A-Za-z0-9]/g, "").toUpperCase();
+      if (num.length >= 6) out.number = num;
+    }
+    if (found.nationality) {
+      var nat = found.nationality.replace(/[^A-Za-z]/g, "").toUpperCase();
+      if (nat.length >= 2 && nat.length <= 20) out.nationalityText = nat;
+    }
+    if (found.dob) out.dob = normalizeDate(found.dob);
+    if (found.issue) out.issue = normalizeDate(found.issue);
+    if (found.expiry) out.expiry = normalizeDate(found.expiry);
+    if (found.sex) {
+      var sx = found.sex.toUpperCase().replace(/[^MF]/g, "");
+      if (sx) out.sex = sx[0];
+    }
+    if (found.place) {
+      var pl = tidyValue(found.place).replace(/[^A-Za-z ,'\-.]/g, "").toUpperCase();
+      if (pl.length >= 3) out.place = pl;
+    }
+    if (found.authority) {
+      var au = tidyValue(found.authority).replace(/[^A-Za-z ,'\-.\/]/g, "").toUpperCase();
+      if (au.length >= 3) out.authority = au;
+    }
+    return out;
+  }
+
+  /* ------------------------------------------------------------------ *
+   * OCR plumbing
+   * ------------------------------------------------------------------ */
+
+  var workerPromise = null;
+
+  /* The OCR core is served from the same folder. Some hosts store it under a
+   * numbered name, so the worker tries the plain name and then 1-, 2-, 3- ...
+   * until one actually defines the core. */
+  function coreShim() {
+    var realImport = self.importScripts ? self.importScripts.bind(self) : null;
+    var name = "tesseract-core-simd-lstm.wasm.js";
+    self.importScripts = function () {
+      var base = self.__PX_CORE_BASE || "";
+      var args = Array.prototype.slice.call(arguments);
+      var isCore = false;
+      for (var k = 0; k < args.length; k++) {
+        if (/tesseract-core[^\/]*\.wasm\.js$/.test(String(args[k]))) isCore = true;
+      }
+      if (isCore && realImport) {
+        var lastErr = null;
+        for (var i = 0; i <= 30; i++) {
+          var url = base + (i ? i + "-" : "") + name;
+          try {
+            realImport(url);
+            if (typeof TesseractCore !== "undefined") return;
+          } catch (e) {
+            lastErr = e;
+          }
+        }
+        throw lastErr || new Error("OCR core not found");
+      }
+      return realImport.apply(self, args);
+    };
+  }
+
+  function bytesFromBase64(b64) {
+    var bin = atob(b64);
+    var out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+
+  /* Build the Tesseract worker. `cfg.assets` is set only in the offline
+   * single-file build: it holds the engine + language data inlined, and the
+   * worker gets a fetch/importScripts shim so it never touches the network. */
+  function initWorker(cfg, onProgress) {
+    if (workerPromise) return workerPromise;
+    var options = {
+      workerPath: cfg.workerPath,
+      corePath: cfg.corePath,
+      langPath: cfg.langPath,
+      gzip: true,
+      cacheMethod: "none",
+      logger: function (m) {
+        if (onProgress) onProgress(m);
+      },
+      errorHandler: function (e) {
+        console.error(e);
+      },
+    };
+    if (cfg.workerBlobURL === false) {
+      options.workerBlobURL = false;
+    }
+    var ready;
+    if (cfg.coreBase) {
+      ready = fetch(cfg.workerPath)
+        .then(function (r) { return r.text(); })
+        .then(function (src) {
+          var blobSrc = "(" + coreShim.toString() + ")();\nself.__PX_CORE_BASE=" + JSON.stringify(cfg.coreBase) + ";\n" + src;
+          var url = URL.createObjectURL(new Blob([blobSrc], { type: "text/javascript" }));
+          options.workerPath = url;
+          options.workerBlobURL = false;
+          return Tesseract.createWorker("eng", 1, options);
+        });
+    } else {
+      options.workerPath = cfg.workerPath;
+      ready = Tesseract.createWorker("eng", 1, options);
+    }
+    workerPromise = ready.then(function (w) {
+      return w;
+    });
+    return workerPromise;
+  }
+
+  function flattenLines(data) {
+    var out = [];
+    if (data && data.blocks && data.blocks.length) {
+      for (var b = 0; b < data.blocks.length; b++) {
+        var paras = data.blocks[b].paragraphs || [];
+        for (var p = 0; p < paras.length; p++) {
+          var lines = paras[p].lines || [];
+          for (var l = 0; l < lines.length; l++) {
+            out.push({
+              text: lines[l].text || "",
+              words: (lines[l].words || []).map(function (w) {
+                var bb = w.bbox || {};
+                return { t: w.text, conf: w.confidence, x0: bb.x0, y0: bb.y0, x1: bb.x1, y1: bb.y1 };
+              }),
+            });
+          }
+        }
+      }
+    } else if (data && data.lines) {
+      out = data.lines.map(function (l) {
+        return { text: l.text || "", words: [] };
+      });
+    }
+    return out;
+  }
+
+  function grayMedian(ctx, w, h) {
+    var img = ctx.getImageData(0, 0, w, h);
+    var d = img.data;
+    var gray = new Uint8ClampedArray(w * h);
+    for (var i = 0, p = 0; i < d.length; i += 4, p++) {
+      gray[p] = (d[i] * 0.299 + d[i + 1] * 0.587 + d[i + 2] * 0.114) | 0;
+    }
+    // 3x3 median: kills camera noise without eating thin strokes
+    for (var y = 1; y < h - 1; y++) {
+      for (var x = 1; x < w - 1; x++) {
+        var o = y * w + x;
+        var a = [gray[o - w - 1], gray[o - w], gray[o - w + 1], gray[o - 1], gray[o], gray[o + 1], gray[o + w - 1], gray[o + w], gray[o + w + 1]];
+        a.sort(function (m, n) { return m - n; });
+        d[o * 4] = d[o * 4 + 1] = d[o * 4 + 2] = a[4];
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+  }
+
+  function otsu(ctx, w, h) {
+    var img = ctx.getImageData(0, 0, w, h);
+    var d = img.data;
+    var hist = new Uint32Array(256);
+    var total = w * h;
+    for (var i = 0; i < d.length; i += 4) hist[d[i]]++;
+    var sum = 0;
+    for (var t = 0; t < 256; t++) sum += t * hist[t];
+    var sumB = 0, wB = 0, best = 0, thresh = 128;
+    for (var t2 = 0; t2 < 256; t2++) {
+      wB += hist[t2];
+      if (!wB) continue;
+      var wF = total - wB;
+      if (!wF) break;
+      sumB += t2 * hist[t2];
+      var mB = sumB / wB;
+      var mF = (sum - sumB) / wF;
+      var between = wB * wF * (mB - mF) * (mB - mF);
+      if (between > best) { best = between; thresh = t2; }
+    }
+    for (var j = 0; j < d.length; j += 4) {
+      var v = d[j] > thresh ? 255 : 0;
+      d[j] = d[j + 1] = d[j + 2] = v;
+    }
+    ctx.putImageData(img, 0, 0);
+  }
+
+  function makeCanvas(w, h) {
+    var c = document.createElement("canvas");
+    c.width = Math.max(1, Math.round(w));
+    c.height = Math.max(1, Math.round(h));
+    return c;
+  }
+
+  /* grayscale + contrast stretch; helps a lot on phone photos */
+  function boostContrast(ctx, w, h, amount) {
+    var img = ctx.getImageData(0, 0, w, h);
+    var d = img.data;
+    var hist = new Uint32Array(256);
+    for (var i = 0; i < d.length; i += 4) {
+      var g = (d[i] * 0.299 + d[i + 1] * 0.587 + d[i + 2] * 0.114) | 0;
+      d[i] = d[i + 1] = d[i + 2] = g;
+      hist[g]++;
+    }
+    var total = w * h;
+    var lowCut = total * 0.02,
+      highCut = total * 0.02,
+      acc = 0,
+      lo = 0,
+      hi = 255;
+    for (var v = 0; v < 256; v++) {
+      acc += hist[v];
+      if (acc > lowCut) {
+        lo = v;
+        break;
+      }
+    }
+    acc = 0;
+    for (var v2 = 255; v2 >= 0; v2--) {
+      acc += hist[v2];
+      if (acc > highCut) {
+        hi = v2;
+        break;
+      }
+    }
+    if (hi <= lo) {
+      lo = 0;
+      hi = 255;
+    }
+    var scale = 255 / (hi - lo);
+    for (var j = 0; j < d.length; j += 4) {
+      var g2 = (d[j] - lo) * scale * (amount || 1);
+      g2 = g2 < 0 ? 0 : g2 > 255 ? 255 : g2;
+      d[j] = d[j + 1] = d[j + 2] = g2;
+    }
+    ctx.putImageData(img, 0, 0);
+  }
+
+  function drawRegion(src, sx, sy, sw, sh, targetW, mode) {
+    var scale = Math.min(3, Math.max(1, targetW / sw));
+    var c = makeCanvas(sw * scale, sh * scale);
+    var ctx = c.getContext("2d");
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(src, sx, sy, sw, sh, 0, 0, c.width, c.height);
+    if (mode === "bin") {
+      grayMedian(ctx, c.width, c.height);
+      otsu(ctx, c.width, c.height);
+    } else if (mode) {
+      boostContrast(ctx, c.width, c.height, mode);
+    }
+    return c;
+  }
+
+  function loadImage(src) {
+    return new Promise(function (resolve, reject) {
+      if (src instanceof HTMLCanvasElement) return resolve(src);
+      if (typeof createImageBitmap === "function" && (src instanceof Blob || src instanceof File)) {
+        createImageBitmap(src).then(resolve, function () {
+          fallback();
+        });
+      } else {
+        fallback();
+      }
+      function fallback() {
+        var url = typeof src === "string" ? src : URL.createObjectURL(src);
+        var img = new Image();
+        img.onload = function () {
+          resolve(img);
+        };
+        img.onerror = function () {
+          reject(new Error("الصورة مش مقروءة"));
+        };
+        img.src = url;
+      }
+    });
+  }
+
+  function recognize(worker, canvas, psm, whitelist) {
+    var params = {
+      tessedit_pageseg_mode: psm,
+      preserve_interword_spaces: "1",
+      tessedit_char_whitelist: whitelist || "",
+    };
+    return worker.setParameters(params).then(function () {
+      return worker.recognize(canvas, {}, { blocks: true, text: true });
+    });
+  }
+
+  /* ------------------------------------------------------------------ *
+   * Full pipeline
+   * ------------------------------------------------------------------ */
+
+  function analyze(src, cfg, onStage) {
+    var stage = onStage || function () {};
+    var img, W, H;
+    return loadImage(src)
+      .then(function (image) {
+        img = image;
+        W = image.width || image.naturalWidth;
+        H = image.height || image.naturalHeight;
+        if (!W || !H) throw new Error("الصورة مش مقروءة");
+        stage("engine", 0.05);
+        return initWorker(cfg, function (m) {
+          if (m && m.status === "loading language traineddata") stage("engine", 0.05);
+          if (m && m.status === "initializing api") stage("engine", 0.1);
+        });
+      })
+      .then(function (worker) {
+        stage("mrz", 0.25);
+        var bandTop = Math.round(H * 0.6);
+        var bandH = H - bandTop;
+        var bandW = Math.min(2200, W * 1.7);
+        var wideTop = Math.round(H * 0.54);
+        var variants = [
+          { name: "band-gray", canvas: drawRegion(img, 0, bandTop, W, bandH, bandW, 1.3) },
+          { name: "band-bin", canvas: drawRegion(img, 0, bandTop, W, bandH, bandW, "bin") },
+          { name: "band-bin-wide", canvas: drawRegion(img, 0, wideTop, W, H - wideTop, bandW, "bin") },
+        ];
+        var texts = [];
+        var best = null;
+        var candidates = [];
+        function nextVariant(i) {
+          if (i >= variants.length) return Promise.resolve(best);
+          return recognize(worker, variants[i].canvas, "6", MRZ_CHARS).then(function (res) {
+            var text = (res.data && res.data.text) || "";
+            texts.push("[" + variants[i].name + "]\n" + text);
+            var mrz = mrzFromText(text);
+            var score = mrz.ok ? (mrz.verified ? 100 + (mrz.score || 0) : mrz.score || 0) : -1;
+            if (mrz.ok) candidates.push({ mrz: mrz, score: score, variant: variants[i].name });
+            if (!best || score > best.score) best = { mrz: mrz, score: score };
+            return nextVariant(i + 1);
+          });
+        }
+        return nextVariant(0).then(function (b) {
+          var anyVerified = candidates.some(function (c) { return c.mrz.verified; });
+          if (b && b.mrz && b.mrz.ok && anyVerified) {
+            return { worker: worker, mrz: best.mrz, candidates: candidates, mrzText: texts.join("\n---\n") };
+          }
+          // still not verified: try the whole page in case the band guess was off
+          stage("mrz", 0.5);
+          var full = drawRegion(img, 0, 0, W, H, Math.min(2200, W), 1.15);
+          return recognize(worker, full, "6", MRZ_CHARS).then(function (res2) {
+            var text2 = (res2.data && res2.data.text) || "";
+            texts.push("[full]\n" + text2);
+            var mrz2 = mrzFromText(text2);
+            if (mrz2.ok) {
+              candidates.push({ mrz: mrz2, score: mrz2.verified ? 100 + (mrz2.score || 0) : mrz2.score || 0, variant: "full" });
+            }
+            var use = b && b.mrz ? b.mrz : mrz2;
+            if (mrz2.ok && (!use.ok || (mrz2.score || 0) > (use.score || 0))) use = mrz2;
+            return { worker: worker, mrz: use, candidates: candidates, mrzText: texts.join("\n---\n") };
+          });
+        });
+      })
+      .then(function (state) {
+        stage("visual", 0.75);
+        // visual zone: top 70% of the page, no whitelist (needs mixed case)
+        var vzCanvas = drawRegion(img, 0, 0, W, Math.round(H * 0.72), Math.min(2200, W * 1.2), 1.1);
+        return recognize(state.worker, vzCanvas, "6", null).then(function (res) {
+          var vz = vzFromLines(flattenLines(res.data));
+          var picked = chooseMrz(state.candidates, state.mrz, vz);
+          return { mrz: picked, vz: vz, vzText: (res.data && res.data.text) || "", mrzText: state.mrzText };
+        });
+      })
+      .then(function (state) {
+        stage("done", 1);
+        return mergeResults(state.mrz, state.vz, state.vzText, state.mrzText);
+      });
+  }
+
+  function mergeResults(mrz, vz, vzText, mrzText) {
+    var fields = {};
+    var origin = {};
+    var warnings = (mrz.warnings || []).slice();
+
+    function set(key, value, from) {
+      if (value) {
+        fields[key] = value;
+        origin[key] = from;
+      } else {
+        fields[key] = fields[key] || "";
+        origin[key] = origin[key] || "";
+      }
+    }
+
+    var mf = mrz.fields || {};
+    set("surname", mf.surname, "mrz");
+    set("given", mf.given, "mrz");
+    set("number", mf.number, "mrz");
+    set("nationality", mf.nationality, "mrz");
+    set("dob", mf.dob, "mrz");
+    set("sex", mf.sex, "mrz");
+    set("expiry", mf.expiry, "mrz");
+    set("personal", mf.personal, "mrz");
+    set("place", vz.place, "visual");
+    set("issue", vz.issue, "visual");
+    set("authority", vz.authority, "visual");
+
+    // cross-check names against the printed page
+    if (vz.surname && mf.surname && vz.surname !== mf.surname) {
+      warnings.push("اللقب في الصورة (" + vz.surname + ") مختلف عن الـMRZ (" + mf.surname + ")");
+    }
+    if (vz.given && mf.given && vz.given !== mf.given) {
+      warnings.push("الأسماء في الصورة (" + vz.given + ") مختلفة عن الـMRZ (" + mf.given + ")");
+    }
+    if (vz.issue && mf.expiry) {
+      if (vz.issue > mf.expiry) warnings.push("تاريخ الإصدار بعد تاريخ الانتهاء، راجع القراءة");
+    }
+    if (!fields.place) warnings.push("مكان الميلاد مش مقروء، اكتبه بإيدك");
+    if (!fields.authority) warnings.push("جهة الإصدار مش مقروءة، اكتبها بإيدك");
+
+    return {
+      ok: !!(mrz.ok && (mrz.verified || fields.number)),
+      verified: !!mrz.verified,
+      checks: mrz.checks || {},
+      fields: fields,
+      origin: origin,
+      warnings: warnings,
+      mrzLines: mrz.lines || [],
+      vzRaw: vz,
+      vzText: vzText || "",
+      mrzText: mrzText || "",
+    };
+  }
+
+  function normName(v) {
+    return String(v || "").toUpperCase().replace(/[^A-Z ]/g, "").replace(/\s+/g, " ").trim();
+  }
+
+  // how well a name read from the MRZ matches the same name printed on the page
+  function nameAgree(a, b) {
+    a = normName(a);
+    b = normName(b);
+    if (!a || !b) return 0;
+    if (a === b) return 3;
+    var d = levenshtein(a, b);
+    if (d <= 1) return 2;
+    if (d <= 2) return 1;
+    return 0;
+  }
+
+  // The MRZ stays the authority: only reads that pass the MRZ check digits are
+  // eligible, and the printed page is used only to choose between them.
+  function chooseMrz(candidates, fallback, vz) {
+    var list = (candidates || []).filter(function (c) { return c.mrz && c.mrz.ok && c.mrz.verified; });
+    if (!list.length) return fallback;
+    if (list.length === 1) return list[0].mrz;
+    var best = null;
+    for (var i = 0; i < list.length; i++) {
+      var f = list[i].mrz.fields || {};
+      var agree = nameAgree(f.surname, vz && vz.surname) + nameAgree(f.given, vz && vz.given);
+      var total = agree * 1000 + (list[i].mrz.score || 0);
+      if (!best || total > best.total) best = { total: total, mrz: list[i].mrz };
+    }
+    return best.mrz;
+  }
+
+  function levenshtein(a, b) {
+    a = String(a || "");
+    b = String(b || "");
+    if (!a.length) return b.length;
+    if (!b.length) return a.length;
+    var prev = [];
+    for (var j = 0; j <= b.length; j++) prev[j] = j;
+    for (var i = 1; i <= a.length; i++) {
+      var cur = [i];
+      for (var k = 1; k <= b.length; k++) {
+        cur[k] = Math.min(
+          prev[k] + 1,
+          cur[k - 1] + 1,
+          prev[k - 1] + (a[i - 1] === b[k - 1] ? 0 : 1)
+        );
+      }
+      prev = cur;
+    }
+    return prev[b.length];
+  }
+
+  window.PX = {
+    checkDigit: checkDigit,
+    mrzFromText: mrzFromText,
+    vzFromLines: vzFromLines,
+    normalizeDate: normalizeDate,
+    analyze: analyze,
+    mergeResults: mergeResults,
+    levenshtein: levenshtein,
+  };
+})();
+</script>
+<script>window.PX_CONFIG = {"workerPath":"worker.min.js","corePath":".","langPath":".","offlineHref":"offline.html"};
+window.PX_CONFIG.coreBase = new URL('.', location.href).href;</script>
+<script>
+(function () {
+  "use strict";
+  var CFG = window.PX_CONFIG || {};
+  var KEY = "oldwolf.work.v1";
+
+  var LINK_CATS = [
+    { title: "شركات مصرية", items: [
+      { name: "EgyptAir", url: "https://www.egyptair.com/" },
+      { name: "Air Cairo", url: "https://www.aircairo.com/" },
+      { name: "Air Arabia Egypt", url: "https://www.airarabia.com/en/egypt" },
+      { name: "Nile Air", url: "https://www.nileair.com/" }
+    ] },
+    { title: "شركات الخليج والشام", items: [
+      { name: "Emirates", url: "https://www.emirates.com/" },
+      { name: "Etihad", url: "https://www.etihad.com/" },
+      { name: "Qatar Airways", url: "https://www.qatarairways.com/" },
+      { name: "flydubai", url: "https://www.flydubai.com/" },
+      { name: "Saudia", url: "https://www.saudia.com/" },
+      { name: "Royal Jordanian", url: "https://www.rj.com/" }
+    ] },
+    { title: "شركات أوروبا وتركيا", items: [
+      { name: "Turkish Airlines", url: "https://www.turkishairlines.com/" },
+      { name: "AJet", url: "https://www.ajet.com/" },
+      { name: "ITA Airways", url: "https://www.ita-airways.com/" },
+      { name: "Lufthansa", url: "https://www.lufthansa.com/eg/en/homepage" },
+      { name: "Wizz Air", url: "https://wizzair.com/" }
+    ] },
+    { title: "مقارنة أسعار الطيران", items: [
+      { name: "Google Flights", url: "https://www.google.com/travel/flights" },
+      { name: "Skyscanner", url: "https://www.skyscanner.net/" }
+    ] },
+    { title: "تأشيرات وسفارات", items: [
+      { name: "VFS Global — مصر", url: "https://visa.vfsglobal.com/egy/en/" },
+      { name: "VFS — تأشيرة إيطاليا من مصر", url: "https://visa.vfsglobal.com/egy/en/ita/" },
+      { name: "سفارة إيطاليا في القاهرة", url: "https://ambcairo.esteri.it/en/" },
+      { name: "موقع تأشيرة مصر الإلكترونية", url: "https://visa2egypt.gov.eg/" }
+    ] }
+  ];
+  var CAT_URLS = LINK_CATS.reduce(function (acc, c) { return acc.concat(c.items.map(function (i) { return i.url; })); }, []);
+
+  var DB = { requests: [], tasks: [], invoices: [], links: [], settings: { office: "01011523069" } };
+
+  function $(id) { return document.getElementById(id); }
+  function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]; }); }
+
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw) {
+        var d = JSON.parse(raw);
+        DB.requests = d.requests || [];
+        DB.tasks = d.tasks || [];
+        DB.invoices = d.invoices || [];
+        DB.links = d.links || [];
+        DB.settings = Object.assign({ office: "01011523069" }, d.settings || {});
+      }
+    } catch (e) { console.warn("load failed", e); }
+    // the built-in catalogue lives in LINK_CATS; drop any copy saved by an older version
+    DB.links = (DB.links || []).filter(function (l) { return l && CAT_URLS.indexOf(l.url) < 0; });
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(DB)); }
+    catch (e) { toast("مقدرتش أحفظ — المساحة على الجهاز مليانة؟"); }
+  }
+
+  var toastTimer = null;
+  function toast(msg) {
+    var t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove("show"); }, 1800);
+  }
+
+  function copyText(text, okMsg) {
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.top = "-1000px";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); toast(okMsg); } catch (e) { toast("اختار النص وانسخه بإيدك"); }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast(okMsg); }, fallback);
+    } else fallback();
+  }
+
+  /* ---------------- tabs ---------------- */
+  var VIEWS = ["requests", "passport", "tasks", "money", "links"];
+  function showView(v) {
+    VIEWS.forEach(function (k) { $("view-" + k).classList.toggle("hidden", k !== v); });
+    var btns = $("tabs").querySelectorAll("button");
+    for (var i = 0; i < btns.length; i++) btns[i].classList.toggle("on", btns[i].dataset.view === v);
+    window.scrollTo(0, 0);
+  }
+  $("tabs").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-view]");
+    if (b) showView(b.dataset.view);
+  });
+
+  /* ---------------- settings ---------------- */
+  $("btnSettings").addEventListener("click", function () {
+    var p = $("settingsPanel");
+    p.classList.toggle("hidden");
+    $("setOffice").value = DB.settings.office || "";
+    if (!p.classList.contains("hidden")) p.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+  $("setOffice").addEventListener("change", function () {
+    DB.settings.office = $("setOffice").value.replace(/[^\d+]/g, "");
+    save(); toast("اتحفظ رقم المكتب");
+  });
+  $("btnExport").addEventListener("click", function () {
+    var blob = new Blob([JSON.stringify(DB, null, 2)], { type: "application/json" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "oldwolf-backup-" + new Date().toISOString().slice(0, 10) + ".json";
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+  });
+  $("btnWipe").addEventListener("click", function () {
+    if (!confirm("هتمسح كل الطلبات والمهام والحسابات من الجهاز. متأكد؟")) return;
+    DB = { requests: [], tasks: [], invoices: [], links: [], settings: DB.settings };
+    save(); renderAll(); toast("اتمسح كله");
+  });
+
+  /* ---------------- requests ---------------- */
+  var reqFilter = "all";
+  var pendingPassport = null;
+
+  $("btnNewRequest").addEventListener("click", function () {
+    $("reqForm").classList.toggle("hidden");
+  });
+  $("btnCancelRequest").addEventListener("click", function () {
+    $("reqForm").classList.add("hidden");
+    clearReqForm();
+  });
+  function clearReqForm() {
+    $("rName").value = ""; $("rPhone").value = ""; $("rNote").value = "";
+    $("rService").selectedIndex = 0;
+  }
+  $("btnSaveRequest").addEventListener("click", function () {
+    addRequest({
+      name: $("rName").value.trim(),
+      phone: $("rPhone").value.trim(),
+      service: $("rService").value,
+      note: $("rNote").value.trim(),
+    });
+    clearReqForm();
+    $("reqForm").classList.add("hidden");
+  });
+
+  function addRequest(data) {
+    if (!data.name && !data.phone) return toast("اكتب الاسم أو الموبايل على الأقل");
+    DB.requests.unshift({
+      id: uid(), created: new Date().toISOString(),
+      name: data.name || "", phone: data.phone || "",
+      service: data.service || "أخرى", note: data.note || "",
+      status: "new", passport: data.passport || null
+    });
+    save(); renderRequests(); toast("اتحفظ الطلب");
+  }
+
+  function reqActionsHtml(r) {
+    var next = r.status === "new" ? "doing" : r.status === "doing" ? "done" : "";
+    var label = r.status === "new" ? "ابدأ" : r.status === "doing" ? "خلص" : "";
+    var out = '<div class="acts">';
+    if (next) out += '<button class="btn sm ghost" data-act="advance" data-id="' + r.id + '">' + label + "</button>";
+    if (r.passport) out += '<button class="btn sm ghost" data-act="copypass" data-id="' + r.id + '">نسخ بيانات الجواز</button>';
+    out += '<button class="btn sm danger" data-act="del" data-id="' + r.id + '">حذف</button></div>';
+    return out;
+  }
+
+  function renderRequests() {
+    var counts = { all: DB.requests.length, new: 0, doing: 0, done: 0 };
+    DB.requests.forEach(function (r) { counts[r.status] = (counts[r.status] || 0) + 1; });
+    var f = $("reqFilters");
+    f.innerHTML = "";
+    [["all", "الكل"], ["new", "جديد"], ["doing", "شغال"], ["done", "خلص"]].forEach(function (c) {
+      var b = document.createElement("button");
+      b.className = "chip" + (reqFilter === c[0] ? " on" : "");
+      b.type = "button";
+      b.textContent = c[1] + " (" + (counts[c[0]] || 0) + ")";
+      b.onclick = function () { reqFilter = c[0]; renderRequests(); };
+      f.appendChild(b);
+    });
+
+    var list = $("reqList");
+    var rows = DB.requests.filter(function (r) { return reqFilter === "all" || r.status === reqFilter; });
+    if (!rows.length) { list.innerHTML = '<div class="card empty">مفيش طلبات هنا. اضغط «طلب جديد».</div>'; return; }
+    list.innerHTML = rows.map(function (r) {
+      var st = r.status === "new" ? "جديد" : r.status === "doing" ? "شغال" : "خلص";
+      var pp = r.passport ? '<div class="m">جواز: ' + esc(r.passport.number || "") + " — ينتهي " + esc(r.passport.expiry || "") + "</div>" : "";
+      return '<div class="item"><div class="t"><div class="n">' + esc(r.name || "بدون اسم") + '</div><span class="pill ' + r.status + '">' + st + "</span></div>" +
+        '<div class="m">' + esc(r.service) + (r.phone ? " — " + esc(r.phone) : "") + "</div>" +
+        (r.note ? '<div class="m" style="direction:rtl;text-align:right">' + esc(r.note) + "</div>" : "") + pp +
+        reqActionsHtml(r) + "</div>";
+    }).join("");
+  }
+
+  $("reqList").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-act]");
+    if (!b) return;
+    var id = b.dataset.id;
+    var r = DB.requests.filter(function (x) { return x.id === id; })[0];
+    if (!r) return;
+    if (b.dataset.act === "advance") {
+      r.status = r.status === "new" ? "doing" : r.status === "doing" ? "done" : "done";
+      save(); renderRequests();
+    } else if (b.dataset.act === "del") {
+      if (!confirm("تحذف الطلب؟")) return;
+      DB.requests = DB.requests.filter(function (x) { return x.id !== id; });
+      save(); renderRequests();
+    } else if (b.dataset.act === "copypass") {
+      copyText(passportCopyText(r.passport), "اتنسخت بيانات الجواز");
+    }
+  });
+
+  function passportCopyText(p) {
+    if (!p) return "";
+    var order = [["SURNAME", "surname"], ["GIVEN NAMES", "given"], ["PASSPORT NO", "number"], ["NATIONALITY", "nationality"], ["DATE OF BIRTH", "dob"], ["SEX", "sex"], ["PLACE OF BIRTH", "place"], ["DATE OF ISSUE", "issue"], ["DATE OF EXPIRY", "expiry"], ["AUTHORITY", "authority"], ["PERSONAL NO", "personal"]];
+    var out = [];
+    order.forEach(function (o) { if (p[o[1]]) out.push(o[0] + ": " + p[o[1]]); });
+    if (p.mrz) out.push("MRZ:\n" + p.mrz);
+    return out.join("\n");
+  }
+
+  /* ---------------- passport reader ---------------- */
+  var PP_FIELDS = [
+    { key: "surname", label: "اللقب / Surname" },
+    { key: "given", label: "الأسماء / Given names" },
+    { key: "number", label: "رقم الجواز / Passport No." },
+    { key: "nationality", label: "الجنسية / Nationality" },
+    { key: "dob", label: "تاريخ الميلاد / Date of birth" },
+    { key: "sex", label: "النوع / Sex" },
+    { key: "place", label: "مكان الميلاد / Place of birth" },
+    { key: "issue", label: "تاريخ الإصدار / Date of issue" },
+    { key: "expiry", label: "تاريخ الانتهاء / Date of expiry" },
+    { key: "authority", label: "جهة الإصدار / Authority" },
+    { key: "personal", label: "الرقم القومي / Personal No." }
+  ];
+  var STAGE = {
+    engine: "بجهّز محرك القراءة (أول مرة بس)…",
+    mrz: "بقرأ سطر الـMRZ…",
+    visual: "بقرأ بيانات الصفحة…",
+    done: "خلصت"
+  };
+  var ppPreviewUrl = null;
+  var ppLast = null;
+
+  function ppStart(file) {
+    if (!file) return;
+    if (ppPreviewUrl) URL.revokeObjectURL(ppPreviewUrl);
+    ppPreviewUrl = URL.createObjectURL(file);
+    $("ppThumb").src = ppPreviewUrl;
+    $("ppPick").classList.add("hidden");
+    $("ppResult").classList.add("hidden");
+    $("ppWork").classList.remove("hidden");
+    $("ppBar").style.width = "5%";
+    $("ppStage").textContent = STAGE.engine;
+
+    PX.analyze(file, CFG, function (stage, p) {
+      if (STAGE[stage]) $("ppStage").textContent = STAGE[stage];
+      $("ppBar").style.width = Math.round(Math.max(0, Math.min(1, p)) * 100) + "%";
+    }).then(function (res) {
+      ppLast = res;
+      window.__ppLast = res;
+      ppRender(res);
+      $("ppWork").classList.add("hidden");
+      $("ppResult").classList.remove("hidden");
+    }).catch(function (err) {
+      console.error(err);
+      $("ppWork").classList.add("hidden");
+      $("ppResult").classList.remove("hidden");
+      $("ppBanner").className = "banner bad";
+      $("ppBanner").textContent = "مقدرتش أقرأ الصورة: " + (err && err.message ? err.message : "خطأ") + ". جرّب صورة أوضح.";
+      $("ppFields").innerHTML = "";
+      $("ppNotes").classList.add("hidden");
+    });
+  }
+
+  function ppRender(res) {
+    var f = res.fields || {};
+    var banner = $("ppBanner");
+    if (res.verified) { banner.className = "banner ok"; banner.textContent = "✔ تم التحقق — أرقام الفحص في الـMRZ مطابقة"; }
+    else if (res.ok) { banner.className = "banner warn"; banner.textContent = "⚠ قراءة جزئية — راجع البيانات"; }
+    else { banner.className = "banner bad"; banner.textContent = "✖ مقدرتش أقرأ الـMRZ — جرّب صورة أوضح"; }
+
+    var notes = $("ppNotes");
+    notes.innerHTML = "";
+    var ws = res.warnings || [];
+    if (ws.length) { notes.classList.remove("hidden"); ws.forEach(function (w) { var li = document.createElement("li"); li.textContent = w; notes.appendChild(li); }); }
+    else notes.classList.add("hidden");
+
+    var box = $("ppFields");
+    box.innerHTML = "";
+    PP_FIELDS.forEach(function (fd) {
+      var row = document.createElement("div");
+      row.className = "fld";
+      var left = document.createElement("div");
+      var lab = document.createElement("label");
+      lab.className = "lb";
+      lab.style.margin = "0";
+      lab.textContent = fd.label;
+      if (res.origin && res.origin[fd.key] === "visual") { var b = document.createElement("span"); b.className = "badge"; b.textContent = "من الصورة"; lab.appendChild(b); }
+      left.appendChild(lab);
+      var r = document.createElement("div");
+      r.className = "row";
+      var inp = document.createElement("input");
+      inp.type = "text"; inp.value = f[fd.key] || ""; inp.placeholder = "مش مقروء — اكتبه";
+      inp.spellcheck = false; inp.dataset.key = fd.key;
+      if (!inp.value) inp.classList.add("empty");
+      inp.addEventListener("input", function () { inp.classList.toggle("empty", !inp.value); });
+      var btn = document.createElement("button");
+      btn.className = "copy"; btn.type = "button"; btn.textContent = "نسخ"; btn.title = "نسخ";
+      btn.addEventListener("click", function () { if (!inp.value) return toast("مفيش حاجة"); copyText(inp.value, "اتنسخ"); });
+      r.appendChild(inp); r.appendChild(btn);
+      row.appendChild(left); row.appendChild(r);
+      box.appendChild(row);
+    });
+
+    var lines = res.mrzLines || [];
+    if (lines.length) { $("ppMrzWrap").classList.remove("hidden"); $("ppMrz").textContent = lines.join("\n"); }
+    else $("ppMrzWrap").classList.add("hidden");
+
+    $("ppSaveForm").classList.add("hidden");
+  }
+
+  function ppValues() {
+    var out = {};
+    var inputs = $("ppFields").querySelectorAll("input");
+    for (var i = 0; i < inputs.length; i++) out[inputs[i].dataset.key] = inputs[i].value.trim();
+    out.mrz = $("ppMrz").textContent.trim();
+    return out;
+  }
+
+  $("btnCamera").addEventListener("click", function () { $("fileCamera").click(); });
+  $("btnFile").addEventListener("click", function () { $("filePick").click(); });
+  $("fileCamera").addEventListener("change", function (e) { ppStart(e.target.files[0]); });
+  $("filePick").addEventListener("change", function (e) { ppStart(e.target.files[0]); });
+  $("btnReset").addEventListener("click", function () {
+    if (ppPreviewUrl) { URL.revokeObjectURL(ppPreviewUrl); ppPreviewUrl = null; }
+    ppLast = null;
+    $("ppResult").classList.add("hidden");
+    $("ppWork").classList.add("hidden");
+    $("ppPick").classList.remove("hidden");
+    $("ppFields").innerHTML = "";
+    $("ppMrz").textContent = "";
+    $("filePick").value = ""; $("fileCamera").value = "";
+  });
+  $("btnCopyAll").addEventListener("click", function () {
+    var t = passportCopyText(ppValues());
+    if (!t) return toast("مفيش بيانات");
+    copyText(t, "اتنسخت كل البيانات");
+  });
+  $("btnSaveToRequest").addEventListener("click", function () {
+    $("ppSaveForm").classList.toggle("hidden");
+  });
+  $("btnCancelSave").addEventListener("click", function () { $("ppSaveForm").classList.add("hidden"); });
+  $("btnConfirmSave").addEventListener("click", function () {
+    var p = ppValues();
+    addRequest({ name: $("ppName").value.trim(), phone: $("ppPhone").value.trim(), service: "تأشيرة سياحية", note: "", passport: p });
+    $("ppSaveForm").classList.add("hidden");
+    $("ppName").value = ""; $("ppPhone").value = "";
+    showView("requests");
+  });
+
+  var drop = $("ppDrop");
+  ["dragenter", "dragover"].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add("over"); }); });
+  ["dragleave", "drop"].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove("over"); }); });
+  drop.addEventListener("drop", function (e) {
+    var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (f) ppStart(f);
+  });
+  document.addEventListener("paste", function (e) {
+    if ($("view-passport").classList.contains("hidden")) return;
+    var files = (e.clipboardData && e.clipboardData.files) || [];
+    if (files.length) ppStart(files[0]);
+  });
+
+  /* ---------------- tasks ---------------- */
+  $("btnAddTask").addEventListener("click", function () {
+    var t = $("tTitle").value.trim();
+    if (!t) return toast("اكتب المهمة");
+    DB.tasks.unshift({ id: uid(), title: t, due: $("tDue").value || "", who: $("tWho").value.trim(), done: false, created: new Date().toISOString() });
+    $("tTitle").value = ""; $("tDue").value = ""; $("tWho").value = "";
+    save(); renderTasks(); toast("اتضافت");
+  });
+  $("tTitle").addEventListener("keydown", function (e) { if (e.key === "Enter") $("btnAddTask").click(); });
+
+  function renderTasks() {
+    var list = $("taskList");
+    var open = DB.tasks.filter(function (t) { return !t.done; }).length;
+    $("taskCount").textContent = open + " مفتوحة";
+    if (!DB.tasks.length) { list.innerHTML = '<div class="empty">مفيش مهام</div>'; return; }
+    list.innerHTML = DB.tasks.map(function (t) {
+      var late = t.due && !t.done && t.due < new Date().toISOString().slice(0, 10);
+      return '<div class="item"><div class="t" style="align-items:flex-start">' +
+        '<div style="display:flex;gap:9px;align-items:flex-start"><input type="checkbox" data-act="toggle" data-id="' + t.id + '" ' + (t.done ? "checked" : "") + ' style="width:20px;height:20px;margin-top:2px">' +
+        '<div><div class="n" style="' + (t.done ? "text-decoration:line-through;color:#8ba39d" : "") + '">' + esc(t.title) + "</div>" +
+        (t.due || t.who ? '<div class="m">' + (t.due ? (late ? "متأخرة: " : "") + esc(t.due) : "") + (t.who ? " — " + esc(t.who) : "") + "</div>" : "") +
+        "</div></div>" +
+        '<button class="btn sm danger" data-act="del" data-id="' + t.id + '" type="button">حذف</button></div></div>';
+    }).join("");
+  }
+  $("taskList").addEventListener("click", function (e) {
+    var el = e.target.closest("[data-act]");
+    if (!el) return;
+    var id = el.dataset.id;
+    var t = DB.tasks.filter(function (x) { return x.id === id; })[0];
+    if (!t) return;
+    if (el.dataset.act === "toggle") t.done = el.checked;
+    else if (el.dataset.act === "del") DB.tasks = DB.tasks.filter(function (x) { return x.id !== id; });
+    save(); renderTasks();
+  });
+
+  /* ---------------- money ---------------- */
+  var invRows = [{ desc: "", qty: 1, price: 0 }];
+
+  function renderInvRows() {
+    var box = $("invRows");
+    box.innerHTML = "";
+    invRows.forEach(function (r, i) {
+      var d = document.createElement("div");
+      d.className = "row3";
+      d.style.marginBottom = "6px";
+      d.innerHTML = '<div><input type="text" data-i="' + i + '" data-f="desc" placeholder="البيان" value="' + esc(r.desc) + '"></div>' +
+        '<div><input type="number" data-i="' + i + '" data-f="qty" min="1" value="' + r.qty + '"></div>' +
+        '<div><input type="number" data-i="' + i + '" data-f="price" min="0" step="0.01" value="' + r.price + '"></div>' +
+        '<button class="btn sm danger" data-i="' + i + '" data-f="del" type="button">×</button>';
+      box.appendChild(d);
+    });
+    var total = invRows.reduce(function (s, r) { return s + (Number(r.qty) || 0) * (Number(r.price) || 0); }, 0);
+    $("invTotal").textContent = total.toLocaleString("en-US", { maximumFractionDigits: 2 });
+  }
+  $("invRows").addEventListener("input", function (e) {
+    var el = e.target;
+    var i = Number(el.dataset.i), f = el.dataset.f;
+    if (f === "desc") invRows[i].desc = el.value;
+    if (f === "qty") invRows[i].qty = Number(el.value) || 0;
+    if (f === "price") invRows[i].price = Number(el.value) || 0;
+    var total = invRows.reduce(function (s, r) { return s + (Number(r.qty) || 0) * (Number(r.price) || 0); }, 0);
+    $("invTotal").textContent = total.toLocaleString("en-US", { maximumFractionDigits: 2 });
+  });
+  $("invRows").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-f=del]");
+    if (!b) return;
+    invRows.splice(Number(b.dataset.i), 1);
+    if (!invRows.length) invRows.push({ desc: "", qty: 1, price: 0 });
+    renderInvRows();
+  });
+  $("btnAddRow").addEventListener("click", function () { invRows.push({ desc: "", qty: 1, price: 0 }); renderInvRows(); });
+  $("btnSaveInvoice").addEventListener("click", function () {
+    var title = $("invTitle").value.trim();
+    var rows = invRows.filter(function (r) { return r.desc || Number(r.price); });
+    if (!rows.length) return toast("ضيف بند واحد على الأقل");
+    var total = rows.reduce(function (s, r) { return s + (Number(r.qty) || 0) * (Number(r.price) || 0); }, 0);
+    DB.invoices.unshift({ id: uid(), created: new Date().toISOString(), title: title || "حساب", rows: rows, total: total, paid: false });
+    invRows = [{ desc: "", qty: 1, price: 0 }];
+    $("invTitle").value = "";
+    save(); renderInvRows(); renderInvoices(); toast("اتحفظ الحساب");
+  });
+  function money(n) { return (Number(n) || 0).toLocaleString("en-US", { maximumFractionDigits: 2 }); }
+  function renderInvoices() {
+    var list = $("invList");
+    var outstanding = DB.invoices.filter(function (i) { return !i.paid; }).reduce(function (s, i) { return s + i.total; }, 0);
+    $("invOutstanding").textContent = money(outstanding);
+    if (!DB.invoices.length) { list.innerHTML = '<div class="empty">مفيش حسابات محفوظة</div>'; return; }
+    list.innerHTML = DB.invoices.map(function (i) {
+      return '<div class="item"><div class="t"><div class="n">' + esc(i.title) + '</div><span class="pill ' + (i.paid ? "done" : "doing") + '">' + (i.paid ? "اتدفع" : "مستحق") + "</span></div>" +
+        '<div class="m">' + money(i.total) + " — " + i.rows.length + " بند</div>" +
+        '<div class="acts"><button class="btn sm ghost" data-act="paid" data-id="' + i.id + '">' + (i.paid ? "رجّع مستحق" : "اتدفع") + "</button>" +
+        '<button class="btn sm danger" data-act="del" data-id="' + i.id + '">حذف</button></div></div>';
+    }).join("");
+  }
+  $("invList").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-act]");
+    if (!b) return;
+    var id = b.dataset.id;
+    var inv = DB.invoices.filter(function (x) { return x.id === id; })[0];
+    if (!inv) return;
+    if (b.dataset.act === "paid") inv.paid = !inv.paid;
+    else DB.invoices = DB.invoices.filter(function (x) { return x.id !== id; });
+    save(); renderInvoices();
+  });
+
+  /* ---------------- links ---------------- */
+  function linkCard(name, url) {
+    return '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer"><span><b>' + esc(name) + '</b><span class="u">' + esc(url) + "</span></span></a>";
+  }
+
+  function renderLinks() {
+    $("linkCats").innerHTML = LINK_CATS.map(function (c) {
+      return '<div class="lgroup"><h3>' + esc(c.title) + '</h3><div class="links">' +
+        c.items.map(function (l) { return linkCard(l.name, l.url); }).join("") + "</div></div>";
+    }).join("");
+    var box = $("linkList");
+    if (!DB.links.length) { box.innerHTML = '<div class="empty">لسه مفيش روابط من عندك. زوّد اللي بتستخدمه.</div>'; return; }
+    box.innerHTML = DB.links.map(function (l, i) {
+      return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer"><span><b>' + esc(l.name) + '</b><span class="u">' + esc(l.url) + "</span></span>" +
+        '<button class="btn sm danger" data-act="del" data-i="' + i + '" type="button">حذف</button></a>';
+    }).join("");
+  }
+  $("linkList").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-act=del]");
+    if (!b) return;
+    e.preventDefault();
+    DB.links.splice(Number(b.dataset.i), 1);
+    save(); renderLinks();
+  });
+  $("btnAddLink").addEventListener("click", function () {
+    var name = $("lkName").value.trim();
+    var url = $("lkUrl").value.trim();
+    if (!name || !/^https?:\/\//i.test(url)) return toast("اكتب اسم ولينك يبدأ بـ https://");
+    DB.links.push({ name: name, url: url });
+    $("lkName").value = ""; $("lkUrl").value = "";
+    save(); renderLinks(); toast("اتضاف");
+  });
+
+  /* ---------------- boot ---------------- */
+  function renderAll() { renderRequests(); renderTasks(); renderInvoices(); renderInvRows(); renderLinks(); }
+  load();
+  renderAll();
+  $("setOffice").value = DB.settings.office || "";
+  if (CFG.initialView && VIEWS.indexOf(CFG.initialView) >= 0) showView(CFG.initialView);
+})();
+</script>
+</body>
+</html>
