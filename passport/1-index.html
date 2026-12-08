@@ -1,0 +1,2818 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob:; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline' blob: 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' data: blob:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#0f2a24">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Wolf Desk">
+<title>Wolf Desk — مكتب أولد وولف</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+  :root{
+    --ink:#0f1f1c; --ink-soft:#4c655f; --line:#e3eae7; --line-2:#eef3f1; --bg:#f1f5f3;
+    --card:#fff; --brand:#0f5d4c; --brand-2:#0c2620; --brand-soft:#e9f4f0; --gold:#b98a2f;
+    --ok:#0d7a4d; --ok-bg:#e6f6ee; --warn:#8a5a06; --warn-bg:#fdf3e0; --bad:#9b2226; --bad-bg:#fdeaea;
+    --r:16px; --r-sm:12px; --shadow:0 1px 2px rgba(12,38,32,.05),0 14px 30px -24px rgba(12,38,32,.55);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-size:15px;line-height:1.55;-webkit-text-size-adjust:100%;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif}
+  .wrap{max-width:880px;margin:0 auto;padding:0 16px calc(126px + env(safe-area-inset-bottom))}
+  header.top{background:linear-gradient(155deg,#0c2620 0%,#12594a 145%);color:#fff;padding:18px;margin:0 -16px 16px;border-radius:0 0 22px 22px;display:flex;align-items:center;gap:12px;box-shadow:0 18px 34px -30px rgba(12,38,32,.95)}
+  .logochip{display:inline-flex;align-items:center;justify-content:center;background:#fff;border-radius:11px;padding:4px;flex:0 0 auto;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+  .logochip img{height:32px;width:auto;display:block}
+  header.top h1{margin:0;font-size:19px;font-weight:700;letter-spacing:-.2px;flex:1}
+  header.top .sub{font-size:11.5px;color:#a6c7bd;font-weight:400;display:block;margin-top:3px;letter-spacing:.1px}
+  .iconbtn{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.18);color:#fff;padding:0 13px;height:36px;border-radius:11px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:14px;box-shadow:var(--shadow)}
+  .card h2{margin:0 0 4px;font-size:15.5px;font-weight:700;letter-spacing:-.1px}
+  .card h2 + .muted{margin:0 0 14px}
+  .btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:11px 16px;border-radius:var(--r-sm);border:1px solid transparent;background:var(--brand);color:#fff;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit;width:100%;text-align:center;box-shadow:0 10px 20px -16px rgba(15,93,76,.95);transition:background .15s,transform .1s}
+  .btn:active{transform:translateY(1px)}
+  .btn.ghost{background:#fff;color:var(--brand);border-color:var(--line);box-shadow:none}
+  .btn.sm{min-height:38px;font-size:13px;padding:6px 12px;width:auto;border-radius:10px}
+  .btn.danger{background:#fff;color:var(--bad);border-color:#f0cfcf;box-shadow:none}
+  .btn[disabled]{opacity:.5;pointer-events:none}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .row3{display:grid;grid-template-columns:2fr .6fr .8fr auto;gap:10px;align-items:end}
+  label.lb{font-size:11.5px;color:var(--ink-soft);display:block;margin:0 0 5px;font-weight:600}
+  input[type=text],input[type=tel],input[type=date],input[type=number],select,textarea{
+    width:100%;min-height:46px;border:1px solid var(--line);border-radius:var(--r-sm);padding:11px 13px;font-size:15px;
+    font-family:inherit;background:#fcfdfd;color:var(--ink);transition:border-color .15s,box-shadow .15s,background .15s
+  }
+  input:focus,select:focus,textarea:focus{outline:0;border-color:#a6cdc0;box-shadow:0 0 0 3px rgba(166,205,192,.32);background:#fff}
+  .privacy{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;line-height:1.55;color:#1f5a4b;background:var(--brand-soft);border:1px solid #d6eae1;border-radius:var(--r-sm);padding:11px 13px}
+  .tabs{position:fixed;inset-inline:0;bottom:0;background:rgba(255,255,255,.97);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(7,1fr);z-index:20;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -10px 24px -22px rgba(12,38,32,.9)}
+  .tabs button{background:none;border:0;padding:10px 1px 11px;font-family:inherit;font-size:9.5px;letter-spacing:0;color:#7c968f;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;white-space:nowrap;min-width:0;position:relative}
+  .tabs button b{font-size:19px;font-weight:400;line-height:1}
+  .tabs button.on{color:var(--brand);font-weight:700}
+  .tabs button.on::after{content:"";position:absolute;top:0;width:26px;height:3px;border-radius:0 0 4px 4px;background:var(--brand)}
+  @media(min-width:820px){
+    .tabs{position:sticky;top:0;inset-inline:auto;bottom:auto;margin:0 -16px 16px;border-top:0;border-bottom:1px solid var(--line);border-radius:0 0 16px 16px;box-shadow:0 10px 24px -26px rgba(12,38,32,.8)}
+    .tabs button{font-size:13px;padding:13px 6px;flex-direction:row;gap:7px}
+    .tabs button b{font-size:17px}
+    .tabs button.on::after{display:none}
+    .wrap{padding-bottom:28px}
+  }
+  .homegrid{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+  @media(min-width:820px){.homegrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+  .building{position:relative}
+  .office{position:relative;height:calc(100vh - 300px);min-height:470px;max-height:600px;overflow:hidden;border-radius:20px 20px 0 0;background:radial-gradient(125% 85% at 50% 18%,#17493d 0%,#0a221c 72%);perspective:900px;perspective-origin:50% 36%;box-shadow:var(--shadow)}
+  .room{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(10deg)}
+  .office.on .room{animation:officeSway 24s ease-in-out infinite}
+  @keyframes officeSway{0%,100%{transform:rotateX(10deg) rotateY(-2.5deg)}50%{transform:rotateX(10deg) rotateY(2.5deg)}}
+  @media (prefers-reduced-motion: reduce){.office.on .room{animation:none}}
+  .wall{position:absolute;left:7%;right:7%;top:2%;height:34%;border-radius:14px 14px 0 0;background:linear-gradient(180deg,#1a5144,#0d332a);transform:translateZ(-150px);box-shadow:0 34px 54px -34px #000}
+  .frame{position:absolute;left:50%;top:2%;width:34%;max-width:136px;transform:translateX(-50%) translateZ(-146px);background:rgba(255,255,255,.95);border-radius:12px;padding:9px 8px 7px;text-align:center;box-shadow:0 16px 26px -16px #000;border:0;cursor:pointer;font-family:inherit}
+  .frame img{height:24px;width:auto;display:block;margin:0 auto 5px}
+  .frame span{font-size:9.5px;font-weight:700;color:#0f5d4c;letter-spacing:.1px;display:block;line-height:1.3}
+  .board{position:absolute;left:9%;top:15%;width:23%;height:19%;border-radius:8px;background:rgba(233,244,240,.9);transform:translateZ(-146px) rotateY(14deg);padding:6px 5px;display:flex;flex-direction:column;gap:4px;box-shadow:0 14px 22px -16px #000}
+  .board i{display:block;height:4px;border-radius:3px;background:#0f5d4c;opacity:.55}
+  .board i:nth-child(2){width:78%}
+  .board i:nth-child(3){width:60%}
+  .floor{position:absolute;left:-16%;right:-16%;bottom:-8%;height:84%;background:linear-gradient(180deg,#215647,#0c2721);transform:rotateX(74deg);transform-origin:bottom center;border-radius:50% 50% 0 0/14% 14% 0 0}
+  .rug{position:absolute;left:26%;right:26%;bottom:7%;height:20%;background:radial-gradient(circle at 50% 40%,#2f6d5c,#194438);transform:rotateX(74deg);transform-origin:bottom center;border-radius:50%;opacity:.9}
+  .desk{position:absolute;left:50%;bottom:20%;width:62%;transform:translateX(-50%);transform-style:preserve-3d}
+  .desk .dtop{display:block;height:24px;background:linear-gradient(180deg,#4a8b77,#2d6353);border-radius:7px;transform:rotateX(64deg);transform-origin:bottom center;box-shadow:0 18px 26px -20px #000}
+  .desk .dfront{display:block;height:52px;background:linear-gradient(180deg,#245046,#163830);border-radius:0 0 9px 9px;margin-top:-3px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+  .cab{position:absolute;left:12%;bottom:22%;width:24%;transform-style:preserve-3d}
+  .cab .ctop{display:block;height:12px;background:linear-gradient(180deg,#3c7a67,#2a5a4b);border-radius:5px;transform:rotateX(64deg);transform-origin:bottom center}
+  .cab .cfront{display:block;height:74px;background:linear-gradient(180deg,#1f463c,#14322b);border-radius:0 0 7px 7px;margin-top:-2px}
+  .plant{position:absolute;right:12%;bottom:24%;width:16%;transform-style:preserve-3d}
+  .plant .pot{display:block;height:20px;background:linear-gradient(180deg,#8a5a3a,#5d3a24);border-radius:4px 4px 8px 8px}
+  .plant .leaf{position:absolute;bottom:18px;width:16px;height:44px;background:linear-gradient(180deg,#3f8b6c,#205744);border-radius:50% 50% 40% 40%;transform-origin:bottom center}
+  .plant .l1{left:6%;transform:rotate(-16deg)}
+  .plant .l2{left:40%;height:56px;transform:rotate(2deg)}
+  .plant .l3{left:70%;transform:rotate(18deg)}
+  .window{position:absolute;right:9%;top:5%;width:22%;height:14%;background:linear-gradient(180deg,#cfe6dd,#93c0b1);border-radius:9px;transform:translateZ(-148px) rotateY(-13deg);box-shadow:inset 0 0 0 3px rgba(255,255,255,.55),0 14px 24px -18px #000}
+  .window::before,.window::after{content:"";position:absolute;background:rgba(255,255,255,.6)}
+  .window::before{left:50%;top:0;bottom:0;width:2px}
+  .window::after{top:50%;left:0;right:0;height:2px}
+  .monitor{position:absolute;left:55%;bottom:34%;width:20%;height:11%;background:#0b241e;border:2px solid #356f5e;border-radius:6px;transform:perspective(340px) rotateX(38deg);box-shadow:0 12px 18px -14px #000;z-index:2}
+  .monitor::after{content:"";position:absolute;inset:14%;background:linear-gradient(180deg,#a8dcca,#4f9c85);border-radius:3px;opacity:.92}
+  .tray{position:absolute;left:28%;bottom:35%;width:15%;height:8%;background:linear-gradient(180deg,#2f6a5a,#1b4038);border-radius:5px;transform:perspective(340px) rotateX(52deg);box-shadow:0 10px 16px -12px #000;z-index:2}
+  .tray::after{content:"";position:absolute;left:9%;right:9%;top:-24%;height:24%;background:#e9f4f0;border-radius:3px;opacity:.95}
+  .book{position:absolute;left:45%;bottom:33%;width:12%;height:7%;background:linear-gradient(160deg,#123a30,#0d2b24);border-radius:4px;transform:perspective(340px) rotateX(48deg) rotate(-7deg);box-shadow:0 10px 16px -12px #000;z-index:2}
+  .book::after{content:"";position:absolute;left:14%;right:14%;top:16%;height:26%;background:#e8c777;border-radius:2px;opacity:.9}
+  .room .desk,.room .monitor,.room .plant,.room .cab,.room .tray,.room .book,.room .board{display:none}
+  .pxface{position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:calc(100vh - 205px);padding:14px 12px 0;background:linear-gradient(180deg,#0a221c 0%,#0d2c25 46%,#123f34 46%,#123f34 100%);border-radius:6px;box-shadow:inset 0 0 0 3px #08201a}
+  .pxbld{position:relative;margin-bottom:0;border:3px solid #1d5c4b;background:repeating-conic-gradient(#17493d 0 25%,#143f35 0 50%) 0 0/18px 18px;padding:12px 12px 0;border-radius:4px 4px 0 0}
+  .pxroof{height:10px;margin:-12px -12px 10px;background:repeating-linear-gradient(90deg,#b98a2f 0 8px,#8a6620 8px 16px);border-bottom:3px solid #08201a}
+  .pxsign{display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;padding:12px;border:3px solid #b98a2f;background:#0b241e;border-radius:3px;font-family:inherit;cursor:pointer;color:#eaf5f0}
+  .pxsign img{height:32px;width:auto}
+  .pxsign span{font-size:15px;font-weight:800}
+  .pxsign em{font-style:normal;font-size:10px;letter-spacing:2px;color:#8fd3ba;font-weight:700}
+  .pxdoors{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 0}
+  .pxdoor{position:relative;display:flex;flex-direction:column;gap:2px;padding:11px 9px;background:linear-gradient(180deg,#15493c,#0e332b);border:3px solid #1d5c4b;border-radius:3px;font-family:inherit;color:#eaf5f0;cursor:pointer;text-align:center}
+  .pxdoor:active{transform:translateY(1px)}
+  .pxdoor b{font-size:12px}
+  .pxdoor span{font-size:9.5px;color:#a9c9bd}
+  .pxdoor.go{background:linear-gradient(180deg,#b98a2f,#8a6620);border-color:#d8a63f;color:#20160a}
+  .pxdoor.go span{color:#3d2c0c}
+  .pxdoor em{font-style:normal;font-weight:800;color:#ffd98a}
+  .pxhall{position:relative;margin:12px -12px 0;padding:10px 12px 12px;background:#08201a;border-top:3px solid #17493d;display:flex;align-items:center;gap:8px;font-family:inherit;color:#eaf5f0;cursor:pointer;width:calc(100% + 24px);border-left:0;border-right:0;border-bottom:0;text-align:right}
+  .pxhall b{font-size:11.5px}
+  .pxhall span{font-size:9.5px;color:#a9c9bd;display:block}
+  .pxhall .crowd{display:flex;gap:2px;margin-inline-start:auto}
+  .pxhall .crowd svg{width:15px;height:21px;shape-rendering:crispEdges}
+  .pxground{flex:1;min-height:90px;margin:0 -12px;background:repeating-linear-gradient(90deg,#0b1a15 0 16px,#0e241d 16px 32px),repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 22px);border-top:4px solid #17493d;box-shadow:inset 0 8px 0 -4px #0a2b22}
+  .pxroom{position:relative;overflow:hidden;padding:0 8px 8px;border-radius:6px;background:repeating-conic-gradient(#1d5c4b 0 25%,#1a5344 0 50%) 0 0/22px 22px;box-shadow:inset 0 0 0 3px #08201a,inset 0 0 0 7px #123f34,0 10px 22px -16px #000}
+  .pxwall{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0 -8px 8px;padding:6px 8px;background:linear-gradient(180deg,#123f34,#0d3129);border-bottom:3px solid #08201a}
+  .pxwall span{font-size:10px;font-weight:800;color:#dff0e9;background:#0a2b22;border:2px solid #17493d;padding:2px 7px}
+  .pxback{font-family:inherit;font-size:10px;font-weight:700;color:#cfe9df;background:#0a2b22;border:2px solid #17493d;padding:3px 8px;cursor:pointer}
+  .pxnums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:0 0 8px}
+  .pxnum{display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 2px;background:#0a2b22;border:2px solid #17493d;font-family:inherit;color:#cfe9df;cursor:pointer;min-width:0}
+  .pxnum b{font-size:13px;color:#ffd98a}
+  .pxnum span{font-size:7.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .pxprops{display:flex;align-items:flex-end;justify-content:center;gap:14px;padding:8px 4px 2px}
+  .pxprops svg{width:26px;height:26px;shape-rendering:crispEdges;display:block}
+  .pxprops .lab{font-size:8px;font-weight:700;color:#9dc4b6;letter-spacing:.5px}
+  .pxdesk.s-manager{grid-column:1/-1;justify-self:center;width:78%;margin-bottom:2px}
+  .pxdesk.s-manager .pxtop{max-width:130px}
+  .pxdesk.s-links .pxtop{max-width:92px}
+  .pxdesk.s-money .pxtop{max-width:88px}
+  .pxdesk.s-mutr .pxtop{max-width:96px}
+  .pxdesk.s-req{transform:translateY(3px)}
+  .pxdesk.s-secretary{transform:translateY(-3px)}
+  .pxdesk.s-contact{transform:translateY(4px)}
+  .pxdesk.s-about{transform:translateY(-2px)}
+  .pxplan{padding:2px 0 0}
+  .pxplan{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}
+  @media(min-width:820px){.pxplan{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  .pxdesk{position:relative;display:flex;flex-direction:column;align-items:center;min-width:0;padding:3px 0 1px;background:none;border:0;font-family:inherit;cursor:pointer}
+  .pxdesk:active .pxp{transform:translateY(1px)}
+  .pxp{position:relative;z-index:2;margin-bottom:-4px;transition:transform .12s ease}
+  .pxp svg{display:block;width:24px;height:31px;shape-rendering:crispEdges;filter:drop-shadow(0 3px 3px rgba(0,0,0,.45))}
+  .pxtop{position:relative;z-index:1;display:flex;align-items:flex-end;justify-content:center;gap:3px;width:100%;max-width:100px;height:22px;background:linear-gradient(180deg,#d3ab74,#a8823f);border:2px solid #8a6a3f;border-top-width:3px}
+  .pxmon{width:20px;height:13px;background:#1b2b27;border:2px solid #2f4a44;margin-bottom:2px;position:relative}
+  .pxmon::after{content:"";position:absolute;left:2px;right:2px;top:2px;height:5px;background:#5fd0a8;opacity:.55}
+  .pxcup{width:5px;height:6px;background:#e6e6e6}
+  .pxtag{position:relative;z-index:3;margin-top:2px;max-width:100%;background:#0b1f19;color:#f2f8f5;font-size:8px;font-weight:700;padding:2px 5px;border:1px solid #2a5c4e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pxwait{display:flex;align-items:center;gap:8px;width:100%;margin-top:8px;padding:7px 9px;background:#0a2b22;border:2px solid #17493d;font-family:inherit;color:#eaf5f0;font-size:11px;font-weight:700;cursor:pointer;text-align:right}
+  .pxwait em{font-style:normal;margin-inline-start:auto;background:#b98a2f;color:#20160a;border-radius:99px;padding:1px 8px;font-weight:800}
+  .pxwait em.zero{background:#2a5c4e;color:#cfe9df}
+  .pxstrip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:10px 0 84px;padding:8px;background:#0b241e;border:2px solid #17493d}
+  .pxcard{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;padding:5px 2px;background:#123f34;border:2px solid #1d5c4b;font-family:inherit;cursor:pointer}
+  .pxcard svg{width:18px;height:24px;shape-rendering:crispEdges}
+  .pxcard b{font-size:7px;font-weight:700;color:#eaf5f0;text-align:center;line-height:1.2;overflow:hidden;max-height:26px}
+  .hint{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:10.5px;color:#9dc0b5;pointer-events:none}
+  .outside{display:flex;align-items:center;gap:10px;width:100%;padding:12px 14px;border:1px solid rgba(255,255,255,.08);border-top:0;border-radius:0 0 20px 20px;background:linear-gradient(180deg,#0c2a22,#071a15);font-family:inherit;cursor:pointer;text-align:right;position:relative}
+  .outside::before{content:"";position:absolute;left:50%;top:0;transform:translateX(-50%);width:66px;height:5px;background:#17493d;border-radius:0 0 6px 6px;box-shadow:0 0 0 1px rgba(255,255,255,.07)}
+  .crowd{display:flex;gap:4px;align-items:flex-end;padding-bottom:2px}
+  .crowd i{position:relative;display:block;width:11px;height:20px;background:#1f6b57;border-radius:5px 5px 2px 2px}
+  .crowd i::before{content:"";position:absolute;left:50%;top:-7px;transform:translateX(-50%);width:9px;height:9px;border-radius:50%;background:#d8a271}
+  .crowd i:nth-child(2){height:18px;background:#2b8a6f}
+  .crowd i:nth-child(3){height:22px;background:#15493c}
+  .crowd i:nth-child(4){height:17px;background:#3d8f76}
+  .crowd i.c2::before{background:#e6b48a}
+  .crowd i.c3::before{background:#c98f62}
+  .crowd i.c4::before{background:#dfa878}
+  .outlbl{flex:1;min-width:0}
+  .outlbl b{display:block;color:#eaf4ef;font-size:13.5px;font-weight:800}
+  .outlbl span{display:block;color:#8fb7a9;font-size:11px;margin-top:2px}
+  .outnum{background:#e8c777;color:#123a2f;font-weight:800;border-radius:99px;padding:3px 10px;font-size:12.5px}
+  .outnum.zero{background:#2c5b4c;color:#bcd6cc}
+  .staffrow,.waitrow{display:flex;gap:9px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;background:#fff}
+  .staffrow .av{width:34px;height:34px;border-radius:50%;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-weight:800;font-size:13px;flex:0 0 auto}
+  .staffrow .who,.waitrow .who{flex:1;min-width:0}
+  .staffrow .who b,.waitrow .who b{display:block;font-size:14px}
+  .staffrow .who span,.waitrow .who span{display:block;font-size:12px;color:var(--ink-soft);direction:ltr;text-align:right;unicode-bidi:plaintext;margin-top:1px}
+  .moregrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .moregrid button{display:flex;flex-direction:column;align-items:flex-start;gap:4px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px;font-family:inherit;font-size:14px;font-weight:800;color:#17453a;cursor:pointer;text-align:right}
+  .moregrid button span{font-size:11.5px;font-weight:600;color:var(--ink-soft)}
+  .infoblock{border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin-bottom:8px;background:#fff}
+  .infoblock b{display:block;font-size:12px;color:var(--ink-soft);font-weight:700;margin-bottom:3px}
+  .infoblock span{display:block;font-size:14.5px;direction:ltr;text-align:right;unicode-bidi:plaintext;word-break:break-word}
+  .infoblock.missing span{color:#a8701c;font-size:13px;direction:rtl;text-align:right}
+  .svc{display:inline-block;background:var(--brand-soft);color:#12493c;border:1px solid #d6eae1;border-radius:99px;padding:5px 11px;font-size:12.5px;font-weight:700;margin:0 0 6px 6px}
+
+  .cmd{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:12px 13px;display:flex;flex-direction:column;gap:7px}
+  .cmdhead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:0 2px 3px}
+  .cmdhead b{font-size:14.5px;color:var(--brand)}
+  .cmdhead span{font-size:11px;color:var(--ink-soft);font-weight:600}
+  .cmdrow{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#f6faf8;border:1px solid #e2ece8;border-radius:12px;padding:11px 12px;font-family:inherit;font-size:13.5px;font-weight:700;color:#17453a;cursor:pointer;text-align:right;min-height:46px;width:100%}
+  .cmdrow b{font-size:18px;font-weight:800;color:#0f5d4c;font-variant-numeric:tabular-nums}
+  .cmdrow b.warn{color:#a8701c}
+  .cmdrow:active{transform:translateY(1px)}
+  .cmdrow.flat{background:none;border:0;cursor:default;padding:3px 2px;min-height:0;color:#5b746e}
+  .cmdrow.flat b{font-size:13px;color:#17453a}
+  .trout{background:#f6faf8;border:1px solid #e2ece8;border-radius:12px;padding:12px 13px;font-size:15px;line-height:1.7;white-space:pre-wrap;color:#17453a;unicode-bidi:plaintext;text-align:start}
+  .gl{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:7px;background:#fff}
+  .gl b{font-size:13px}
+  .gl span{flex:1;min-width:0;font-size:12.5px;color:var(--ink-soft);direction:ltr;text-align:left;unicode-bidi:plaintext}
+  .gl button{border:0;background:none;color:#b4483a;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;padding:4px}
+  .cmdlbl{font-size:11px;font-weight:800;color:#5b746e;margin:7px 2px 2px}
+  .cmditem{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;background:none;border:0;border-top:1px solid #eef4f1;padding:8px 2px;font-family:inherit;font-size:12.5px;color:#17453a;cursor:pointer;text-align:right}
+  .cmditem span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .cmditem b{font-size:11.5px;color:#a8701c;white-space:nowrap;font-weight:700}
+
+  .logochip{border:0;font-family:inherit;cursor:pointer}
+  #hdrName{cursor:pointer}
+
+  .exp{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:var(--r-sm);padding:11px 13px;margin-bottom:8px;background:#fff}
+  .exp .who{flex:1;min-width:0}
+  .exp .who b{display:block;font-size:14px}
+  .exp .who span{display:block;font-size:11.5px;color:var(--ink-soft);direction:ltr;text-align:right;unicode-bidi:plaintext;margin-top:2px}
+  .exp .when{font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--warn-bg);color:var(--warn);white-space:nowrap}
+  .exp .when.soon{background:var(--bad-bg);color:var(--bad)}
+  .pill{font-size:11px;padding:3px 9px;border-radius:99px;background:#eff4f2;color:#5b746e;white-space:nowrap;font-weight:600}
+  .pill.new{background:#eaf1fd;color:#22518f}
+  .pill.doing{background:var(--warn-bg);color:var(--warn)}
+  .pill.done{background:var(--ok-bg);color:var(--ok)}
+  .item{border:1px solid var(--line);border-radius:var(--r-sm);padding:12px 13px;margin-bottom:9px;background:#fff}
+  .item .t{display:flex;gap:8px;align-items:center;justify-content:space-between}
+  .item .n{font-weight:700;font-size:14.5px}
+  .item .m{font-size:12.5px;color:var(--ink-soft);margin-top:3px;direction:ltr;text-align:right;unicode-bidi:plaintext}
+  .item .acts{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}
+  .empty{text-align:center;color:#93aaa4;font-size:13px;padding:20px 8px}
+  .fld{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;border-bottom:1px solid var(--line-2);padding:10px 0}
+  .fld:last-child{border-bottom:0}
+  .fld .row{display:flex;gap:7px;align-items:center}
+  .fld input{border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:15px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;direction:ltr;text-align:left;background:#fcfdfd;min-width:0;flex:1;min-height:44px}
+  .fld input.empty{background:#fffdf5;border-color:#eadfbf}
+  .badge{font-size:10.5px;padding:2px 7px;border-radius:99px;background:#eef4fd;color:#28527a;margin-inline-start:6px;font-weight:600}
+  .copy{border:1px solid var(--line);background:#fff;color:var(--brand);border-radius:10px;min-width:46px;min-height:44px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;padding:0 8px}
+  .banner{border-radius:var(--r-sm);padding:12px 14px;font-size:13.5px;font-weight:600;margin-bottom:12px;line-height:1.5}
+  .banner.ok{background:var(--ok-bg);color:var(--ok);border:1px solid #c3e7d5}
+  .banner.warn{background:var(--warn-bg);color:var(--warn);border:1px solid #f0dcb4}
+  .banner.bad{background:var(--bad-bg);color:var(--bad);border:1px solid #f2c9c9}
+  .notes{margin:9px 0 0;padding:0 18px 0 0;font-size:12.5px;color:var(--warn);line-height:1.6}
+  .bar{height:6px;background:#e3ece8;border-radius:99px;overflow:hidden;margin-top:10px}
+  .bar i{display:block;height:100%;width:0;background:var(--brand);border-radius:99px;transition:width .3s}
+  .stage{font-size:12.5px;color:var(--ink-soft);margin-top:7px;min-height:20px}
+  .drop{border:2px dashed #bdd3cb;border-radius:var(--r);padding:18px;text-align:center;color:var(--ink-soft);font-size:13.5px;background:#fbfdfc;line-height:1.6}
+  .drop.over{border-color:var(--brand);background:var(--brand-soft)}
+  .preview{display:flex;gap:11px;align-items:center;margin-bottom:11px}
+  .preview img{width:96px;height:64px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+  pre.mrz{direction:ltr;text-align:left;background:#0c2620;color:#e8f3ee;border-radius:11px;padding:11px 13px;font-size:11.5px;overflow-x:auto;margin:8px 0 0;letter-spacing:.4px;line-height:1.6}
+  .toast{position:fixed;inset-inline:0;bottom:88px;margin:0 auto;width:max-content;max-width:90vw;background:#0c2620;color:#fff;padding:10px 18px;border-radius:99px;font-size:13.5px;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none;z-index:30;box-shadow:0 14px 30px -18px rgba(12,38,32,.9)}
+  .toast.show{opacity:1;transform:none}
+  .hidden{display:none !important}
+  .lgroup{margin:0 0 18px}
+  .lgroup:last-child{margin-bottom:0}
+  .lgroup h3{margin:0 0 9px;font-size:12px;font-weight:700;color:var(--brand);display:flex;align-items:center;gap:9px;letter-spacing:.1px}
+  .lgroup h3::after{content:"";flex:1;height:1px;background:var(--line)}
+  .links{display:grid;grid-template-columns:1fr;gap:8px}
+  .links a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r-sm);text-decoration:none;color:var(--ink);background:#fff;transition:border-color .15s,background .15s}
+  .links a:hover{border-color:#c2dbd1;background:#fbfdfc}
+  .links a b{font-size:14px;font-weight:600}
+  .links a span.u{font-size:11px;color:#8ba39c;direction:ltr;text-align:left;unicode-bidi:plaintext;display:block;margin-top:2px;word-break:break-all}
+  @media(min-width:700px){ .lgroup .links{grid-template-columns:1fr 1fr} }
+  .addrow{margin-top:16px;border-top:1px solid var(--line-2);padding-top:14px}
+  .total{display:flex;justify-content:space-between;font-size:15px;font-weight:700;margin-top:12px;padding-top:11px;border-top:1px dashed var(--line)}
+  .muted{font-size:12.5px;color:var(--ink-soft);line-height:1.6}
+  .chip{display:inline-flex;gap:5px;align-items:center;font-size:12px;border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 11px;cursor:pointer;font-family:inherit;color:var(--ink-soft);margin:0 0 8px 6px;font-weight:600}
+  .chip.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <button class="logochip" id="btnHome" type="button" aria-label="رجوع للمكتب"><img src="data:image/png;base64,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" alt="أولد وولف" data-logo></button>
+    <div style="flex:1">
+      <h1 id="hdrName"><span id="hdrNameText">Wolf Desk</span> <span class="sub"><span id="hdrOffice">مكتب أولد وولف</span> — على الجهاز ده بس</span></h1>
+    </div>
+    <button class="iconbtn" id="btnSettings" type="button">الإعدادات</button>
+  </header>
+
+  <nav class="tabs" id="tabs">
+    <button data-view="office" class="on" type="button"><b></b>المكتب</button>
+    <button data-view="requests" type="button"><b></b>الطلبات</button>
+    <button data-view="passport" type="button"><b></b>الجوازات</button>
+    <button data-view="tasks" type="button"><b></b>المهام</button>
+    <button data-view="money" type="button"><b></b>المحاسب</button>
+    <button data-view="more" type="button"><b></b>المزيد</button>
+  </nav>
+
+  <!-- ================= SETTINGS ================= -->
+  <section class="card hidden" id="settingsPanel">
+    <h2>الإعدادات</h2>
+    <label class="lb">اسم المكتب</label>
+    <input type="text" id="setName" placeholder="مكتب أولد وولف">
+    <label class="lb" style="margin-top:10px">رقم واتساب المكتب (اللي صفحة العميل بتبعت عليه)</label>
+    <input type="tel" id="setOffice" placeholder="01xxxxxxxxx">
+    <label class="lb" style="margin-top:10px">لوجو المكتب</label>
+    <div style="display:flex;gap:9px;align-items:center;flex-wrap:wrap">
+      <img id="setLogoPrev" alt="" data-logo style="height:40px;width:auto;background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px">
+      <label class="btn ghost sm" style="width:auto;cursor:pointer;margin:0">تغيير اللوجو<input type="file" id="setLogo" accept="image/*" style="display:none"></label>
+      <button class="btn ghost sm" id="setLogoReset" type="button" style="width:auto">اللوجو الأصلي</button>
+    </div>
+    <label class="lb" style="margin-top:10px">لينك صفحة العميل (ده اللي تبعته للعملاء)</label>
+    <div style="display:flex;gap:8px;align-items:stretch">
+      <input type="text" id="setClientLink" readonly style="direction:ltr;text-align:left;font-size:12px">
+      <button class="btn sm" id="btnCopyClientLink" type="button" style="width:auto;white-space:nowrap">نسخ</button>
+    </div>
+    <p class="muted" style="margin:7px 0 0">لو غيّرت الرقم، انسخ اللينك من هنا تاني وابعته — الرقم بيمشي جوه اللينك نفسه، مفيش سيرفر ولا اشتراك.</p>
+    <label class="lb" style="margin-top:12px">اسم المدير (اللي يظهر في مكتب المدير والموظفين)</label>
+    <input type="text" id="setManager" placeholder="اسمك">
+    <label class="lb" style="margin-top:10px">كلام «عننا» (يظهر في قسم عننا وصفحة العميل)</label>
+    <textarea id="setAbout" rows="4" placeholder="اكتب سطرين عن المكتب. لو سيبته فاضي هيظهر كلام جاهز من خدمات المكتب."></textarea>
+    <label class="lb" style="margin-top:10px">بيانات التواصل</label>
+    <input type="email" id="setEmail" placeholder="الإيميل" style="direction:ltr;text-align:left">
+    <input type="text" id="setAddress" placeholder="العنوان" style="margin-top:8px">
+    <input type="text" id="setHours" placeholder="مواعيد العمل" style="margin-top:8px">
+    <div class="row2" style="margin-top:12px">
+      <button class="btn ghost sm" id="btnExport" type="button" style="width:100%"> نسخة احتياطية</button>
+      <button class="btn danger sm" id="btnWipe" type="button" style="width:100%"> مسح كل البيانات</button>
+    </div>
+    <p class="muted" style="margin:10px 0 0">البيانات محفوظة في المتصفح على الجهاز ده بس. النسخة الاحتياطية ملف على جهازك انت اللي تختار تحفظه فين.</p>
+  </section>
+
+  <!-- ================= 3D OFFICE (home) ================= -->
+  <section class="view" id="view-office">
+    <div class="pxface" id="officeFace">
+      <div class="pxbld">
+        <div class="pxroof"></div>
+        <button class="pxsign" id="plaqueBtn" type="button"><img src="data:image/png;base64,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" alt="" data-logo><span id="plaqueName">مكتب أولد وولف</span><em>WOLF DESK</em></button>
+        <div class="pxdoors">
+          <button class="pxdoor" data-go="links" type="button"><b>العلاقات العامة</b><span>حجوزات وروابط الحجز</span></button>
+          <button class="pxdoor" data-go="staff" type="button"><b>الموظفين</b><span>مين شغال في المكتب</span></button>
+        </div>
+        <div class="pxdoors" style="margin-top:8px">
+          <button class="pxdoor go" id="btnEnterOffice" type="button"><b>ادخل المكتب</b><span>الخدمات جوه</span></button>
+          <button class="pxdoor" data-go="about" type="button"><b>عننا</b><span>مكتب أولد وولف</span></button>
+        </div>
+      </div>
+      <button class="pxhall" data-go="waiting" type="button">
+        <span class="crowd" id="hallCrowd" aria-hidden="true"></span>
+        <span><b>صالة الانتظار — عند الباب</b><span><em id="waitCountFace">0</em> مستنيين بره المكتب</span></span>
+      </button>
+      <div class="pxground"></div>
+    </div>
+    <div class="hidden" id="officeInside">
+      <div class="pxroom">
+        <div class="pxwall"><span>مكتب أولد وولف</span><button class="pxback" id="btnOfficeFace" type="button">↩ وش المكتب</button></div>
+        <div class="pxnums">
+          <button class="pxnum" data-go="requests" type="button"><b id="cmdReq">0</b><span>طلبات جديدة</span></button>
+          <button class="pxnum" data-go="tasks" type="button"><b id="cmdTask">0</b><span>مهام مفتوحة</span></button>
+          <button class="pxnum" data-go="requests" type="button"><b id="cmdExp">0</b><span>جوازات قرب تنتهي</span></button>
+          <button class="pxnum" data-go="waiting" type="button"><b id="cmdWait">0</b><span>مستنيين</span></button>
+        </div>
+        <div class="pxprops" aria-hidden="true">
+          <svg viewBox="0 0 12 12"><rect x="4" y="6" width="4" height="5" fill="#8a6a3f"/><rect x="5" y="1" width="2" height="5" fill="#2f8f6f"/><rect x="3" y="3" width="2" height="3" fill="#2f8f6f"/><rect x="7" y="3" width="2" height="3" fill="#2f8f6f"/></svg>
+          <svg viewBox="0 0 14 14"><rect x="1" y="2" width="12" height="11" fill="#5b6b66"/><rect x="2" y="3" width="10" height="3" fill="#7d8f89"/><rect x="2" y="7" width="10" height="3" fill="#7d8f89"/><rect x="6" y="4" width="2" height="1" fill="#2b3a36"/><rect x="6" y="8" width="2" height="1" fill="#2b3a36"/></svg>
+          <svg viewBox="0 0 14 12"><rect x="1" y="4" width="12" height="6" fill="#3a4a46"/><rect x="4" y="1" width="6" height="3" fill="#dfe8e4"/><rect x="4" y="6" width="6" height="4" fill="#e8f0ec"/></svg>
+          <svg viewBox="0 0 16 12"><rect x="2" y="3" width="12" height="6" fill="#c69a63"/><rect x="2" y="3" width="12" height="1" fill="#d9b183"/><rect x="0" y="1" width="3" height="2" fill="#20302c"/><rect x="13" y="1" width="3" height="2" fill="#20302c"/><rect x="0" y="9" width="3" height="2" fill="#20302c"/><rect x="13" y="9" width="3" height="2" fill="#20302c"/></svg>
+          <span class="lab">الباب ⟵ صالة الانتظار</span>
+        </div>
+        <div class="pxplan" id="pxPlan"></div>
+        <button class="pxwait" data-go="waiting" type="button"><span>صالة الانتظار — بره المكتب</span><em id="waitCount" class="zero">0</em></button>
+      </div>
+      <div class="pxstrip" id="peopleStrip" aria-label="الموظفين"></div>
+    </div>
+  </section>
+
+<section class="view hidden" id="view-staff">
+    <div class="card">
+      <h2>الموظفين</h2>
+      <p class="muted">كل موظف ووظيفته ورقمه، محفوظين على الجهاز ده بس.</p>
+      <div id="staffList"></div>
+      <p class="lb" style="margin-top:14px">أسماء الوظايف في المكتب (تقدر تغيّر أي وظيفة، والتغيير بيظهر على المكتب على طول)</p>
+      <div id="roleList"></div>
+      <div class="row2" style="margin-top:10px">
+        <input type="text" id="stName" placeholder="اسم الموظف">
+        <input type="text" id="stRole" placeholder="الوظيفة">
+      </div>
+      <input type="tel" id="stPhone" placeholder="الموبايل (اختياري)" style="margin-top:8px">
+      <button class="btn sm" id="btnAddStaff" type="button" style="margin-top:9px">ضيف موظف</button>
+    </div>
+  </section>
+
+  <section class="view hidden" id="view-waiting">
+    <div class="card">
+      <h2>صالة الانتظار</h2>
+      <p class="muted">اللي مستني دلوقتي: طلبات جديدة وصلت من صفحة العملاء، وأي حد بتسجله وانت واقف عند المكتب.</p>
+      <h3 style="font-size:13px;color:var(--ink-soft);margin:12px 0 7px">طلبات مستنية</h3>
+      <div id="waitReqList"></div>
+      <h3 style="font-size:13px;color:var(--ink-soft);margin:14px 0 7px">واقفين في الصالة</h3>
+      <div id="waitList"></div>
+      <div class="row2" style="margin-top:10px">
+        <input type="text" id="wName" placeholder="اسم اللي مستني">
+        <input type="tel" id="wPhone" placeholder="الموبايل (اختياري)">
+      </div>
+      <input type="text" id="wReason" placeholder="مستني ليه؟" style="margin-top:8px">
+      <button class="btn sm" id="btnAddWait" type="button" style="margin-top:9px">سجّل حد في الصالة</button>
+    </div>
+  </section>
+
+  <section class="view hidden" id="view-contact">
+    <div class="card">
+      <h2>التواصل</h2>
+      <p class="muted">بيانات المكتب اللي بتتبعت للعملاء. اللي مش مكتوب بتضيفه من الإعدادات.</p>
+      <div id="contactBody"></div>
+      <div class="row2" style="margin-top:10px">
+        <button class="btn" id="btnWaOffice" type="button" style="width:100%">افتح واتساب المكتب</button>
+        <button class="btn ghost" id="btnContactEdit" type="button" style="width:100%">عدّل البيانات</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="view hidden" id="view-about">
+    <div class="card">
+      <h2>عننا</h2>
+      <div style="display:flex;gap:11px;align-items:center;margin-bottom:11px">
+        <img src="data:image/png;base64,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" alt="" data-logo style="height:46px;width:auto;background:#fff;border:1px solid var(--line);border-radius:10px;padding:5px">
+        <div style="flex:1;min-width:0">
+          <b id="aboutName" style="display:block;font-size:16px">مكتب أولد وولف</b>
+          <span class="muted" style="font-size:12px">تأشيرات وسفر ومستندات</span>
+        </div>
+      </div>
+      <div id="aboutText" style="font-size:14.5px;line-height:1.8;color:#1f3f37;margin-bottom:11px"></div>
+      <div id="aboutServices"></div>
+      <div class="row2" style="margin-top:12px">
+        <button class="btn ghost" id="btnAboutEdit" type="button" style="width:100%">عدّل كلام عننا</button>
+        <button class="btn ghost" id="btnAboutLink" type="button" style="width:100%">لينك صفحة العملاء</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="view hidden" id="view-more">
+    <div class="card">
+      <h2>المزيد</h2>
+      <div class="moregrid">
+        <button data-go="staff" type="button">الموظفين<span>الفريق وأرقامهم</span></button>
+        <button data-go="waiting" type="button">صالة الانتظار<span>اللي مستني دلوقتي</span></button>
+        <button data-go="translate" type="button">المترجم<span>ترجمة وقاموس المكتب</span></button>
+        <button data-go="links" type="button">الروابط<span>سفارات وVFS وتذاكر</span></button>
+        <button data-go="contact" type="button">التواصل<span>بيانات المكتب</span></button>
+        <button data-go="about" type="button">عننا<span>كلام عن المكتب</span></button>
+      </div>
+    </div>
+  </section>
+
+<section class="view hidden" id="view-manager">
+    <div class="card">
+      <h2>مكتب المدير</h2>
+      <div style="display:flex;gap:11px;align-items:center;margin-bottom:11px">
+        <span class="staffrow" style="border:0;padding:0;margin:0;flex:1"><span class="av" style="width:40px;height:40px;font-size:15px">م</span>
+          <div class="who"><b id="mgrName">المدير</b><span>مدير المكتب</span></div></span>
+        <button class="btn sm ghost" id="btnMgrEdit" type="button" style="width:auto">عدّل الاسم</button>
+      </div>
+      <div id="mgrNums" style="display:flex;flex-direction:column;gap:7px"></div>
+      <h3 style="font-size:13px;color:var(--ink-soft);margin:14px 0 7px">محتاج قرارك</h3>
+      <div id="mgrTodo"></div>
+      <div class="row2" style="margin-top:12px">
+        <button class="btn ghost" data-go="staff" type="button" style="width:100%">الموظفين</button>
+        <button class="btn ghost" data-go="waiting" type="button" style="width:100%">صالة الانتظار</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TRANSLATE ================= -->
+  <section class="view hidden" id="view-translate">
+    <div class="card">
+      <h2>المترجم</h2>
+      <p class="muted">الترجمة بتشتغل على الجهاز نفسه لو المتصفح فيه الترجمة المدمجة (مفيش سيرفر ومفيش مفتاح). لو المتصفح مش بيدعمها، زرار جوجل ترانسليت بيفتح تاب جديد بالنص جاهز — انت اللي بتدوس عليه.</p>
+      <div class="row2" style="margin-top:10px">
+        <div>
+          <label class="lb">من</label>
+          <select id="trFrom"></select>
+        </div>
+        <div>
+          <label class="lb">إلى</label>
+          <select id="trTo"></select>
+        </div>
+      </div>
+      <label class="lb" style="margin-top:10px">النص</label>
+      <textarea id="trIn" rows="6" placeholder="الصق النص هنا" style="min-height:120px"></textarea>
+      <div class="row2" style="margin-top:10px">
+        <button class="btn" id="btnTranslate" type="button">ترجم على الجهاز</button>
+        <button class="btn ghost" id="btnGT" type="button">افتح جوجل ترانسليت</button>
+      </div>
+      <p class="muted" id="trStatus" style="margin:9px 0 0"></p>
+      <div id="trOutWrap" class="hidden" style="margin-top:10px">
+        <div id="trOut" class="trout"></div>
+        <div class="row2" style="margin-top:9px">
+          <button class="btn ghost sm" id="btnCopyTr" type="button" style="width:100%">انسخ الترجمة</button>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>قاموس المكتب</h2>
+      <p class="muted">المصطلحات اللي بتتكتب بنفس الشكل كل مرة على أوراق التأشيرات. بتتطبق على الترجمة بين العربي والإنجليزي.</p>
+      <div id="glossList"></div>
+      <div class="row2" style="margin-top:10px">
+        <input type="text" id="gAr" placeholder="المصطلح بالعربي">
+        <input type="text" id="gEn" placeholder="English term" style="direction:ltr;text-align:left">
+      </div>
+      <button class="btn sm" id="btnAddGloss" type="button" style="margin-top:9px">ضيف للقاموس</button>
+    </div>
+  </section>
+
+  <!-- ================= REQUESTS ================= -->
+  <section class="view hidden" id="view-requests">
+    <div class="card hidden" id="expiryCard">
+      <h2>جوازات قرب تنتهي</h2>
+      <p class="muted">كل جواز اتقرأ بيتحفظ هنا لوحده، واللي فاضله 18 شهر أو أقل بيظهر. محسوب على جهازك بس.</p>
+      <div id="expiryList"></div>
+    </div>
+    <div class="card">
+      <div style="display:flex;align-items:center;gap:8px">
+        <h2 style="flex:1;margin:0">الطلبات الجاية</h2>
+        <button class="btn sm ghost" id="btnImportLink" type="button">لينك من العميل</button>
+        <button class="btn sm" id="btnNewRequest" type="button">طلب جديد</button>
+      </div>
+      <div id="impBanner" class="banner ok hidden" role="status"></div>
+      <div id="impForm" class="hidden" style="margin-top:12px;border-top:1px solid var(--line);padding-top:12px">
+        <label class="lb">الصق لينك طلب العميل هنا</label>
+        <textarea id="impText" rows="3" dir="ltr" placeholder="https://.../index.html#r=..."></textarea>
+        <div class="row2" style="margin-top:10px">
+          <button class="btn" id="btnDoImport" type="button">استيراد الطلب</button>
+          <button class="btn ghost" id="btnCancelImport" type="button">إلغاء</button>
+        </div>
+      </div>
+      <div id="reqForm" class="hidden" style="margin-top:12px;border-top:1px solid var(--line);padding-top:12px">
+        <div class="row2">
+          <div><label class="lb">اسم العميل</label><input type="text" id="rName" placeholder="مثال: أحمد محمد"></div>
+          <div><label class="lb">الموبايل</label><input type="tel" id="rPhone" placeholder="01xxxxxxxxx" dir="ltr"></div>
+        </div>
+        <div style="margin-top:8px"><label class="lb">الخدمة</label>
+          <select id="rService">
+            <option>تأشيرة سياحية</option>
+            <option>موعد سفارة</option>
+            <option>تذاكر طيران</option>
+            <option>تصريح</option>
+            <option>توثيق مستندات</option>
+            <option>متابعة طلب</option>
+            <option>أخرى</option>
+          </select>
+        </div>
+        <div style="margin-top:8px"><label class="lb">ملاحظات</label><textarea id="rNote" rows="2" placeholder="تفاصيل الطلب"></textarea></div>
+        <div class="row2" style="margin-top:10px">
+          <button class="btn" id="btnSaveRequest" type="button">حفظ الطلب</button>
+          <button class="btn ghost" id="btnCancelRequest" type="button">إلغاء</button>
+        </div>
+      </div>
+    </div>
+    <div id="reqFilters" style="padding:0 2px"></div>
+    <div id="reqList"></div>
+  </section>
+
+  <!-- ================= PASSPORT ================= -->
+  <section class="view hidden" id="view-passport">
+    <div class="card">
+      <div class="privacy"><span></span><span>قراءة الجواز بتحصل جوه المتصفح. الصورة مش بتترفع على أي سيرفر ومش بتتحفظ.</span></div>
+    </div>
+    <section class="card" id="ppPick">
+      <div class="drop" id="ppDrop">صوّر صفحة البيانات اللي تحت فيها السطرين (MRZ)<br>أو اسحب الصورة هنا</div>
+      <button class="btn" id="btnCamera" type="button" style="margin-top:10px"> صوّر الجواز</button>
+      <button class="btn ghost" id="btnFile" type="button" style="margin-top:8px"> اختار صورة</button>
+      <p class="muted" style="margin:8px 0 0">الصفحة كلها في الكادر، إضاءة كويسة، من غير لمعة.</p>
+      <input type="file" id="fileCamera" accept="image/*" capture="environment" class="hidden">
+      <input type="file" id="filePick" accept="image/*" class="hidden">
+    </section>
+    <section class="card hidden" id="ppWork">
+      <div style="font-weight:600">بقرأ الصورة…</div>
+      <div class="bar"><i id="ppBar"></i></div>
+      <div class="stage" id="ppStage">جاري التجهيز…</div>
+    </section>
+    <section class="card hidden" id="ppResult">
+      <div class="preview"><img id="ppThumb" alt="صورة الجواز"><div style="flex:1"><div id="ppBanner" class="banner ok"></div></div></div>
+      <ul class="notes hidden" id="ppNotes"></ul>
+      <div id="ppFields"></div>
+      <div class="row2" style="margin-top:12px">
+        <button class="btn" id="btnCopyAll" type="button"> نسخ الكل</button>
+        <button class="btn ghost" id="btnReset" type="button"> جواز تاني</button>
+      </div>
+      <button class="btn ghost" id="btnSaveToRequest" type="button" style="margin-top:8px"> حفظ كطلب جديد</button>
+      <div id="ppMrzWrap" class="hidden">
+        <label class="lb" style="margin-top:12px">الـ MRZ</label>
+        <pre class="mrz" id="ppMrz"></pre>
+      </div>
+      <div id="ppSaveForm" class="hidden" style="margin-top:12px;border-top:1px solid var(--line);padding-top:12px">
+        <div class="row2">
+          <div><label class="lb">اسم العميل</label><input type="text" id="ppName"></div>
+          <div><label class="lb">الموبايل</label><input type="tel" id="ppPhone" dir="ltr"></div>
+        </div>
+        <div class="row2" style="margin-top:10px">
+          <button class="btn" id="btnConfirmSave" type="button">احفظ</button>
+          <button class="btn ghost" id="btnCancelSave" type="button">إلغاء</button>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ================= TASKS ================= -->
+  <section class="view hidden" id="view-tasks">
+    <div class="card">
+      <h2>مهمة جديدة</h2>
+      <div class="row3">
+        <div><label class="lb">المهمة</label><input type="text" id="tTitle" placeholder="مثال: أروح السفارة الإيطالية"></div>
+        <div><label class="lb">آخر معاد</label><input type="date" id="tDue"></div>
+        <div><label class="lb">مرتبطة بـ</label><input type="text" id="tWho" placeholder="عميل"></div>
+        <button class="btn sm" id="btnAddTask" type="button" style="height:42px"></button>
+      </div>
+    </div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">المهام</h2><span class="pill" id="taskCount">0</span></div>
+      <div id="taskList" style="margin-top:10px"></div>
+    </div>
+  </section>
+
+  <!-- ================= MONEY ================= -->
+  <section class="view hidden" id="view-money">
+    <div class="card">
+      <h2>حساب جديد</h2>
+      <div><label class="lb">البيان</label><input type="text" id="invTitle" placeholder="مثال: تأشيرة إيطاليا — أحمد"></div>
+      <div id="invRows" style="margin-top:10px"></div>
+      <button class="btn ghost sm" id="btnAddRow" type="button" style="margin-top:8px"> بند</button>
+      <div class="total"><span>الإجمالي</span><span id="invTotal">0</span></div>
+      <button class="btn" id="btnSaveInvoice" type="button" style="margin-top:12px">احفظ الحساب</button>
+    </div>
+    <div class="card">
+      <h2>الحسابات المحفوظة</h2>
+      <div id="invList"></div>
+      <div class="total"><span>المستحق</span><span id="invOutstanding">0</span></div>
+    </div>
+  </section>
+
+  <!-- ================= LINKS ================= -->
+  <section class="view hidden" id="view-links">
+    <div class="card">
+      <h2>روابط سريعة</h2>
+      <p class="muted">بتفتح في تاب جديد. من قارئ الجواز اضغط «نسخ الكل» ولسّق في الفورم.</p>
+      <div id="linkCats"></div>
+    </div>
+    <div class="card">
+      <h2>روابطك</h2>
+      <p class="muted">اللي بتضيفه انت، بيتخزن على الجهاز ده بس.</p>
+      <div class="links" id="linkList"></div>
+      <div class="addrow">
+        <div class="row2">
+          <div><label class="lb">اسم الرابط</label><input type="text" id="lkName" placeholder="مثال: سفارة ألمانيا"></div>
+          <div><label class="lb">اللينك</label><input type="text" id="lkUrl" placeholder="https://" dir="ltr"></div>
+        </div>
+        <button class="btn ghost sm" id="btnAddLink" type="button" style="margin-top:10px">ضيف رابط</button>
+      </div>
+    </div>
+  </section>
+
+  <p class="muted" style="text-align:center;margin:16px 0 0">أولد وولف — النسخة الأولى. البيانات على الجهاز ده بس.</p>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="tesseract.min.js"></script>
+<script>/* Passport data extraction engine (shared by the reader page and the client page).
+ * Everything runs in the page. No network calls: the OCR engine and its language
+ * data are loaded from the same site (or inlined in the offline file).
+ *
+ * Public API (window.PX):
+ *   PX.checkDigit(str)
+ *   PX.mrzFromText(text)          -> {ok, fields, checks, score, warnings, lines}
+ *   PX.vzFromLines(lines)         -> {fields, found}
+ *   PX.analyze(canvasFactory, cb) -> async, full pipeline
+ *   PX.buildCopyText(fields)
+ */
+(function () {
+  "use strict";
+
+  var WEIGHTS = [7, 3, 1];
+  var MRZ_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789<";
+
+  /* ------------------------------------------------------------------ *
+   * MRZ parsing (ICAO 9303 TD3 = passports, 2 lines x 44 chars)
+   * ------------------------------------------------------------------ */
+
+  function charValue(ch) {
+    if (ch >= "0" && ch <= "9") return ch.charCodeAt(0) - 48;
+    if (ch === "<") return 0;
+    if (ch >= "A" && ch <= "Z") return ch.charCodeAt(0) - 55;
+    return 0;
+  }
+
+  function checkDigit(str) {
+    var total = 0;
+    for (var i = 0; i < str.length; i++) total += charValue(str[i]) * WEIGHTS[i % 3];
+    return String(total % 10);
+  }
+
+  var CONFUSIONS = {
+    "0": ["O", "Q", "D", "8"],
+    O: ["0", "Q", "D"],
+    Q: ["0", "O"],
+    D: ["0", "O"],
+    "1": ["I", "L", "7", "T"],
+    I: ["1", "L", "T"],
+    L: ["1", "I"],
+    "2": ["Z", "7"],
+    Z: ["2"],
+    "3": ["8", "9"],
+    "4": ["A", "9"],
+    "5": ["S", "6"],
+    S: ["5", "8"],
+    "6": ["G", "5", "8"],
+    G: ["6", "C"],
+    "7": ["1", "2", "T"],
+    "8": ["B", "3", "6", "S"],
+    B: ["8"],
+    "9": ["4", "3", "7"],
+    A: ["4"],
+    C: ["G"],
+    K: ["X"],
+    X: ["K"],
+    T: ["7", "1"],
+    U: ["V"],
+    V: ["U"],
+    M: ["N"],
+    N: ["M"],
+    "<": ["K", "«", "L"],
+  };
+
+  function checkSet(l2) {
+    var num = l2.slice(0, 9),
+      numC = l2[9],
+      dob = l2.slice(13, 19),
+      dobC = l2[19],
+      exp = l2.slice(21, 27),
+      expC = l2[27],
+      per = l2.slice(28, 42),
+      perC = l2[42],
+      compC = l2[43];
+    var composite = num + numC + dob + dobC + exp + expC + per + perC;
+    return {
+      passport: checkDigit(num) === numC,
+      birth: checkDigit(dob) === dobC,
+      expiry: checkDigit(exp) === expC,
+      personal: checkDigit(per) === perC,
+      composite: checkDigit(composite) === compC,
+    };
+  }
+
+  function checkScore(checks) {
+    return (
+      (checks.passport ? 1 : 0) +
+      (checks.birth ? 1 : 0) +
+      (checks.expiry ? 1 : 0) +
+      (checks.personal ? 1 : 0) +
+      (checks.composite ? 2 : 0)
+    );
+  }
+
+  function allChecksPass(checks) {
+    return checks.passport && checks.birth && checks.expiry && checks.composite;
+  }
+
+  /* Try to repair a line-2 that failed its check digits, using the check
+   * digits themselves as the test. Only accepts an unambiguous fix. */
+  function repairLine2(l2) {
+    var checks = checkSet(l2);
+    if (allChecksPass(checks)) return { line: l2, fixes: 0, checks: checks };
+
+    var best = null;
+    for (var i = 0; i < l2.length; i++) {
+      var alts = CONFUSIONS[l2[i]] || [];
+      for (var a = 0; a < alts.length; a++) {
+        var cand = l2.slice(0, i) + alts[a] + l2.slice(i + 1);
+        var c = checkSet(cand);
+        var s = checkScore(c);
+        if (!best || s > best.score) best = { line: cand, score: s, checks: c, fixes: 1 };
+      }
+    }
+    if (best && best.score >= 6 && allChecksPass(best.checks)) return best;
+
+    // two-character fix, bounded to the most promising single fixes
+    var seeds = [];
+    for (var i2 = 0; i2 < l2.length; i2++) {
+      var alts2 = CONFUSIONS[l2[i2]] || [];
+      for (var a2 = 0; a2 < alts2.length; a2++) {
+        var cand2 = l2.slice(0, i2) + alts2[a2] + l2.slice(i2 + 1);
+        seeds.push({ line: cand2, score: checkScore(checkSet(cand2)) });
+      }
+    }
+    seeds.sort(function (x, y) {
+      return y.score - x.score;
+    });
+    seeds = seeds.slice(0, 24);
+    var best2 = null;
+    for (var s2 = 0; s2 < seeds.length; s2++) {
+      var base = seeds[s2].line;
+      for (var j = 0; j < base.length; j++) {
+        var alts3 = CONFUSIONS[base[j]] || [];
+        for (var b = 0; b < alts3.length; b++) {
+          var cand3 = base.slice(0, j) + alts3[b] + base.slice(j + 1);
+          var c3 = checkSet(cand3);
+          if (allChecksPass(c3)) {
+            var sc = checkScore(c3);
+            if (!best2 || sc > best2.score) best2 = { line: cand3, score: sc, checks: c3, fixes: 2 };
+          }
+        }
+      }
+      if (best2) break;
+    }
+    if (best2) return best2;
+    return { line: l2, fixes: 0, checks: checks, failed: true };
+  }
+
+  function cleanMrzLine(raw) {
+    var s = String(raw || "").toUpperCase();
+    s = s.replace(/[«‹·•|]/g, "<").replace(/[^A-Z0-9<]/g, "");
+    return s;
+  }
+
+  function padTo(line, len) {
+    if (line.length > len) {
+      // only trim when the overflow is padding
+      var extra = line.slice(len);
+      if (/^<+$/.test(extra)) return line.slice(0, len);
+      return line.slice(0, len);
+    }
+    return line + new Array(len - line.length + 1).join("<");
+  }
+
+  function expandDate(yymmdd, kind) {
+    if (!/^\d{6}$/.test(yymmdd)) return "";
+    var yy = parseInt(yymmdd.slice(0, 2), 10),
+      mm = parseInt(yymmdd.slice(2, 4), 10),
+      dd = parseInt(yymmdd.slice(4, 6), 10);
+    if (mm < 1 || mm > 12 || dd < 1 || dd > 31) return "";
+    var nowYear = new Date().getFullYear();
+    var year;
+    if (kind === "birth") {
+      year = 2000 + yy;
+      if (year > nowYear) year = 1900 + yy;
+    } else {
+      year = 2000 + yy;
+      if (year < nowYear - 30) year = 1900 + yy;
+    }
+    return year + "-" + ("0" + mm).slice(-2) + "-" + ("0" + dd).slice(-2);
+  }
+
+  function splitName(part) {
+    part = part.replace(/</g, " ").replace(/\s+/g, " ").trim();
+    var idx = part.indexOf("  ");
+    return part;
+  }
+
+  function parsePair(l1, l2) {
+    var warnings = [];
+    var fields = {};
+    var namePart = l1.slice(5);
+    var sep = namePart.indexOf("<<");
+    var surname = sep >= 0 ? namePart.slice(0, sep) : namePart;
+    var given = sep >= 0 ? namePart.slice(sep + 2) : "";
+    fields.surname = splitName(surname);
+    fields.given = splitName(given);
+    fields.number = l2.slice(0, 9).replace(/</g, "");
+    fields.nationality = l2.slice(10, 13).replace(/</g, "");
+    fields.dob = expandDate(l2.slice(13, 19), "birth");
+    fields.sex = l2[20] === "M" ? "M" : l2[20] === "F" ? "F" : "";
+    fields.expiry = expandDate(l2.slice(21, 27), "expiry");
+    fields.personal = l2.slice(28, 42).replace(/</g, "");
+    fields.mrzLine1 = l1;
+    fields.mrzLine2 = l2;
+    fields.issuingCountry = l1.slice(2, 5).replace(/</g, "");
+
+    if (/[0-9]/.test(fields.surname + fields.given)) {
+      warnings.push("الأسماء فيها أرقام، ممكن تكون قراءة غلط");
+    }
+    if (!fields.dob) warnings.push("تاريخ الميلاد مش مقروء");
+    if (!fields.expiry) warnings.push("تاريخ الانتهاء مش مقروء");
+    if (!/^[A-Z]{3}$/.test(fields.nationality)) warnings.push("كود الجنسية مش مقروء");
+    return { fields: fields, warnings: warnings };
+  }
+
+  /* Find the best (line1, line2) pair in OCR text. */
+  function mrzFromText(text) {
+    var rawLines = String(text || "").split(/\r?\n/);
+    var cleaned = [];
+    for (var i = 0; i < rawLines.length; i++) {
+      var c = cleanMrzLine(rawLines[i]);
+      if (c.length >= 30) {
+        if (c.length >= 80) {
+          cleaned.push(c.slice(0, 44));
+          cleaned.push(c.slice(44, 88));
+        } else {
+          cleaned.push(c);
+        }
+      }
+    }
+    // a line that came out a bit long can still be one of ours: try both ends
+    var candidates = [];
+    function addCandidate(v) {
+      if (candidates.indexOf(v) < 0 && candidates.length < 140) candidates.push(v);
+    }
+    for (var q = 0; q < cleaned.length; q++) {
+      var line = cleaned[q];
+      addCandidate(line);
+      if (line.length > 44) {
+        addCandidate(line.slice(0, 44));
+        addCandidate(line.slice(-44));
+      } else if (line.length < 44) {
+        // OCR often drops the trailing check digits: put them back
+        var short = 44 - line.length;
+        var pad = new Array(short + 1).join("<");
+        addCandidate(line + pad);
+        var digits = "0123456789";
+        if (short === 1) {
+          for (var d1 = 0; d1 < 10; d1++) addCandidate(line + digits[d1]);
+        } else if (short === 2) {
+          for (var d2 = 0; d2 < 10; d2++) for (var d3 = 0; d3 < 10; d3++) addCandidate(line + digits[d2] + digits[d3]);
+        }
+      }
+    }
+    cleaned = candidates;
+    if (!cleaned.length) {
+      return { ok: false, reason: "no-mrz", fields: {}, checks: {}, warnings: ["مفيش سطر MRZ مقروء في الصورة"] };
+    }
+
+    var best = null;
+    for (var a = 0; a < cleaned.length; a++) {
+      for (var b = 0; b < cleaned.length; b++) {
+        if (a === b) continue;
+        var cand1 = padTo(cleaned[a], 44);
+        var cand2 = padTo(cleaned[b], 44);
+        if (!/^[A-Z0-9<]{44}$/.test(cand1) || !/^[A-Z0-9<]{44}$/.test(cand2)) continue;
+        if (!/^P[A-Z<]/.test(cand1)) continue;
+        var rep = repairLine2(cand2);
+        var score = checkScore(rep.checks);
+        // names must be letters only, and a digit-heavy line 2 is a bad sign
+        var digitsInL2 = (cand2.match(/\d/g) || []).length;
+        score += digitsInL2 >= 6 ? 1 : 0;
+        if (!best || score > best.score) {
+          best = { score: score, line1: cand1, line2: rep.line, checks: rep.checks, fixes: rep.fixes };
+        }
+      }
+    }
+    if (!best) {
+      return {
+        ok: false,
+        reason: "no-pair",
+        fields: {},
+        checks: {},
+        warnings: ["لقيت نص شبه الـMRZ بس مش قادر أكمله لسطرين 44 خانة"],
+      };
+    }
+    var parsed = parsePair(best.line1, best.line2);
+    var ok = allChecksPass(best.checks);
+    var warnings = parsed.warnings.slice();
+    if (!ok) {
+      warnings.unshift("أرقام التحقق في الـMRZ مش مطابقة، البيانات تحتاج مراجعة");
+    } else if (best.fixes > 0) {
+      warnings.push("اتصلحت " + best.fixes + " حرف في القراءة عن طريق أرقام التحقق");
+    }
+    return {
+      ok: true,
+      verified: ok,
+      score: best.score,
+      checks: best.checks,
+      fixes: best.fixes,
+      fields: parsed.fields,
+      warnings: warnings,
+      lines: [best.line1, best.line2],
+    };
+  }
+
+  /* ------------------------------------------------------------------ *
+   * Visual zone (the printed page). Only used for fields the MRZ does not
+   * carry: place of birth, date of issue, issuing authority.
+   * ------------------------------------------------------------------ */
+
+  var LABELS = {
+    surname: ["surname", "family name", "nom"],
+    given: ["given names", "given name", "first name", "prenoms", "prenom"],
+    number: ["passport no", "passport number", "no. du passeport"],
+    nationality: ["nationality", "nationalite"],
+    dob: ["date of birth", "date de naissance"],
+    sex: ["sex", "sexe"],
+    place: ["place of birth", "lieu de naissance"],
+    issue: ["date of issue", "issue date", "date de delivrance"],
+    expiry: ["date of expiry", "expiry date", "date d'expiration", "date dexpiration"],
+    authority: ["issuing authority", "authority", "autorite"],
+  };
+
+  var MONTHS = {
+    JAN: 1, FEB: 2, MAR: 3, APR: 4, MAY: 5, JUN: 6,
+    JUL: 7, AUG: 8, SEP: 9, OCT: 10, NOV: 11, DEC: 12,
+  };
+
+  function pad2(n) {
+    return ("0" + n).slice(-2);
+  }
+
+  function normalizeDate(str) {
+    var s = String(str || "").toUpperCase().replace(/[.,]/g, " ").replace(/\s+/g, " ").trim();
+    var m;
+    // 12 MAR 1988  /  12 MARS 1988
+    m = s.match(/\b(\d{1,2})\s*([A-Z]{3,9})\s*(\d{4})\b/);
+    if (m) {
+      var mon = MONTHS[m[2].slice(0, 3)];
+      if (mon) return m[3] + "-" + pad2(mon) + "-" + pad2(m[1]);
+    }
+    // 12/03/1988 or 12.03.1988 or 12-03-1988
+    m = s.match(/\b(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})\b/);
+    if (m) {
+      var a = parseInt(m[1], 10),
+        b = parseInt(m[2], 10);
+      var d = a > 12 ? a : b > 12 ? b : a;
+      var mo = a > 12 ? b : b > 12 ? a : b;
+      if (mo >= 1 && mo <= 12 && d >= 1 && d <= 31) return m[3] + "-" + pad2(mo) + "-" + pad2(d);
+    }
+    // 1988-03-12
+    m = s.match(/\b(\d{4})[\/\-.](\d{1,2})[\/\-.](\d{1,2})\b/);
+    if (m) return m[1] + "-" + pad2(m[2]) + "-" + pad2(m[3]);
+    return "";
+  }
+
+  function tidyValue(v) {
+    return String(v || "")
+      .replace(/[|_]+/g, " ")
+      .replace(/\s+/g, " ")
+      .replace(/^[\s:.,\/\-]+/, "")
+      .replace(/[\s:.,\/\-]+$/, "")
+      .trim();
+  }
+
+  function vzFromLines(lines) {
+    var recs = [];
+    for (var i = 0; i < lines.length; i++) {
+      var words = (lines[i].words || []).filter(function (w) {
+        return w && w.t;
+      });
+      var text = words.length
+        ? words.map(function (w) { return w.t; }).join(" ")
+        : String(lines[i].text || "").replace(/\s+/g, " ").trim();
+      if (text) recs.push({ text: text, words: words });
+    }
+
+    function labelHits(rec) {
+      var low = rec.text.toLowerCase();
+      var hits = [];
+      Object.keys(LABELS).forEach(function (key) {
+        LABELS[key].forEach(function (al) {
+          var idx = low.indexOf(al);
+          while (idx >= 0) {
+            hits.push({ key: key, start: idx, end: idx + al.length });
+            idx = low.indexOf(al, idx + 1);
+          }
+        });
+      });
+      hits.sort(function (a, b) {
+        return a.start - b.start;
+      });
+      var kept = [];
+      hits.forEach(function (h) {
+        var overlaps = kept.some(function (c) {
+          return h.start < c.end && h.end > c.start;
+        });
+        if (!overlaps) kept.push(h);
+      });
+      return kept;
+    }
+
+    function wordAt(rec, charIndex) {
+      var pos = 0;
+      for (var i = 0; i < rec.words.length; i++) {
+        var len = rec.words[i].t.length;
+        if (charIndex <= pos + len) return rec.words[i];
+        pos += len + 1;
+      }
+      return rec.words[rec.words.length - 1] || null;
+    }
+
+    var found = {};
+    var keys = Object.keys(LABELS);
+    for (var r = 0; r < recs.length; r++) {
+      var rec = recs[r];
+      var hits = labelHits(rec);
+      for (var h = 0; h < hits.length; h++) {
+        var hit = hits[h];
+        if (found[hit.key]) continue;
+        var nextStart = hits[h + 1] ? hits[h + 1].start : rec.text.length;
+        var same = tidyValue(rec.text.slice(hit.end, nextStart));
+        if (same && !/^[:.\-–—]+$/.test(same)) {
+          found[hit.key] = same;
+          continue;
+        }
+        // label printed above its value: read the next line, in the same column
+        var nextRec = recs[r + 1];
+        if (!nextRec) continue;
+        var lw = wordAt(rec, hit.start);
+        var nw = hits[h + 1] ? wordAt(rec, hits[h + 1].start) : null;
+        var lo = lw && typeof lw.x0 === "number" ? lw.x0 - 25 : -Infinity;
+        var hi = nw && typeof nw.x0 === "number" ? nw.x0 - 25 : Infinity;
+        var picked;
+        if (nextRec.words.length && isFinite(lo)) {
+          picked = nextRec.words
+            .filter(function (w) {
+              return w.x0 >= lo && w.x0 < hi;
+            })
+            .map(function (w) {
+              return w.t;
+            })
+            .join(" ");
+        } else {
+          picked = nextRec.text;
+        }
+        picked = tidyValue(picked);
+        if (picked) found[hit.key] = picked;
+      }
+    }
+
+    var out = {};
+    if (found.surname) out.surname = found.surname.replace(/[^A-Za-z'\- ]/g, "").toUpperCase().trim();
+    if (found.given) out.given = found.given.replace(/[^A-Za-z'\- ]/g, "").toUpperCase().trim();
+    if (found.number) {
+      var num = found.number.replace(/[^A-Za-z0-9]/g, "").toUpperCase();
+      if (num.length >= 6) out.number = num;
+    }
+    if (found.nationality) {
+      var nat = found.nationality.replace(/[^A-Za-z]/g, "").toUpperCase();
+      if (nat.length >= 2 && nat.length <= 20) out.nationalityText = nat;
+    }
+    if (found.dob) out.dob = normalizeDate(found.dob);
+    if (found.issue) out.issue = normalizeDate(found.issue);
+    if (found.expiry) out.expiry = normalizeDate(found.expiry);
+    if (found.sex) {
+      var sx = found.sex.toUpperCase().replace(/[^MF]/g, "");
+      if (sx) out.sex = sx[0];
+    }
+    if (found.place) {
+      var pl = tidyValue(found.place).replace(/[^A-Za-z ,'\-.]/g, "").toUpperCase();
+      if (pl.length >= 3) out.place = pl;
+    }
+    if (found.authority) {
+      var au = tidyValue(found.authority).replace(/[^A-Za-z ,'\-.\/]/g, "").toUpperCase();
+      if (au.length >= 3) out.authority = au;
+    }
+    return out;
+  }
+
+  /* ------------------------------------------------------------------ *
+   * OCR plumbing
+   * ------------------------------------------------------------------ */
+
+  var workerPromise = null;
+
+  /* The OCR core is served from the same folder. Some hosts store it under a
+   * numbered name, so the worker tries the plain name and then 1-, 2-, 3- ...
+   * until one actually defines the core. */
+  function coreShim() {
+    var realImport = self.importScripts ? self.importScripts.bind(self) : null;
+    var name = "tesseract-core-simd-lstm.wasm.js";
+    self.importScripts = function () {
+      var base = self.__PX_CORE_BASE || "";
+      var args = Array.prototype.slice.call(arguments);
+      var isCore = false;
+      for (var k = 0; k < args.length; k++) {
+        if (/tesseract-core[^\/]*\.wasm\.js$/.test(String(args[k]))) isCore = true;
+      }
+      if (isCore && realImport) {
+        var lastErr = null;
+        for (var i = 0; i <= 30; i++) {
+          var url = base + (i ? i + "-" : "") + name;
+          try {
+            realImport(url);
+            if (typeof TesseractCore !== "undefined") return;
+          } catch (e) {
+            lastErr = e;
+          }
+        }
+        throw lastErr || new Error("OCR core not found");
+      }
+      return realImport.apply(self, args);
+    };
+  }
+
+  function bytesFromBase64(b64) {
+    var bin = atob(b64);
+    var out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+
+  /* Build the Tesseract worker. `cfg.assets` is set only in the offline
+   * single-file build: it holds the engine + language data inlined, and the
+   * worker gets a fetch/importScripts shim so it never touches the network. */
+  function initWorker(cfg, onProgress) {
+    if (workerPromise) return workerPromise;
+    var options = {
+      workerPath: cfg.workerPath,
+      corePath: cfg.corePath,
+      langPath: cfg.langPath,
+      gzip: true,
+      cacheMethod: "none",
+      logger: function (m) {
+        if (onProgress) onProgress(m);
+      },
+      errorHandler: function (e) {
+        console.error(e);
+      },
+    };
+    if (cfg.workerBlobURL === false) {
+      options.workerBlobURL = false;
+    }
+    var ready;
+    if (cfg.coreBase) {
+      ready = fetch(cfg.workerPath)
+        .then(function (r) { return r.text(); })
+        .then(function (src) {
+          var blobSrc = "(" + coreShim.toString() + ")();\nself.__PX_CORE_BASE=" + JSON.stringify(cfg.coreBase) + ";\n" + src;
+          var url = URL.createObjectURL(new Blob([blobSrc], { type: "text/javascript" }));
+          options.workerPath = url;
+          options.workerBlobURL = false;
+          return Tesseract.createWorker("eng", 1, options);
+        });
+    } else {
+      options.workerPath = cfg.workerPath;
+      ready = Tesseract.createWorker("eng", 1, options);
+    }
+    workerPromise = ready.then(function (w) {
+      return w;
+    });
+    return workerPromise;
+  }
+
+  function flattenLines(data) {
+    var out = [];
+    if (data && data.blocks && data.blocks.length) {
+      for (var b = 0; b < data.blocks.length; b++) {
+        var paras = data.blocks[b].paragraphs || [];
+        for (var p = 0; p < paras.length; p++) {
+          var lines = paras[p].lines || [];
+          for (var l = 0; l < lines.length; l++) {
+            out.push({
+              text: lines[l].text || "",
+              words: (lines[l].words || []).map(function (w) {
+                var bb = w.bbox || {};
+                return { t: w.text, conf: w.confidence, x0: bb.x0, y0: bb.y0, x1: bb.x1, y1: bb.y1 };
+              }),
+            });
+          }
+        }
+      }
+    } else if (data && data.lines) {
+      out = data.lines.map(function (l) {
+        return { text: l.text || "", words: [] };
+      });
+    }
+    return out;
+  }
+
+  function grayMedian(ctx, w, h) {
+    var img = ctx.getImageData(0, 0, w, h);
+    var d = img.data;
+    var gray = new Uint8ClampedArray(w * h);
+    for (var i = 0, p = 0; i < d.length; i += 4, p++) {
+      gray[p] = (d[i] * 0.299 + d[i + 1] * 0.587 + d[i + 2] * 0.114) | 0;
+    }
+    // 3x3 median: kills camera noise without eating thin strokes
+    for (var y = 1; y < h - 1; y++) {
+      for (var x = 1; x < w - 1; x++) {
+        var o = y * w + x;
+        var a = [gray[o - w - 1], gray[o - w], gray[o - w + 1], gray[o - 1], gray[o], gray[o + 1], gray[o + w - 1], gray[o + w], gray[o + w + 1]];
+        a.sort(function (m, n) { return m - n; });
+        d[o * 4] = d[o * 4 + 1] = d[o * 4 + 2] = a[4];
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+  }
+
+  function otsu(ctx, w, h) {
+    var img = ctx.getImageData(0, 0, w, h);
+    var d = img.data;
+    var hist = new Uint32Array(256);
+    var total = w * h;
+    for (var i = 0; i < d.length; i += 4) hist[d[i]]++;
+    var sum = 0;
+    for (var t = 0; t < 256; t++) sum += t * hist[t];
+    var sumB = 0, wB = 0, best = 0, thresh = 128;
+    for (var t2 = 0; t2 < 256; t2++) {
+      wB += hist[t2];
+      if (!wB) continue;
+      var wF = total - wB;
+      if (!wF) break;
+      sumB += t2 * hist[t2];
+      var mB = sumB / wB;
+      var mF = (sum - sumB) / wF;
+      var between = wB * wF * (mB - mF) * (mB - mF);
+      if (between > best) { best = between; thresh = t2; }
+    }
+    for (var j = 0; j < d.length; j += 4) {
+      var v = d[j] > thresh ? 255 : 0;
+      d[j] = d[j + 1] = d[j + 2] = v;
+    }
+    ctx.putImageData(img, 0, 0);
+  }
+
+  function makeCanvas(w, h) {
+    var c = document.createElement("canvas");
+    c.width = Math.max(1, Math.round(w));
+    c.height = Math.max(1, Math.round(h));
+    return c;
+  }
+
+  /* grayscale + contrast stretch; helps a lot on phone photos */
+  function boostContrast(ctx, w, h, amount) {
+    var img = ctx.getImageData(0, 0, w, h);
+    var d = img.data;
+    var hist = new Uint32Array(256);
+    for (var i = 0; i < d.length; i += 4) {
+      var g = (d[i] * 0.299 + d[i + 1] * 0.587 + d[i + 2] * 0.114) | 0;
+      d[i] = d[i + 1] = d[i + 2] = g;
+      hist[g]++;
+    }
+    var total = w * h;
+    var lowCut = total * 0.02,
+      highCut = total * 0.02,
+      acc = 0,
+      lo = 0,
+      hi = 255;
+    for (var v = 0; v < 256; v++) {
+      acc += hist[v];
+      if (acc > lowCut) {
+        lo = v;
+        break;
+      }
+    }
+    acc = 0;
+    for (var v2 = 255; v2 >= 0; v2--) {
+      acc += hist[v2];
+      if (acc > highCut) {
+        hi = v2;
+        break;
+      }
+    }
+    if (hi <= lo) {
+      lo = 0;
+      hi = 255;
+    }
+    var scale = 255 / (hi - lo);
+    for (var j = 0; j < d.length; j += 4) {
+      var g2 = (d[j] - lo) * scale * (amount || 1);
+      g2 = g2 < 0 ? 0 : g2 > 255 ? 255 : g2;
+      d[j] = d[j + 1] = d[j + 2] = g2;
+    }
+    ctx.putImageData(img, 0, 0);
+  }
+
+  function drawRegion(src, sx, sy, sw, sh, targetW, mode) {
+    var scale = Math.min(3, Math.max(1, targetW / sw));
+    var c = makeCanvas(sw * scale, sh * scale);
+    var ctx = c.getContext("2d");
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(src, sx, sy, sw, sh, 0, 0, c.width, c.height);
+    if (mode === "bin") {
+      grayMedian(ctx, c.width, c.height);
+      otsu(ctx, c.width, c.height);
+    } else if (mode) {
+      boostContrast(ctx, c.width, c.height, mode);
+    }
+    return c;
+  }
+
+  function loadImage(src) {
+    return new Promise(function (resolve, reject) {
+      if (src instanceof HTMLCanvasElement) return resolve(src);
+      if (typeof createImageBitmap === "function" && (src instanceof Blob || src instanceof File)) {
+        createImageBitmap(src).then(resolve, function () {
+          fallback();
+        });
+      } else {
+        fallback();
+      }
+      function fallback() {
+        var url = typeof src === "string" ? src : URL.createObjectURL(src);
+        var img = new Image();
+        img.onload = function () {
+          resolve(img);
+        };
+        img.onerror = function () {
+          reject(new Error("الصورة مش مقروءة"));
+        };
+        img.src = url;
+      }
+    });
+  }
+
+  function recognize(worker, canvas, psm, whitelist) {
+    var params = {
+      tessedit_pageseg_mode: psm,
+      preserve_interword_spaces: "1",
+      tessedit_char_whitelist: whitelist || "",
+    };
+    return worker.setParameters(params).then(function () {
+      return worker.recognize(canvas, {}, { blocks: true, text: true });
+    });
+  }
+
+  /* ------------------------------------------------------------------ *
+   * Full pipeline
+   * ------------------------------------------------------------------ */
+
+  function analyze(src, cfg, onStage) {
+    var stage = onStage || function () {};
+    var img, W, H;
+    return loadImage(src)
+      .then(function (image) {
+        img = image;
+        W = image.width || image.naturalWidth;
+        H = image.height || image.naturalHeight;
+        if (!W || !H) throw new Error("الصورة مش مقروءة");
+        stage("engine", 0.05);
+        return initWorker(cfg, function (m) {
+          if (m && m.status === "loading language traineddata") stage("engine", 0.05);
+          if (m && m.status === "initializing api") stage("engine", 0.1);
+        });
+      })
+      .then(function (worker) {
+        stage("mrz", 0.25);
+        var bandTop = Math.round(H * 0.6);
+        var bandH = H - bandTop;
+        var bandW = Math.min(2200, W * 1.7);
+        var wideTop = Math.round(H * 0.54);
+        var variants = [
+          { name: "band-gray", canvas: drawRegion(img, 0, bandTop, W, bandH, bandW, 1.3) },
+          { name: "band-bin", canvas: drawRegion(img, 0, bandTop, W, bandH, bandW, "bin") },
+          { name: "band-bin-wide", canvas: drawRegion(img, 0, wideTop, W, H - wideTop, bandW, "bin") },
+        ];
+        var texts = [];
+        var best = null;
+        var candidates = [];
+        function nextVariant(i) {
+          if (i >= variants.length) return Promise.resolve(best);
+          return recognize(worker, variants[i].canvas, "6", MRZ_CHARS).then(function (res) {
+            var text = (res.data && res.data.text) || "";
+            texts.push("[" + variants[i].name + "]\n" + text);
+            var mrz = mrzFromText(text);
+            var score = mrz.ok ? (mrz.verified ? 100 + (mrz.score || 0) : mrz.score || 0) : -1;
+            if (mrz.ok) candidates.push({ mrz: mrz, score: score, variant: variants[i].name });
+            if (!best || score > best.score) best = { mrz: mrz, score: score };
+            return nextVariant(i + 1);
+          });
+        }
+        return nextVariant(0).then(function (b) {
+          var anyVerified = candidates.some(function (c) { return c.mrz.verified; });
+          if (b && b.mrz && b.mrz.ok && anyVerified) {
+            return { worker: worker, mrz: best.mrz, candidates: candidates, mrzText: texts.join("\n---\n") };
+          }
+          // still not verified: try the whole page in case the band guess was off
+          stage("mrz", 0.5);
+          var full = drawRegion(img, 0, 0, W, H, Math.min(2200, W), 1.15);
+          return recognize(worker, full, "6", MRZ_CHARS).then(function (res2) {
+            var text2 = (res2.data && res2.data.text) || "";
+            texts.push("[full]\n" + text2);
+            var mrz2 = mrzFromText(text2);
+            if (mrz2.ok) {
+              candidates.push({ mrz: mrz2, score: mrz2.verified ? 100 + (mrz2.score || 0) : mrz2.score || 0, variant: "full" });
+            }
+            var use = b && b.mrz ? b.mrz : mrz2;
+            if (mrz2.ok && (!use.ok || (mrz2.score || 0) > (use.score || 0))) use = mrz2;
+            return { worker: worker, mrz: use, candidates: candidates, mrzText: texts.join("\n---\n") };
+          });
+        });
+      })
+      .then(function (state) {
+        stage("visual", 0.75);
+        // visual zone: top 70% of the page, no whitelist (needs mixed case)
+        var vzCanvas = drawRegion(img, 0, 0, W, Math.round(H * 0.72), Math.min(2200, W * 1.2), 1.1);
+        return recognize(state.worker, vzCanvas, "6", null).then(function (res) {
+          var vz = vzFromLines(flattenLines(res.data));
+          var picked = chooseMrz(state.candidates, state.mrz, vz);
+          return { mrz: picked, vz: vz, vzText: (res.data && res.data.text) || "", mrzText: state.mrzText };
+        });
+      })
+      .then(function (state) {
+        stage("done", 1);
+        return mergeResults(state.mrz, state.vz, state.vzText, state.mrzText);
+      });
+  }
+
+  function mergeResults(mrz, vz, vzText, mrzText) {
+    var fields = {};
+    var origin = {};
+    var warnings = (mrz.warnings || []).slice();
+
+    function set(key, value, from) {
+      if (value) {
+        fields[key] = value;
+        origin[key] = from;
+      } else {
+        fields[key] = fields[key] || "";
+        origin[key] = origin[key] || "";
+      }
+    }
+
+    var mf = mrz.fields || {};
+    set("surname", mf.surname, "mrz");
+    set("given", mf.given, "mrz");
+    set("number", mf.number, "mrz");
+    set("nationality", mf.nationality, "mrz");
+    set("dob", mf.dob, "mrz");
+    set("sex", mf.sex, "mrz");
+    set("expiry", mf.expiry, "mrz");
+    set("personal", mf.personal, "mrz");
+    set("place", vz.place, "visual");
+    set("issue", vz.issue, "visual");
+    set("authority", vz.authority, "visual");
+
+    // cross-check names against the printed page
+    if (vz.surname && mf.surname && vz.surname !== mf.surname) {
+      warnings.push("اللقب في الصورة (" + vz.surname + ") مختلف عن الـMRZ (" + mf.surname + ")");
+    }
+    if (vz.given && mf.given && vz.given !== mf.given) {
+      warnings.push("الأسماء في الصورة (" + vz.given + ") مختلفة عن الـMRZ (" + mf.given + ")");
+    }
+    if (vz.issue && mf.expiry) {
+      if (vz.issue > mf.expiry) warnings.push("تاريخ الإصدار بعد تاريخ الانتهاء، راجع القراءة");
+    }
+    if (!fields.place) warnings.push("مكان الميلاد مش مقروء، اكتبه بإيدك");
+    if (!fields.authority) warnings.push("جهة الإصدار مش مقروءة، اكتبها بإيدك");
+
+    return {
+      ok: !!(mrz.ok && (mrz.verified || fields.number)),
+      verified: !!mrz.verified,
+      checks: mrz.checks || {},
+      fields: fields,
+      origin: origin,
+      warnings: warnings,
+      mrzLines: mrz.lines || [],
+      vzRaw: vz,
+      vzText: vzText || "",
+      mrzText: mrzText || "",
+    };
+  }
+
+  function normName(v) {
+    return String(v || "").toUpperCase().replace(/[^A-Z ]/g, "").replace(/\s+/g, " ").trim();
+  }
+
+  // how well a name read from the MRZ matches the same name printed on the page
+  function nameAgree(a, b) {
+    a = normName(a);
+    b = normName(b);
+    if (!a || !b) return 0;
+    if (a === b) return 3;
+    var d = levenshtein(a, b);
+    if (d <= 1) return 2;
+    if (d <= 2) return 1;
+    return 0;
+  }
+
+  // The MRZ stays the authority: only reads that pass the MRZ check digits are
+  // eligible, and the printed page is used only to choose between them.
+  function chooseMrz(candidates, fallback, vz) {
+    var list = (candidates || []).filter(function (c) { return c.mrz && c.mrz.ok && c.mrz.verified; });
+    if (!list.length) return fallback;
+    if (list.length === 1) return list[0].mrz;
+    var best = null;
+    for (var i = 0; i < list.length; i++) {
+      var f = list[i].mrz.fields || {};
+      var agree = nameAgree(f.surname, vz && vz.surname) + nameAgree(f.given, vz && vz.given);
+      var total = agree * 1000 + (list[i].mrz.score || 0);
+      if (!best || total > best.total) best = { total: total, mrz: list[i].mrz };
+    }
+    return best.mrz;
+  }
+
+  function levenshtein(a, b) {
+    a = String(a || "");
+    b = String(b || "");
+    if (!a.length) return b.length;
+    if (!b.length) return a.length;
+    var prev = [];
+    for (var j = 0; j <= b.length; j++) prev[j] = j;
+    for (var i = 1; i <= a.length; i++) {
+      var cur = [i];
+      for (var k = 1; k <= b.length; k++) {
+        cur[k] = Math.min(
+          prev[k] + 1,
+          cur[k - 1] + 1,
+          prev[k - 1] + (a[i - 1] === b[k - 1] ? 0 : 1)
+        );
+      }
+      prev = cur;
+    }
+    return prev[b.length];
+  }
+
+  window.PX = {
+    checkDigit: checkDigit,
+    mrzFromText: mrzFromText,
+    vzFromLines: vzFromLines,
+    normalizeDate: normalizeDate,
+    analyze: analyze,
+    mergeResults: mergeResults,
+    levenshtein: levenshtein,
+  };
+})();
+</script>
+<script>window.PX_CONFIG = {"workerPath":"worker.min.js","corePath":".","langPath":".","offlineHref":"offline.html"};
+window.PX_CONFIG.coreBase = new URL('.', location.href).href;</script>
+<script>
+(function () {
+  "use strict";
+  var CFG = window.PX_CONFIG || {};
+  var KEY = "oldwolf.work.v1";
+
+  var LINK_CATS = [
+    { title: "شركات مصرية", items: [
+      { name: "EgyptAir", url: "https://www.egyptair.com/" },
+      { name: "Air Cairo", url: "https://www.aircairo.com/" },
+      { name: "Air Arabia Egypt", url: "https://www.airarabia.com/en/egypt" },
+      { name: "Nile Air", url: "https://www.nileair.com/" }
+    ] },
+    { title: "شركات الخليج والشام", items: [
+      { name: "Emirates", url: "https://www.emirates.com/" },
+      { name: "Etihad", url: "https://www.etihad.com/" },
+      { name: "Qatar Airways", url: "https://www.qatarairways.com/" },
+      { name: "flydubai", url: "https://www.flydubai.com/" },
+      { name: "Saudia", url: "https://www.saudia.com/" },
+      { name: "Royal Jordanian", url: "https://www.rj.com/" }
+    ] },
+    { title: "شركات أوروبا وتركيا", items: [
+      { name: "Turkish Airlines", url: "https://www.turkishairlines.com/" },
+      { name: "AJet", url: "https://www.ajet.com/" },
+      { name: "ITA Airways", url: "https://www.ita-airways.com/" },
+      { name: "Lufthansa", url: "https://www.lufthansa.com/eg/en/homepage" },
+      { name: "Wizz Air", url: "https://wizzair.com/" }
+    ] },
+    { title: "مقارنة أسعار الطيران", items: [
+      { name: "Google Flights", url: "https://www.google.com/travel/flights" },
+      { name: "Skyscanner", url: "https://www.skyscanner.net/" }
+    ] },
+    { title: "تأشيرات وسفارات", items: [
+      { name: "VFS Global — مصر", url: "https://visa.vfsglobal.com/egy/en/" },
+      { name: "VFS — تأشيرة إيطاليا من مصر", url: "https://visa.vfsglobal.com/egy/en/ita/" },
+      { name: "سفارة إيطاليا في القاهرة", url: "https://ambcairo.esteri.it/en/" },
+      { name: "موقع تأشيرة مصر الإلكترونية", url: "https://visa2egypt.gov.eg/" }
+    ] }
+  ];
+  var CAT_URLS = LINK_CATS.reduce(function (acc, c) { return acc.concat(c.items.map(function (i) { return i.url; })); }, []);
+
+  var DB = { requests: [], tasks: [], invoices: [], links: [], passports: [], glossary: [], staff: [], waiting: [], settings: { office: "01011523069" } };
+  var EXPIRY_MONTHS = 18;
+
+  function $(id) { return document.getElementById(id); }
+  function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]; }); }
+
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw) {
+        var d = JSON.parse(raw);
+        DB.requests = d.requests || [];
+        DB.tasks = d.tasks || [];
+        DB.invoices = d.invoices || [];
+        DB.links = d.links || [];
+        DB.passports = d.passports || [];
+        DB.glossary = d.glossary || [];
+        DB.staff = d.staff || [];
+        DB.waiting = d.waiting || [];
+        DB.settings = Object.assign({ office: "01011523069" }, d.settings || {});
+      }
+    } catch (e) { console.warn("load failed", e); }
+    // the built-in catalogue lives in LINK_CATS; drop any copy saved by an older version
+    DB.links = (DB.links || []).filter(function (l) { return l && CAT_URLS.indexOf(l.url) < 0; });
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(DB)); }
+    catch (e) { toast("مقدرتش أحفظ — المساحة على الجهاز مليانة؟"); }
+  }
+
+  var toastTimer = null;
+  function toast(msg) {
+    var t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove("show"); }, 1800);
+  }
+
+  function copyText(text, okMsg) {
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.top = "-1000px";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); toast(okMsg); } catch (e) { toast("اختار النص وانسخه بإيدك"); }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast(okMsg); }, fallback);
+    } else fallback();
+  }
+
+  /* ---------------- tabs ---------------- */
+  var VIEWS = ["office", "requests", "passport", "tasks", "money", "links", "translate", "staff", "waiting", "contact", "about", "more", "manager"];
+  var officeMounted = false;
+  function mountOffice() {
+    var box = $("officeBox");
+    if (!box || officeMounted) return;
+    officeMounted = true;
+    window.requestAnimationFrame(function () { box.classList.add("on"); });
+  }
+
+  /* ---------------- staff / waiting / contact / about / manager ---------------- */
+  var SVC = ["تأشيرة سياحية", "موعد سفارة", "تذاكر طيران", "تصريح", "توثيق مستندات", "متابعة طلب"];
+  var ROLE_DEF = {manager:"المدير", links:"مدير العلاقات العامة للحجوزات", reception:"موظف الاستقبال", passport:"موظف الجوازات", secretary:"السكرتير", money:"المحاسب", translate:"المترجم", contact:"مسؤول التواصل", staff:"مسؤول الموظفين", about:"مسؤول التعريف بالمكتب"};
+  function roleTitle(k) { var o = DB.settings.roles || {}; return (o[k] || "").trim() || ROLE_DEF[k]; }
+  var PX_PEOPLE = [
+    {k:"manager",  go:"manager",   hair:"#241c15", skin:"#e6b48a", shirt:"#1f6b57", type:"short", badge:null},
+    {k:"links",    go:"links",     hair:"#2a1f18", skin:"#eec0a0", shirt:"#7a4a86", type:"long",  badge:null},
+    {k:"reception",go:"requests",  hair:"#33241a", skin:"#dfa878", shirt:"#265f8a", type:"hijab", badge:"stReqCount"},
+    {k:"passport", go:"passport",  hair:"#151110", skin:"#d9a173", shirt:"#2b8a6f", type:"short", badge:null},
+    {k:"secretary",go:"tasks",     hair:"#1b1613", skin:"#e6b48a", shirt:"#3c7a4f", type:"bald",  badge:"stTaskCount"},
+    {k:"money",    go:"money",     hair:"#3a2a1d", skin:"#c98f62", shirt:"#15493c", type:"short", badge:null},
+    {k:"translate",go:"translate", hair:"#5b3a24", skin:"#e9bb95", shirt:"#1d5c6b", type:"long",  badge:null},
+    {k:"contact",  go:"contact",   hair:"#241a12", skin:"#cf9566", shirt:"#8a6a2f", type:"short", badge:null},
+    {k:"staff",    go:"staff",     hair:"#1a1512", skin:"#d9a173", shirt:"#2f6f5e", type:"bun",   badge:"stStaffCount"},
+    {k:"about",    go:"about",     hair:"#33241a", skin:"#e2ae84", shirt:"#5d4a86", type:"short", badge:null}
+  ];
+  function pxSprite(p) {
+    var hairH = 4, hairW = 10, sideHair = 0, top = 1;
+    if (p.type === "long") { hairH = 6; sideHair = 6; }
+    if (p.type === "hijab") { hairH = 7; sideHair = 8; }
+    if (p.type === "bun") { hairH = 5; }
+    if (p.type === "bald") { hairH = 1; hairW = 6; }
+    var g = "";
+    function R(x, y, w, h, c) { g += '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + c + '"/>'; }
+    R(2, top, hairW, hairH, p.hair);
+    if (sideHair) { R(1, top + hairH, 2, sideHair, p.hair); R(11, top + hairH, 2, sideHair, p.hair); }
+    R(2, top + hairH, hairW, 6, p.skin);
+    R(4, 3 + hairH, 1, 1, "#20201e"); R(8, 3 + hairH, 1, 1, "#20201e");
+    R(5, 6 + hairH, 4, 1, "#b9785a");
+    R(1, 8 + hairH, 12, 7, p.shirt);
+    R(0, 9 + hairH, 1, 5, p.shirt); R(13, 9 + hairH, 1, 5, p.shirt);
+    R(1, 8 + hairH, 12, 1, "rgba(255,255,255,.2)");
+    R(6, 9 + hairH, 2, 6, "rgba(0,0,0,.2)");
+    return '<svg viewBox="0 0 14 18" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' + g + "</svg>";
+  }
+  function renderRoles() {
+    var plan = $("pxPlan");
+    if (plan) plan.innerHTML = PX_PEOPLE.map(function (p) {
+      return '<button class="pxdesk s-' + p.k + '" data-go="' + p.go + '" type="button">' +
+        '<span class="pxp">' + pxSprite(p) + '</span>' +
+        '<span class="pxtop"><i class="pxmon"></i><i class="pxcup"></i></span>' +
+        '<span class="pxtag" id="lbl-' + p.k + '">' + esc(roleTitle(p.k)) + "</span></button>";
+    }).join("");
+    var strip = $("peopleStrip");
+    if (strip) strip.innerHTML = PX_PEOPLE.map(function (p) {
+      return '<button class="pxcard" data-go="' + p.go + '" type="button">' + pxSprite(p) +
+        "<b>" + esc(roleTitle(p.k)) + "</b></button>";
+    }).join("");
+    var hall = $("hallCrowd");
+    if (hall) hall.innerHTML = [0, 1, 2, 3].map(function (i) {
+      var q = PX_PEOPLE[(i + 2) % PX_PEOPLE.length];
+      return pxSprite({hair: q.hair, skin: q.skin, shirt: q.shirt, type: q.type});
+    }).join("");
+    renderNums();
+    var rl = $("roleList");
+    if (rl) rl.innerHTML = Object.keys(ROLE_DEF).filter(function (k) { return k !== "manager"; }).map(function (k) {
+      return '<div class="rolerow"><input type="text" data-role="' + k + '" value="' + esc(roleTitle(k)) + '" aria-label="اسم الوظيفة"><span class="tiny">' + esc(ROLE_DEF[k]) + "</span></div>";
+    }).join("");
+  }
+  function initials(n) {
+    var p = String(n || "").trim().split(/\s+/);
+    return (p[0] || "؟").charAt(0) + (p[1] ? p[1].charAt(0) : "");
+  }
+  function mgrName() { return (DB.settings.manager || "").trim() || "المدير"; }
+
+  function renderStaff() {
+    var list = $("staffList");
+    if (!list) return;
+    var rows = DB.staff || [];
+    var html = '<div class="staffrow"><span class="av">' + esc(initials(mgrName())) + "</span>" +
+      '<div class="who"><b>' + esc(mgrName()) + "</b><span>" + esc(roleTitle("manager")) + (DB.settings.office ? " — " + esc(DB.settings.office) : "") + "</span></div>" +
+      '<button class="btn sm ghost" data-go="manager" type="button">مكتبه</button></div>';
+    html += rows.map(function (s, i) {
+      return '<div class="staffrow"><span class="av">' + esc(initials(s.name)) + "</span>" +
+        '<div class="who"><b>' + esc(s.name) + "</b><span>" + esc(s.role || "موظف") + (s.phone ? " — " + esc(s.phone) : "") + "</span></div>" +
+        '<button class="btn sm danger" data-sdel="' + i + '" type="button">حذف</button></div>';
+    }).join("");
+    if (!rows.length) html += '<p class="muted" style="margin:10px 0 0">لسه مفيش موظفين غير المدير. اكتب الاسم والوظيفة تحت واضغط ضيف موظف.</p>';
+    list.innerHTML = html;
+    if ($("stStaffCount")) $("stStaffCount").textContent = rows.length + 1;
+  }
+
+  function renderWaiting() {
+    var reqs = DB.requests.filter(function (r) { return r.status === "new"; });
+    var el = $("waitReqList");
+    if (el) el.innerHTML = reqs.length ? reqs.slice(0, 10).map(function (r) {
+      return '<div class="waitrow"><div class="who"><b>' + esc(r.name || "بدون اسم") + "</b><span>" +
+        esc(r.service || "") + (r.phone ? " — " + esc(r.phone) : "") + "</span></div>" +
+        '<button class="btn sm ghost" data-go="requests" type="button">افتح الطلب</button></div>';
+    }).join("") : '<p class="muted" style="margin:0">مفيش طلبات جديدة مستنية.</p>';
+    var w = DB.waiting || [];
+    var el2 = $("waitList");
+    if (el2) el2.innerHTML = w.length ? w.map(function (x, i) {
+      var t = x.at ? new Date(x.at).toLocaleTimeString("ar-EG-u-nu-latn", { hour: "2-digit", minute: "2-digit" }) : "";
+      return '<div class="waitrow"><div class="who"><b>' + esc(x.name) + "</b><span>" +
+        esc(x.reason || "") + (x.phone ? " — " + esc(x.phone) : "") + (t ? " — " + esc(t) : "") + "</span></div>" +
+        '<button class="btn sm ghost" data-wdel="' + i + '" type="button">خلص</button></div>';
+    }).join("") : '<p class="muted" style="margin:0">مفيش حد واقف في الصالة دلوقتي.</p>';
+    var n = reqs.length + w.length;
+    ["waitCount", "waitCountFace"].forEach(function (id) {
+      var c = $(id);
+      if (c) { c.textContent = n; c.classList.toggle("zero", !n); }
+    });
+  }
+
+  function renderContact() {
+    var el = $("contactBody");
+    if (!el) return;
+    var c = DB.settings.contact || {};
+    var num = String(DB.settings.office || "").replace(/[^\d]/g, "");
+    var rows = [
+      ["رقم واتساب المكتب", num ? (num.charAt(0) === "0" ? "+20" + num.slice(1) : num) : ""],
+      ["الإيميل", c.email || ""],
+      ["العنوان", c.address || ""],
+      ["مواعيد العمل", c.hours || ""]
+    ];
+    el.innerHTML = rows.map(function (r) {
+      if (!r[1]) return '<div class="infoblock missing"><b>' + r[0] + "</b><span>مش متسجل — ضيفه من الإعدادات</span></div>";
+      return '<div class="infoblock"><b>' + r[0] + "</b><span>" + esc(r[1]) + "</span></div>";
+    }).join("");
+  }
+
+  function renderAbout() {
+    var nm = DB.settings.name || "مكتب أولد وولف";
+    if ($("aboutName")) $("aboutName").textContent = nm;
+    var txt = (DB.settings.about || "").trim();
+    if ($("aboutText")) $("aboutText").textContent = txt ||
+      (nm + " بيخلّص للعميل اللي محتاج ورق ومتابعة: تأشيرات سياحية، مواعيد سفارات، تذاكر طيران، تصاريح، وتوثيق مستندات. كل الشغل والبيانات على الجهاز بتاع المكتب، وصفحة العميل بتوصّل الطلب على طول.");
+    if ($("aboutServices")) $("aboutServices").innerHTML = SVC.map(function (s) { return '<span class="svc">' + esc(s) + "</span>"; }).join("");
+  }
+
+  function renderManager() {
+    var newReq = DB.requests.filter(function (r) { return r.status === "new"; }).length;
+    var openT = DB.tasks.filter(function (t) { return !t.done; }).length;
+    var today = new Date().toISOString().slice(0, 10);
+    var late = DB.tasks.filter(function (t) { return !t.done && t.due && t.due < today; });
+    var exp = (DB.passports || []).filter(function (p) { var m = monthsLeft(p.expiry); return m && m.days >= 0 && m.months <= EXPIRY_MONTHS; }).length;
+    var staff = (DB.staff || []).length + 1;
+    if ($("mgrName")) $("mgrName").textContent = mgrName();
+    if ($("mgrNums")) $("mgrNums").innerHTML = [
+      ["طلبات جديدة", newReq, "requests"],
+      ["مهام مفتوحة", openT, "tasks"],
+      ["جوازات قرب تنتهي", exp, "requests"],
+      ["الموظفين", staff, "staff"]
+    ].map(function (x) {
+      return '<button class="cmdrow" data-go="' + x[2] + '" type="button"><span>' + x[0] + "</span><b>" + x[1] + "</b></button>";
+    }).join("");
+    var todo = "";
+    if (newReq) todo += '<div class="waitrow"><div class="who"><b>' + newReq + ' طلب جديد محتاج قرار</b><span>افتح الطلبات وحدد مين هيمسكها</span></div><button class="btn sm" data-go="requests" type="button">افتح</button></div>';
+    if (late.length) todo += '<div class="waitrow"><div class="who"><b>' + late.length + ' مهمة متأخرة</b><span>' + esc(late.slice(0, 3).map(function (t) { return t.title; }).join(" — ")) + '</span></div><button class="btn sm" data-go="tasks" type="button">افتح</button></div>';
+    if ($("mgrTodo")) $("mgrTodo").innerHTML = todo || '<p class="muted" style="margin:0">مفيش حاجة مستنية قرارك دلوقتي.</p>';
+  }
+
+  function renderNums() {
+    var newReq = DB.requests.filter(function (r) { return r.status === "new"; }).length;
+    var openT = DB.tasks.filter(function (t) { return !t.done; }).length;
+    var exp = (DB.passports || []).filter(function (p) { var m = monthsLeft(p.expiry); return m && m.days >= 0 && m.months <= EXPIRY_MONTHS; }).length;
+    var wait = DB.requests.filter(function (r) { return r.status === "new"; }).length + (DB.waiting || []).length;
+    [["cmdReq", newReq], ["cmdTask", openT], ["cmdExp", exp], ["cmdWait", wait]].forEach(function (x) {
+      var el = $(x[0]);
+      if (el) el.textContent = x[1];
+    });
+  }
+  function renderExtra() { renderRoles(); renderStaff(); renderWaiting(); renderContact(); renderAbout(); renderManager(); }
+
+
+  /* ---------------- command panel ---------------- */
+  function renderPanel() {
+    var newReq = DB.requests.filter(function (r) { return r.status === "new"; }).length;
+    var openTasks = DB.tasks.filter(function (t) { return !t.done; }).length;
+    var exp = (DB.passports || []).filter(function (p) {
+      var m = monthsLeft(p.expiry);
+      return m && m.days >= 0 && m.months <= EXPIRY_MONTHS;
+    }).length;
+    if ($("cmdReq")) $("cmdReq").textContent = newReq;
+    if ($("cmdTask")) $("cmdTask").textContent = openTasks;
+    if ($("cmdExp")) { $("cmdExp").textContent = exp; $("cmdExp").classList.toggle("warn", exp > 0); }
+    if ($("stReqCount")) { $("stReqCount").textContent = newReq; $("stReqCount").classList.toggle("zero", !newReq); }
+    if ($("stTaskCount")) { $("stTaskCount").textContent = openTasks; $("stTaskCount").classList.toggle("zero", !openTasks); }
+    var today = new Date().toLocaleDateString("ar-EG-u-nu-latn", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+    if ($("cmdToday")) $("cmdToday").textContent = today;
+
+    var soon = (DB.passports || []).map(function (p) { return { p: p, m: monthsLeft(p.expiry) }; })
+      .filter(function (x) { return x.m && x.m.days >= 0 && x.m.months <= EXPIRY_MONTHS; })
+      .sort(function (a, b) { return a.m.days - b.m.days; }).slice(0, 4);
+    var el = $("cmdExpList");
+    if (el) el.innerHTML = soon.length ? '<div class="cmdlbl">أقرب جوازات تنتهي</div>' + soon.map(function (x) {
+      var who = ((x.p.given || "") + " " + (x.p.surname || "")).trim() || "جواز";
+      var left = x.m.months >= 1 ? x.m.months + " شهر" : x.m.days + " يوم";
+      return '<button class="cmditem" data-go="requests" type="button"><span>' + esc(who) + "</span><b>" + esc(left) + "</b></button>";
+    }).join("") : "";
+    var newest = DB.requests.slice(0, 4);
+    var el3 = $("cmdReqList");
+    if (el3) el3.innerHTML = newest.length ? '<div class="cmdlbl">أحدث الطلبات</div>' + newest.map(function (r) {
+      var st = r.status === "new" ? "جديد" : r.status === "doing" ? "شغال" : "خلص";
+      return '<button class="cmditem" data-go="requests" type="button"><span>' + esc(r.name || "بدون اسم") + " — " + esc(r.service || "") + "</span><b>" + st + "</b></button>";
+    }).join("") : "";
+    var openT = DB.tasks.filter(function (t) { return !t.done; }).slice(0, 4);
+    var el2 = $("cmdTaskList");
+    if (el2) el2.innerHTML = openT.length ? '<div class="cmdlbl">مهام مفتوحة</div>' + openT.map(function (t) {
+      return '<button class="cmditem" data-go="tasks" type="button"><span>' + esc(t.title) + "</span><b>" + esc(t.due || "") + "</b></button>";
+    }).join("") : "";
+  }
+
+  /* ---------------- office settings / branding ---------------- */
+  var ORIG_LOGO = "";
+  function updateClientLink() {
+    var el = $("setClientLink");
+    if (!el) return;
+    var base = location.href.split("#")[0].replace(/[^\/]*$/, "") + "client.html";
+    var num = String(DB.settings.office || "").replace(/[^\d]/g, "");
+    el.value = base + (num ? "#w=" + num : "");
+  }
+  function applyBrand() {
+    var nm = DB.settings.name || "مكتب أولد وولف";
+    if ($("hdrOffice")) $("hdrOffice").textContent = nm;
+    if ($("plaqueName")) $("plaqueName").textContent = nm;
+    var logo = DB.settings.logo || ORIG_LOGO;
+    var imgs = document.querySelectorAll("img[data-logo]");
+    for (var i = 0; i < imgs.length; i++) if (logo) imgs[i].src = logo;
+    document.title = "Wolf Desk — " + nm;
+  }
+  function openSettings() {
+    var p = $("settingsPanel");
+    p.classList.remove("hidden");
+    $("setOffice").value = DB.settings.office || "";
+    $("setName").value = DB.settings.name || "مكتب أولد وولف";
+    $("setManager").value = DB.settings.manager || "";
+    $("setAbout").value = DB.settings.about || "";
+    var ct = DB.settings.contact || {};
+    $("setEmail").value = ct.email || "";
+    $("setAddress").value = ct.address || "";
+    $("setHours").value = ct.hours || "";
+    updateClientLink();
+    p.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  function showView(v) {
+    VIEWS.forEach(function (k) { $("view-" + k).classList.toggle("hidden", k !== v); });
+    if (v === "office") mountOffice();
+    var btns = $("tabs").querySelectorAll("button");
+    for (var i = 0; i < btns.length; i++) btns[i].classList.toggle("on", btns[i].dataset.view === v);
+    window.scrollTo(0, 0);
+  }
+  $("tabs").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-view]");
+    if (b) showView(b.dataset.view);
+  });
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-go]");
+    if (b) showView(b.dataset.go);
+  });
+  $("plaqueBtn").addEventListener("click", function (e) {
+    e.stopPropagation();
+    openSettings();
+  });
+  $("btnHome").addEventListener("click", function () { showView("office"); });
+  $("hdrName").addEventListener("click", function () { showView("office"); });
+
+  /* ---------------- translate ---------------- */
+  var TR_LANGS = [["ar", "العربي"], ["en", "English"], ["it", "Italiano"], ["fr", "Français"], ["de", "Deutsch"]];
+  var GLOSS_SEED = [
+    { ar: "تأشيرة", en: "visa" },
+    { ar: "جواز سفر", en: "passport" },
+    { ar: "تصديق", en: "attestation" },
+    { ar: "توكيل", en: "power of attorney" },
+    { ar: "شهادة ميلاد", en: "birth certificate" },
+    { ar: "سفارة", en: "embassy" }
+  ];
+  function trEls() {
+    var from = $("trFrom"), to = $("trTo");
+    if (!from || from.options.length) return;
+    TR_LANGS.forEach(function (l) {
+      from.insertAdjacentHTML("beforeend", '<option value="' + l[0] + '">' + l[1] + "</option>");
+      to.insertAdjacentHTML("beforeend", '<option value="' + l[0] + '">' + l[1] + "</option>");
+    });
+    from.value = "ar"; to.value = "en";
+  }
+  function translatorApi() {
+    if (window.Translator) return window.Translator;
+    if (window.translation && window.translation.Translator) return window.translation.Translator;
+    return null;
+  }
+  function escapeRe(s) { return String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+  function hasArabic(s) { return /[\u0600-\u06FF]/.test(s); }
+  function hasLatin(s) { return /[A-Za-z]/.test(s); }
+  function srcRegex(src, from) {
+    var e = escapeRe(src);
+    if (from === "en") return new RegExp("(^|[^A-Za-z])(" + e + ")(?![A-Za-z])", "gi");
+    return new RegExp("(^|[^\u0600-\u06FF])(" + e + ")(?![\u0600-\u06FF])", "g");
+  }
+  function glossaryPass(text, from, to) {
+    var map = [];
+    if (to !== "ar" && to !== "en") return { text: text, map: map };
+    if (from === to) return { text: text, map: map };
+    if (from === "ar" && !hasArabic(text)) return { text: text, map: map };
+    if (from === "en" && !hasLatin(text)) return { text: text, map: map };
+    (DB.glossary || []).forEach(function (g, i) {
+      var src = from === "ar" ? g.ar : g.en;
+      var dst = to === "ar" ? g.ar : g.en;
+      if (!src || !dst) return;
+      var re = srcRegex(src, from);
+      if (!re.test(text)) return;
+      var token = " QZX" + i + "ZQ ";
+      text = text.replace(srcRegex(src, from), function (m, pre) { return pre + token; });
+      map.push(["QZX" + i + "ZQ", dst]);
+    });
+    return { text: text.replace(/[ \t]{2,}/g, " "), map: map };
+  }
+  function glossaryRestore(text, map) {
+    map.forEach(function (m) {
+      var chars = m[0].split("").map(escapeRe).join("\\s*");
+      text = text.replace(new RegExp("\\s*" + chars + "\\s*", "gi"), " " + m[1] + " ");
+    });
+    return text.replace(/[ \t]{2,}/g, " ").replace(/\s+([\u060C.,;:!?])/g, "$1").trim();
+  }
+  function gtUrl(text, from, to) {
+    return "https://translate.google.com/?sl=" + (from || "auto") + "&tl=" + to + "&op=translate&text=" + encodeURIComponent(text || "");
+  }
+  function trStatus(msg) { if ($("trStatus")) $("trStatus").textContent = msg || ""; }
+  function showTranslation(out) {
+    $("trOut").textContent = out;
+    $("trOutWrap").classList.remove("hidden");
+  }
+  async function translateLocal(text, from, to) {
+    var T = translatorApi();
+    if (!T || !T.create) throw new Error("nodownload");
+    if (from === to) return text;
+    var avail = "downloadable";
+    try { if (T.availability) avail = await T.availability({ sourceLanguage: from, targetLanguage: to }); } catch (e) { avail = "downloadable"; }
+    if (avail === "unavailable") throw new Error("nosupport");
+    trStatus(avail === "available" ? "بترجم على الجهاز…" : "بينزّل ملف اللغة مرة واحدة على الجهاز…");
+    var tr = null;
+    try {
+      tr = await T.create({
+        sourceLanguage: from, targetLanguage: to,
+        monitor: function (m) {
+          m.addEventListener("downloadprogress", function (e) {
+            trStatus("بينزّل ملف اللغة… " + Math.round((e.loaded || 0) * 100) + "%");
+          });
+        }
+      });
+    } catch (err) { throw new Error("nopack"); }
+    if (!tr || !tr.translate) throw new Error("nopack");
+    var out = await tr.translate(text);
+    return out;
+  }
+  async function doTranslate() {
+    var text = $("trIn").value.trim();
+    var from = $("trFrom").value, to = $("trTo").value;
+    if (!text) return toast("اكتب أو الصق النص الأول");
+    if (from === to) return toast("اختار لغتين مختلفتين");
+    var pre = glossaryPass(text, from, to);
+    try {
+      var out = await translateLocal(pre.text, from, to);
+      showTranslation(glossaryRestore(out, pre.map));
+      trStatus("اترجمت على الجهاز. راجعها قبل ما تستخدمها.");
+    } catch (e) {
+      var why = (e && e.message === "nopack")
+        ? "المتصفح فيه ترجمة مدمجة بس ملف اللغة (" + from + " ← " + to + ") مش متسطّب على الجهاز ده. جرّب تاني بعد شوية، أو استخدم «افتح جوجل ترانسليت»."
+        : "المتصفح ده مش فيه ترجمة مدمجة. دوس «افتح جوجل ترانسليت» وهيفتح تاب جديد بالنص جاهز.";
+      trStatus(why);
+      $("trOutWrap").classList.add("hidden");
+      $("btnGT").classList.add("on");
+    }
+  }
+  function renderGloss() {
+    var list = $("glossList");
+    if (!list) return;
+    var g = DB.glossary || [];
+    if (!g.length) { list.innerHTML = '<div class="empty">مفيش مصطلحات لسه</div>'; return; }
+    list.innerHTML = g.map(function (x, i) {
+      return '<div class="gl"><b>' + esc(x.ar) + "</b><span>" + esc(x.en) + '</span><button data-gdel="' + i + '" type="button">حذف</button></div>';
+    }).join("");
+  }
+
+  /* ---------------- settings ---------------- */
+  $("btnSettings").addEventListener("click", function () {
+    var p = $("settingsPanel");
+    if (p.classList.contains("hidden")) openSettings();
+    else p.classList.add("hidden");
+  });
+  $("setOffice").addEventListener("change", function () {
+    DB.settings.office = $("setOffice").value.replace(/[^\d+]/g, "");
+    save(); updateClientLink(); toast("اتحفظ رقم المكتب");
+  });
+  $("setName").addEventListener("change", function () {
+    DB.settings.name = $("setName").value.trim() || "مكتب أولد وولف";
+    save(); applyBrand(); toast("اتحفظ اسم المكتب");
+  });
+  $("setLogo").addEventListener("change", function () {
+    var f = this.files && this.files[0];
+    if (!f) return;
+    if (f.size > 600000) return toast("اللوجو كبير — اختار صورة أصغر من 600 كيلو");
+    var fr = new FileReader();
+    fr.onload = function () {
+      DB.settings.logo = String(fr.result);
+      save(); applyBrand(); toast("اتحفظ اللوجو على الجهاز");
+    };
+    fr.readAsDataURL(f);
+  });
+  $("setLogoReset").addEventListener("click", function () {
+    DB.settings.logo = "";
+    save(); applyBrand(); toast("رجع اللوجو الأصلي");
+  });
+  $("setManager").addEventListener("change", function () {
+    DB.settings.manager = $("setManager").value.trim();
+    save(); renderExtra(); toast("اتحفظ اسم المدير");
+  });
+  $("setAbout").addEventListener("change", function () {
+    DB.settings.about = $("setAbout").value.trim();
+    save(); renderAbout(); toast("اتحفظ كلام عننا");
+  });
+  function saveContact() {
+    DB.settings.contact = {
+      email: $("setEmail").value.trim(),
+      address: $("setAddress").value.trim(),
+      hours: $("setHours").value.trim()
+    };
+    save(); renderContact();
+  }
+  $("setEmail").addEventListener("change", function () { saveContact(); toast("اتحفظت بيانات التواصل"); });
+  $("setAddress").addEventListener("change", function () { saveContact(); toast("اتحفظت بيانات التواصل"); });
+  $("setHours").addEventListener("change", function () { saveContact(); toast("اتحفظت بيانات التواصل"); });
+
+  $("btnAddStaff").addEventListener("click", function () {
+    var n = $("stName").value.trim();
+    if (!n) return toast("اكتب اسم الموظف");
+    DB.staff.push({ name: n, role: $("stRole").value.trim() || "موظف", phone: $("stPhone").value.trim() });
+    $("stName").value = ""; $("stRole").value = ""; $("stPhone").value = "";
+    save(); renderStaff(); renderManager(); toast("اتضاف الموظف");
+  });
+  $("roleList").addEventListener("change", function (e) {
+    var i = e.target.closest("input[data-role]");
+    if (!i) return;
+    DB.settings.roles = DB.settings.roles || {};
+    DB.settings.roles[i.dataset.role] = i.value.trim();
+    save(); renderRoles(); renderStaff(); renderManager(); toast("اتغيّر اسم الوظيفة");
+  });
+  $("staffList").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-sdel]");
+    if (!b) return;
+    DB.staff.splice(Number(b.dataset.sdel), 1);
+    save(); renderStaff(); renderManager();
+  });
+  $("btnAddWait").addEventListener("click", function () {
+    var n = $("wName").value.trim();
+    if (!n) return toast("اكتب اسم اللي مستني");
+    DB.waiting.push({ name: n, phone: $("wPhone").value.trim(), reason: $("wReason").value.trim(), at: new Date().toISOString() });
+    $("wName").value = ""; $("wPhone").value = ""; $("wReason").value = "";
+    save(); renderWaiting(); toast("اتسجل في الصالة");
+  });
+  $("waitList").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-wdel]");
+    if (!b) return;
+    DB.waiting.splice(Number(b.dataset.wdel), 1);
+    save(); renderWaiting();
+  });
+  $("btnWaOffice").addEventListener("click", function () {
+    var n = String(DB.settings.office || "").replace(/[^\d]/g, "");
+    if (!n) return toast("ضيف رقم المكتب من الإعدادات الأول");
+    var intl = n.charAt(0) === "0" ? "20" + n.slice(1) : n;
+    window.open("https://wa.me/" + intl, "_blank", "noopener");
+  });
+  function officeLevel(inside) {
+    $("officeFace").classList.toggle("hidden", inside);
+    $("officeInside").classList.toggle("hidden", !inside);
+  }
+  $("btnEnterOffice").addEventListener("click", function () { officeLevel(true); });
+  $("btnOfficeFace").addEventListener("click", function () { officeLevel(false); });
+  $("btnContactEdit").addEventListener("click", function () { openSettings(); });
+  $("btnAboutEdit").addEventListener("click", function () { openSettings(); });
+  $("btnMgrEdit").addEventListener("click", function () { openSettings(); });
+  $("btnAboutLink").addEventListener("click", function () { copyText($("setClientLink").value, "اتنسخ لينك صفحة العملاء"); });
+  $("btnCopyClientLink").addEventListener("click", function () {
+    copyText($("setClientLink").value, "اتنسخ لينك العملاء");
+  });
+  $("btnExport").addEventListener("click", function () {
+    var blob = new Blob([JSON.stringify(DB, null, 2)], { type: "application/json" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "oldwolf-backup-" + new Date().toISOString().slice(0, 10) + ".json";
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+  });
+  $("btnWipe").addEventListener("click", function () {
+    if (!confirm("هتمسح كل الطلبات والمهام والحسابات من الجهاز. متأكد؟")) return;
+    DB = { requests: [], tasks: [], invoices: [], links: [], passports: [], glossary: DB.glossary, staff: [], waiting: [], settings: DB.settings };
+    save(); renderAll(); toast("اتمسح كله");
+  });
+
+  /* ---------------- translate wiring ---------------- */
+  if ($("btnTranslate")) {
+    trEls();
+    renderGloss();
+    $("btnTranslate").addEventListener("click", function () { doTranslate(); });
+    $("btnGT").addEventListener("click", function () {
+      var text = $("trIn").value.trim();
+      if (!text) return toast("اكتب أو الصق النص الأول");
+      window.open(gtUrl(text, $("trFrom").value, $("trTo").value), "_blank", "noopener");
+    });
+    $("btnCopyTr").addEventListener("click", function () { copyText($("trOut").textContent, "اتنسخت الترجمة"); });
+    $("btnAddGloss").addEventListener("click", function () {
+      var ar = $("gAr").value.trim(), en = $("gEn").value.trim();
+      if (!ar || !en) return toast("اكتب المصطلح بالعربي والإنجليزي");
+      DB.glossary.push({ ar: ar, en: en });
+      $("gAr").value = ""; $("gEn").value = "";
+      save(); renderGloss(); toast("اتضاف للقاموس");
+    });
+    $("glossList").addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-gdel]");
+      if (!b) return;
+      DB.glossary.splice(Number(b.dataset.gdel), 1);
+      save(); renderGloss();
+    });
+  }
+
+  /* ---------------- requests ---------------- */
+  var reqFilter = "all";
+  var pendingPassport = null;
+
+  $("btnNewRequest").addEventListener("click", function () {
+    $("reqForm").classList.toggle("hidden");
+  });
+  $("btnCancelRequest").addEventListener("click", function () {
+    $("reqForm").classList.add("hidden");
+    clearReqForm();
+  });
+  function clearReqForm() {
+    $("rName").value = ""; $("rPhone").value = ""; $("rNote").value = "";
+    $("rService").selectedIndex = 0;
+  }
+  $("btnSaveRequest").addEventListener("click", function () {
+    addRequest({
+      name: $("rName").value.trim(),
+      phone: $("rPhone").value.trim(),
+      service: $("rService").value,
+      note: $("rNote").value.trim(),
+    });
+    clearReqForm();
+    $("reqForm").classList.add("hidden");
+  });
+
+  function addRequest(data) {
+    if (!data.name && !data.phone) return toast("اكتب الاسم أو الموبايل على الأقل");
+    DB.requests.unshift({
+      id: uid(), created: new Date().toISOString(),
+      name: data.name || "", phone: data.phone || "",
+      service: data.service || "أخرى", note: data.note || "",
+      status: "new", passport: data.passport || null
+    });
+    save(); renderRequests(); toast("اتحفظ الطلب");
+  }
+
+  /* ---------------- incoming client requests (link import, no server) ---------------- */
+  function b64urlDecode(str) {
+    var t = String(str || "").replace(/-/g, "+").replace(/_/g, "/");
+    while (t.length % 4) t += "=";
+    var bin = atob(t);
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    if (typeof TextDecoder === "function") return new TextDecoder().decode(bytes);
+    var out = "";
+    for (var j = 0; j < bin.length; j++) out += String.fromCharCode(bin.charCodeAt(j));
+    return out;
+  }
+
+  function hash32(str) {
+    var h = 5381;
+    for (var i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) | 0;
+    return "imp" + Math.abs(h).toString(36);
+  }
+
+  function payloadFromText(text) {
+    var t = String(text || "").trim();
+    if (!t) return null;
+    var m = t.match(/[#&]r=([^&\s]+)/);
+    var raw = m ? m[1] : (/^[A-Za-z0-9_-]{20,}$/.test(t) ? t : "");
+    if (!raw) return null;
+    try { return JSON.parse(b64urlDecode(raw)); } catch (e) { return null; }
+  }
+
+  var PHOTO_LINE = "صورة الجواز جت على واتساب منفصلة.";
+
+  // never store a name that is the passport name glued to what the client typed
+  function cleanImportedName(raw, p) {
+    var n = String(raw || "").replace(/\s+/g, " ").trim();
+    if (!p) return n;
+    var g = String(p.given || "").trim();
+    var s = String(p.surname || "").trim();
+    var combos = [];
+    if (g && s) { combos.push(g + " " + s); combos.push(s + " " + g); }
+    if (g) combos.push(g);
+    if (s) combos.push(s);
+    var best = null;
+    for (var i = 0; i < combos.length; i++) {
+      var combo = combos[i];
+      if (!combo) continue;
+      var at = n.indexOf(combo);
+      if (at < 0) continue;
+      var rest = (n.slice(0, at) + " " + n.slice(at + combo.length)).replace(/\s+/g, " ").trim();
+      if (rest && (!best || rest.length < best.length)) best = rest;
+    }
+    return best || n;
+  }
+
+  function importRequest(obj) {
+    if (!obj || typeof obj !== "object") return "bad";
+    var pid = String(obj.id || "").slice(0, 48) || hash32(JSON.stringify(obj));
+    for (var i = 0; i < DB.requests.length; i++) {
+      if (DB.requests[i].id === pid) return "dup";
+    }
+    var p = obj.passport && typeof obj.passport === "object" ? obj.passport : null;
+    var note = String(obj.note || "");
+    if (note.indexOf(PHOTO_LINE) < 0) note = note ? note + "\n" + PHOTO_LINE : PHOTO_LINE;
+    var when = Number(obj.t);
+    DB.requests.unshift({
+      id: pid,
+      created: when > 0 ? new Date(when).toISOString() : new Date().toISOString(),
+      name: cleanImportedName(obj.name, p),
+      phone: String(obj.phone || ""),
+      service: String(obj.service || "أخرى"),
+      note: note,
+      status: "new",
+      passport: p,
+      source: "client"
+    });
+    save();
+    reqFilter = "all";
+    renderRequests();
+    showView("requests");
+    return "ok";
+  }
+
+  function showImpBanner(msg, ok) {
+    var b = $("impBanner");
+    b.className = "banner " + (ok ? "ok" : "warn");
+    b.textContent = msg;
+    b.classList.remove("hidden");
+  }
+
+  function importFromText(text) {
+    var obj = payloadFromText(text);
+    if (!obj) { showImpBanner("اللينك ده مش مفهوم. انسخ اللينك كامل من واتساب وجرب تاني.", false); return false; }
+    var res = importRequest(obj);
+    if (res === "dup") { showImpBanner("الطلب ده موجود عندك بالفعل — مش هنكرره.", false); return false; }
+    if (res !== "ok") { showImpBanner("مقدرناش نستورد الطلب ده.", false); return false; }
+    showImpBanner("وصل طلب جديد من " + (obj.name || "عميل") + " — " + (obj.service || "") + ". " + PHOTO_LINE, true);
+    return true;
+  }
+
+  function tryHashImport() {
+    var h = location.hash || "";
+    if (!/[#&]r=/.test(h)) return;
+    importFromText(h);
+    try { history.replaceState(null, "", location.pathname + location.search); }
+    catch (e) { try { location.hash = ""; } catch (e2) {} }
+  }
+
+  $("impBanner").addEventListener("click", function () { $("impBanner").classList.add("hidden"); });
+  $("btnImportLink").addEventListener("click", function () {
+    $("impForm").classList.toggle("hidden");
+    if (!$("impForm").classList.contains("hidden")) $("impText").focus();
+  });
+  $("btnCancelImport").addEventListener("click", function () { $("impForm").classList.add("hidden"); });
+  $("btnDoImport").addEventListener("click", function () {
+    var v = $("impText").value.trim();
+    if (!v) return toast("الصق اللينك الأول");
+    if (importFromText(v)) { $("impText").value = ""; $("impForm").classList.add("hidden"); }
+  });
+
+  function reqActionsHtml(r) {
+    var next = r.status === "new" ? "doing" : r.status === "doing" ? "done" : "";
+    var label = r.status === "new" ? "ابدأ" : r.status === "doing" ? "خلص" : "";
+    var out = '<div class="acts">';
+    if (next) out += '<button class="btn sm ghost" data-act="advance" data-id="' + r.id + '">' + label + "</button>";
+    if (r.passport) out += '<button class="btn sm ghost" data-act="copypass" data-id="' + r.id + '">نسخ بيانات الجواز</button>';
+    out += '<button class="btn sm danger" data-act="del" data-id="' + r.id + '">حذف</button></div>';
+    return out;
+  }
+
+  function monthsLeft(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ""));
+    if (!m) return null;
+    var d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+    if (isNaN(d.getTime())) return null;
+    var now = new Date();
+    var months = (d.getFullYear() - now.getFullYear()) * 12 + (d.getMonth() - now.getMonth());
+    if (d.getDate() < now.getDate()) months -= 1;
+    var days = Math.round((d.getTime() - now.getTime()) / 86400000);
+    return { months: months, days: days };
+  }
+
+  function rememberPassport(res) {
+    var f = (res && res.fields) || {};
+    if (!f.number || !f.expiry) return;
+    var row = { number: f.number, expiry: f.expiry, surname: f.surname || "", given: f.given || "", saved: new Date().toISOString() };
+    for (var i = 0; i < DB.passports.length; i++) {
+      if (DB.passports[i].number === row.number) {
+        DB.passports[i] = row;
+        save(); renderExpiry();
+        return;
+      }
+    }
+    DB.passports.unshift(row);
+    if (DB.passports.length > 300) DB.passports.length = 300;
+    save(); renderExpiry();
+    toast("اتحفظ الجواز في تنبيهات الانتهاء");
+  }
+
+  function renderExpiry() {
+    var rows = (DB.passports || []).map(function (p) { return { p: p, m: monthsLeft(p.expiry) }; })
+      .filter(function (x) { return x.m && x.m.days >= 0 && x.m.months <= EXPIRY_MONTHS; })
+      .sort(function (a, b) { return a.m.days - b.m.days; });
+
+    var card = $("expiryCard");
+    var list = $("expiryList");
+    if (card && list) {
+      if (!rows.length) { card.classList.add("hidden"); list.innerHTML = ""; }
+      else {
+        card.classList.remove("hidden");
+        list.innerHTML = rows.map(function (x) {
+          var p = x.p;
+          var mu = (x.m.months >= 3 && x.m.months <= 10) ? "شهور" : "شهر";
+          var left = x.m.months >= 1 ? "فاضل " + x.m.months + " " + mu : "فاضل " + x.m.days + " يوم";
+          var soon = x.m.months <= 6 ? " soon" : "";
+          var who = ((p.given || "") + " " + (p.surname || "")).trim() || "جواز";
+          return '<div class="exp"><div class="who"><b>' + esc(who) + '</b><span>' + esc(p.number) + " — ينتهي " + esc(p.expiry) + "</span></div>" +
+            '<span class="when' + soon + '">' + esc(left) + "</span></div>";
+        }).join("");
+      }
+    }
+    var pill = $("officeAlert");
+    if (pill) {
+      if (rows.length) {
+        pill.textContent = rows.length + (rows.length === 1 ? " جواز قرب ينتهي" : " جوازات قرب تنتهي");
+        pill.classList.remove("hidden");
+      } else {
+        pill.classList.add("hidden");
+      }
+    }
+  }
+
+  function renderRequests() {
+    var counts = { all: DB.requests.length, new: 0, doing: 0, done: 0 };
+    DB.requests.forEach(function (r) { counts[r.status] = (counts[r.status] || 0) + 1; });
+    var badge = $("stReqCount");
+    if (badge) {
+      badge.textContent = counts.new || 0;
+      badge.classList.toggle("zero", !counts.new);
+    }
+    var f = $("reqFilters");
+    f.innerHTML = "";
+    [["all", "الكل"], ["new", "جديد"], ["doing", "شغال"], ["done", "خلص"]].forEach(function (c) {
+      var b = document.createElement("button");
+      b.className = "chip" + (reqFilter === c[0] ? " on" : "");
+      b.type = "button";
+      b.textContent = c[1] + " (" + (counts[c[0]] || 0) + ")";
+      b.onclick = function () { reqFilter = c[0]; renderRequests(); };
+      f.appendChild(b);
+    });
+
+    var list = $("reqList");
+    var rows = DB.requests.filter(function (r) { return reqFilter === "all" || r.status === reqFilter; });
+    if (!rows.length) { list.innerHTML = '<div class="card empty">مفيش طلبات هنا. اضغط «طلب جديد».</div>'; return; }
+    list.innerHTML = rows.map(function (r) {
+      var st = r.status === "new" ? "جديد" : r.status === "doing" ? "شغال" : "خلص";
+      var pp = r.passport ? '<div class="m">جواز: ' + esc(r.passport.number || "") + " — ينتهي " + esc(r.passport.expiry || "") + "</div>" : "";
+      return '<div class="item"><div class="t"><div class="n">' + esc(r.name || "بدون اسم") + '</div><span class="pill ' + r.status + '">' + st + "</span></div>" +
+        '<div class="m">' + esc(r.service) + (r.phone ? " — " + esc(r.phone) : "") + "</div>" +
+        (r.note ? '<div class="m" style="direction:rtl;text-align:right">' + esc(r.note) + "</div>" : "") + pp +
+        reqActionsHtml(r) + "</div>";
+    }).join("");
+  }
+
+  $("reqList").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-act]");
+    if (!b) return;
+    var id = b.dataset.id;
+    var r = DB.requests.filter(function (x) { return x.id === id; })[0];
+    if (!r) return;
+    if (b.dataset.act === "advance") {
+      r.status = r.status === "new" ? "doing" : r.status === "doing" ? "done" : "done";
+      save(); renderRequests();
+    } else if (b.dataset.act === "del") {
+      if (!confirm("تحذف الطلب؟")) return;
+      DB.requests = DB.requests.filter(function (x) { return x.id !== id; });
+      save(); renderRequests();
+    } else if (b.dataset.act === "copypass") {
+      copyText(passportCopyText(r.passport), "اتنسخت بيانات الجواز");
+    }
+  });
+
+  function passportCopyText(p) {
+    if (!p) return "";
+    var order = [["SURNAME", "surname"], ["GIVEN NAMES", "given"], ["PASSPORT NO", "number"], ["NATIONALITY", "nationality"], ["DATE OF BIRTH", "dob"], ["SEX", "sex"], ["PLACE OF BIRTH", "place"], ["DATE OF ISSUE", "issue"], ["DATE OF EXPIRY", "expiry"], ["AUTHORITY", "authority"], ["PERSONAL NO", "personal"]];
+    var out = [];
+    order.forEach(function (o) { if (p[o[1]]) out.push(o[0] + ": " + p[o[1]]); });
+    if (p.mrz) out.push("MRZ:\n" + p.mrz);
+    return out.join("\n");
+  }
+
+  /* ---------------- passport reader ---------------- */
+  var PP_FIELDS = [
+    { key: "surname", label: "اللقب / Surname" },
+    { key: "given", label: "الأسماء / Given names" },
+    { key: "number", label: "رقم الجواز / Passport No." },
+    { key: "nationality", label: "الجنسية / Nationality" },
+    { key: "dob", label: "تاريخ الميلاد / Date of birth" },
+    { key: "sex", label: "النوع / Sex" },
+    { key: "place", label: "مكان الميلاد / Place of birth" },
+    { key: "issue", label: "تاريخ الإصدار / Date of issue" },
+    { key: "expiry", label: "تاريخ الانتهاء / Date of expiry" },
+    { key: "authority", label: "جهة الإصدار / Authority" },
+    { key: "personal", label: "الرقم القومي / Personal No." }
+  ];
+  var STAGE = {
+    engine: "بجهّز محرك القراءة (أول مرة بس)…",
+    mrz: "بقرأ سطر الـMRZ…",
+    visual: "بقرأ بيانات الصفحة…",
+    done: "خلصت"
+  };
+  var ppPreviewUrl = null;
+  var ppLast = null;
+
+  function ppStart(file) {
+    if (!file) return;
+    if (ppPreviewUrl) URL.revokeObjectURL(ppPreviewUrl);
+    ppPreviewUrl = URL.createObjectURL(file);
+    $("ppThumb").src = ppPreviewUrl;
+    $("ppPick").classList.add("hidden");
+    $("ppResult").classList.add("hidden");
+    $("ppWork").classList.remove("hidden");
+    $("ppBar").style.width = "5%";
+    $("ppStage").textContent = STAGE.engine;
+
+    PX.analyze(file, CFG, function (stage, p) {
+      if (STAGE[stage]) $("ppStage").textContent = STAGE[stage];
+      $("ppBar").style.width = Math.round(Math.max(0, Math.min(1, p)) * 100) + "%";
+    }).then(function (res) {
+      ppLast = res;
+      window.__ppLast = res;
+      ppRender(res);
+      rememberPassport(res);
+      $("ppWork").classList.add("hidden");
+      $("ppResult").classList.remove("hidden");
+    }).catch(function (err) {
+      console.error(err);
+      $("ppWork").classList.add("hidden");
+      $("ppResult").classList.remove("hidden");
+      $("ppBanner").className = "banner bad";
+      $("ppBanner").textContent = "مقدرتش أقرأ الصورة: " + (err && err.message ? err.message : "خطأ") + ". جرّب صورة أوضح.";
+      $("ppFields").innerHTML = "";
+      $("ppNotes").classList.add("hidden");
+    });
+  }
+
+  function ppRender(res) {
+    var f = res.fields || {};
+    var banner = $("ppBanner");
+    if (res.verified) { banner.className = "banner ok"; banner.textContent = "✔ تم التحقق — أرقام الفحص في الـMRZ مطابقة"; }
+    else if (res.ok) { banner.className = "banner warn"; banner.textContent = "⚠ قراءة جزئية — راجع البيانات"; }
+    else { banner.className = "banner bad"; banner.textContent = "✖ مقدرتش أقرأ الـMRZ — جرّب صورة أوضح"; }
+
+    var notes = $("ppNotes");
+    notes.innerHTML = "";
+    var ws = res.warnings || [];
+    if (ws.length) { notes.classList.remove("hidden"); ws.forEach(function (w) { var li = document.createElement("li"); li.textContent = w; notes.appendChild(li); }); }
+    else notes.classList.add("hidden");
+
+    var box = $("ppFields");
+    box.innerHTML = "";
+    PP_FIELDS.forEach(function (fd) {
+      var row = document.createElement("div");
+      row.className = "fld";
+      var left = document.createElement("div");
+      var lab = document.createElement("label");
+      lab.className = "lb";
+      lab.style.margin = "0";
+      lab.textContent = fd.label;
+      if (res.origin && res.origin[fd.key] === "visual") { var b = document.createElement("span"); b.className = "badge"; b.textContent = "من الصورة"; lab.appendChild(b); }
+      left.appendChild(lab);
+      var r = document.createElement("div");
+      r.className = "row";
+      var inp = document.createElement("input");
+      inp.type = "text"; inp.value = f[fd.key] || ""; inp.placeholder = "مش مقروء — اكتبه";
+      inp.spellcheck = false; inp.dataset.key = fd.key;
+      if (!inp.value) inp.classList.add("empty");
+      inp.addEventListener("input", function () { inp.classList.toggle("empty", !inp.value); });
+      var btn = document.createElement("button");
+      btn.className = "copy"; btn.type = "button"; btn.textContent = "نسخ"; btn.title = "نسخ";
+      btn.addEventListener("click", function () { if (!inp.value) return toast("مفيش حاجة"); copyText(inp.value, "اتنسخ"); });
+      r.appendChild(inp); r.appendChild(btn);
+      row.appendChild(left); row.appendChild(r);
+      box.appendChild(row);
+    });
+
+    var lines = res.mrzLines || [];
+    if (lines.length) { $("ppMrzWrap").classList.remove("hidden"); $("ppMrz").textContent = lines.join("\n"); }
+    else $("ppMrzWrap").classList.add("hidden");
+
+    $("ppSaveForm").classList.add("hidden");
+  }
+
+  function ppValues() {
+    var out = {};
+    var inputs = $("ppFields").querySelectorAll("input");
+    for (var i = 0; i < inputs.length; i++) out[inputs[i].dataset.key] = inputs[i].value.trim();
+    out.mrz = $("ppMrz").textContent.trim();
+    return out;
+  }
+
+  $("btnCamera").addEventListener("click", function () { $("fileCamera").click(); });
+  $("btnFile").addEventListener("click", function () { $("filePick").click(); });
+  $("fileCamera").addEventListener("change", function (e) { ppStart(e.target.files[0]); });
+  $("filePick").addEventListener("change", function (e) { ppStart(e.target.files[0]); });
+  $("btnReset").addEventListener("click", function () {
+    if (ppPreviewUrl) { URL.revokeObjectURL(ppPreviewUrl); ppPreviewUrl = null; }
+    ppLast = null;
+    $("ppResult").classList.add("hidden");
+    $("ppWork").classList.add("hidden");
+    $("ppPick").classList.remove("hidden");
+    $("ppFields").innerHTML = "";
+    $("ppMrz").textContent = "";
+    $("filePick").value = ""; $("fileCamera").value = "";
+  });
+  $("btnCopyAll").addEventListener("click", function () {
+    var t = passportCopyText(ppValues());
+    if (!t) return toast("مفيش بيانات");
+    copyText(t, "اتنسخت كل البيانات");
+  });
+  $("btnSaveToRequest").addEventListener("click", function () {
+    $("ppSaveForm").classList.toggle("hidden");
+  });
+  $("btnCancelSave").addEventListener("click", function () { $("ppSaveForm").classList.add("hidden"); });
+  $("btnConfirmSave").addEventListener("click", function () {
+    var p = ppValues();
+    addRequest({ name: $("ppName").value.trim(), phone: $("ppPhone").value.trim(), service: "تأشيرة سياحية", note: "", passport: p });
+    $("ppSaveForm").classList.add("hidden");
+    $("ppName").value = ""; $("ppPhone").value = "";
+    showView("requests");
+  });
+
+  var drop = $("ppDrop");
+  ["dragenter", "dragover"].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add("over"); }); });
+  ["dragleave", "drop"].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove("over"); }); });
+  drop.addEventListener("drop", function (e) {
+    var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (f) ppStart(f);
+  });
+  document.addEventListener("paste", function (e) {
+    if ($("view-passport").classList.contains("hidden")) return;
+    var files = (e.clipboardData && e.clipboardData.files) || [];
+    if (files.length) ppStart(files[0]);
+  });
+
+  /* ---------------- tasks ---------------- */
+  $("btnAddTask").addEventListener("click", function () {
+    var t = $("tTitle").value.trim();
+    if (!t) return toast("اكتب المهمة");
+    DB.tasks.unshift({ id: uid(), title: t, due: $("tDue").value || "", who: $("tWho").value.trim(), done: false, created: new Date().toISOString() });
+    $("tTitle").value = ""; $("tDue").value = ""; $("tWho").value = "";
+    save(); renderTasks(); toast("اتضافت");
+  });
+  $("tTitle").addEventListener("keydown", function (e) { if (e.key === "Enter") $("btnAddTask").click(); });
+
+  function renderTasks() {
+    var list = $("taskList");
+    var open = DB.tasks.filter(function (t) { return !t.done; }).length;
+    $("taskCount").textContent = open + " مفتوحة";
+    if (!DB.tasks.length) { list.innerHTML = '<div class="empty">مفيش مهام</div>'; return; }
+    list.innerHTML = DB.tasks.map(function (t) {
+      var late = t.due && !t.done && t.due < new Date().toISOString().slice(0, 10);
+      return '<div class="item"><div class="t" style="align-items:flex-start">' +
+        '<div style="display:flex;gap:9px;align-items:flex-start"><input type="checkbox" data-act="toggle" data-id="' + t.id + '" ' + (t.done ? "checked" : "") + ' style="width:20px;height:20px;margin-top:2px">' +
+        '<div><div class="n" style="' + (t.done ? "text-decoration:line-through;color:#8ba39d" : "") + '">' + esc(t.title) + "</div>" +
+        (t.due || t.who ? '<div class="m">' + (t.due ? (late ? "متأخرة: " : "") + esc(t.due) : "") + (t.who ? " — " + esc(t.who) : "") + "</div>" : "") +
+        "</div></div>" +
+        '<button class="btn sm danger" data-act="del" data-id="' + t.id + '" type="button">حذف</button></div></div>';
+    }).join("");
+  }
+  $("taskList").addEventListener("click", function (e) {
+    var el = e.target.closest("[data-act]");
+    if (!el) return;
+    var id = el.dataset.id;
+    var t = DB.tasks.filter(function (x) { return x.id === id; })[0];
+    if (!t) return;
+    if (el.dataset.act === "toggle") t.done = el.checked;
+    else if (el.dataset.act === "del") DB.tasks = DB.tasks.filter(function (x) { return x.id !== id; });
+    save(); renderTasks();
+  });
+
+  /* ---------------- money ---------------- */
+  var invRows = [{ desc: "", qty: 1, price: 0 }];
+
+  function renderInvRows() {
+    var box = $("invRows");
+    box.innerHTML = "";
+    invRows.forEach(function (r, i) {
+      var d = document.createElement("div");
+      d.className = "row3";
+      d.style.marginBottom = "6px";
+      d.innerHTML = '<div><input type="text" data-i="' + i + '" data-f="desc" placeholder="البيان" value="' + esc(r.desc) + '"></div>' +
+        '<div><input type="number" data-i="' + i + '" data-f="qty" min="1" value="' + r.qty + '"></div>' +
+        '<div><input type="number" data-i="' + i + '" data-f="price" min="0" step="0.01" value="' + r.price + '"></div>' +
+        '<button class="btn sm danger" data-i="' + i + '" data-f="del" type="button">×</button>';
+      box.appendChild(d);
+    });
+    var total = invRows.reduce(function (s, r) { return s + (Number(r.qty) || 0) * (Number(r.price) || 0); }, 0);
+    $("invTotal").textContent = total.toLocaleString("en-US", { maximumFractionDigits: 2 });
+  }
+  $("invRows").addEventListener("input", function (e) {
+    var el = e.target;
+    var i = Number(el.dataset.i), f = el.dataset.f;
+    if (f === "desc") invRows[i].desc = el.value;
+    if (f === "qty") invRows[i].qty = Number(el.value) || 0;
+    if (f === "price") invRows[i].price = Number(el.value) || 0;
+    var total = invRows.reduce(function (s, r) { return s + (Number(r.qty) || 0) * (Number(r.price) || 0); }, 0);
+    $("invTotal").textContent = total.toLocaleString("en-US", { maximumFractionDigits: 2 });
+  });
+  $("invRows").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-f=del]");
+    if (!b) return;
+    invRows.splice(Number(b.dataset.i), 1);
+    if (!invRows.length) invRows.push({ desc: "", qty: 1, price: 0 });
+    renderInvRows();
+  });
+  $("btnAddRow").addEventListener("click", function () { invRows.push({ desc: "", qty: 1, price: 0 }); renderInvRows(); });
+  $("btnSaveInvoice").addEventListener("click", function () {
+    var title = $("invTitle").value.trim();
+    var rows = invRows.filter(function (r) { return r.desc || Number(r.price); });
+    if (!rows.length) return toast("ضيف بند واحد على الأقل");
+    var total = rows.reduce(function (s, r) { return s + (Number(r.qty) || 0) * (Number(r.price) || 0); }, 0);
+    DB.invoices.unshift({ id: uid(), created: new Date().toISOString(), title: title || "حساب", rows: rows, total: total, paid: false });
+    invRows = [{ desc: "", qty: 1, price: 0 }];
+    $("invTitle").value = "";
+    save(); renderInvRows(); renderInvoices(); toast("اتحفظ الحساب");
+  });
+  function money(n) { return (Number(n) || 0).toLocaleString("en-US", { maximumFractionDigits: 2 }); }
+  function renderInvoices() {
+    var list = $("invList");
+    var outstanding = DB.invoices.filter(function (i) { return !i.paid; }).reduce(function (s, i) { return s + i.total; }, 0);
+    $("invOutstanding").textContent = money(outstanding);
+    if (!DB.invoices.length) { list.innerHTML = '<div class="empty">مفيش حسابات محفوظة</div>'; return; }
+    list.innerHTML = DB.invoices.map(function (i) {
+      return '<div class="item"><div class="t"><div class="n">' + esc(i.title) + '</div><span class="pill ' + (i.paid ? "done" : "doing") + '">' + (i.paid ? "اتدفع" : "مستحق") + "</span></div>" +
+        '<div class="m">' + money(i.total) + " — " + i.rows.length + " بند</div>" +
+        '<div class="acts"><button class="btn sm ghost" data-act="paid" data-id="' + i.id + '">' + (i.paid ? "رجّع مستحق" : "اتدفع") + "</button>" +
+        '<button class="btn sm danger" data-act="del" data-id="' + i.id + '">حذف</button></div></div>';
+    }).join("");
+  }
+  $("invList").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-act]");
+    if (!b) return;
+    var id = b.dataset.id;
+    var inv = DB.invoices.filter(function (x) { return x.id === id; })[0];
+    if (!inv) return;
+    if (b.dataset.act === "paid") inv.paid = !inv.paid;
+    else DB.invoices = DB.invoices.filter(function (x) { return x.id !== id; });
+    save(); renderInvoices();
+  });
+
+  /* ---------------- links ---------------- */
+  function linkCard(name, url) {
+    return '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer"><span><b>' + esc(name) + '</b><span class="u">' + esc(url) + "</span></span></a>";
+  }
+
+  function renderLinks() {
+    $("linkCats").innerHTML = LINK_CATS.map(function (c) {
+      return '<div class="lgroup"><h3>' + esc(c.title) + '</h3><div class="links">' +
+        c.items.map(function (l) { return linkCard(l.name, l.url); }).join("") + "</div></div>";
+    }).join("");
+    var box = $("linkList");
+    if (!DB.links.length) { box.innerHTML = '<div class="empty">لسه مفيش روابط من عندك. زوّد اللي بتستخدمه.</div>'; return; }
+    box.innerHTML = DB.links.map(function (l, i) {
+      return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer"><span><b>' + esc(l.name) + '</b><span class="u">' + esc(l.url) + "</span></span>" +
+        '<button class="btn sm danger" data-act="del" data-i="' + i + '" type="button">حذف</button></a>';
+    }).join("");
+  }
+  $("linkList").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-act=del]");
+    if (!b) return;
+    e.preventDefault();
+    DB.links.splice(Number(b.dataset.i), 1);
+    save(); renderLinks();
+  });
+  $("btnAddLink").addEventListener("click", function () {
+    var name = $("lkName").value.trim();
+    var url = $("lkUrl").value.trim();
+    if (!name || !/^https?:\/\//i.test(url)) return toast("اكتب اسم ولينك يبدأ بـ https://");
+    DB.links.push({ name: name, url: url });
+    $("lkName").value = ""; $("lkUrl").value = "";
+    save(); renderLinks(); toast("اتضاف");
+  });
+
+  /* ---------------- boot ---------------- */
+  function renderAll() { renderRequests(); renderTasks(); renderInvoices(); renderInvRows(); renderLinks(); renderExpiry(); renderPanel(); renderExtra(); }
+  load();
+  if (!DB.glossary || !DB.glossary.length) { DB.glossary = GLOSS_SEED.slice(); save(); }
+  renderAll();
+  renderGloss();
+  tryHashImport();
+  ORIG_LOGO = document.querySelector("img[data-logo]") ? document.querySelector("img[data-logo]").src : "";
+  applyBrand();
+  updateClientLink();
+  if (!$("view-office").classList.contains("hidden")) mountOffice();
+  if (CFG.initialView && VIEWS.indexOf(CFG.initialView) >= 0) showView(CFG.initialView);
+})();
+</script>
+</body>
+</html>
