@@ -97,66 +97,76 @@
   .book{position:absolute;left:45%;bottom:33%;width:12%;height:7%;background:linear-gradient(160deg,#123a30,#0d2b24);border-radius:4px;transform:perspective(340px) rotateX(48deg) rotate(-7deg);box-shadow:0 10px 16px -12px #000;z-index:2}
   .book::after{content:"";position:absolute;left:14%;right:14%;top:16%;height:26%;background:#e8c777;border-radius:2px;opacity:.9}
   .room .desk,.room .monitor,.room .plant,.room .cab,.room .tray,.room .book,.room .board{display:none}
-  .pxface{position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:calc(100vh - 205px);padding:14px 12px 0;background:linear-gradient(180deg,#0a221c 0%,#0d2c25 46%,#123f34 46%,#123f34 100%);border-radius:6px;box-shadow:inset 0 0 0 3px #08201a}
-  .pxbld{position:relative;margin-bottom:0;border:3px solid #1d5c4b;background:repeating-conic-gradient(#17493d 0 25%,#143f35 0 50%) 0 0/18px 18px;padding:12px 12px 0;border-radius:4px 4px 0 0}
-  .pxroof{height:10px;margin:-12px -12px 10px;background:repeating-linear-gradient(90deg,#b98a2f 0 8px,#8a6620 8px 16px);border-bottom:3px solid #08201a}
-  .pxsign{display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;padding:12px;border:3px solid #b98a2f;background:#0b241e;border-radius:3px;font-family:inherit;cursor:pointer;color:#eaf5f0}
-  .pxsign img{height:32px;width:auto}
-  .pxsign span{font-size:15px;font-weight:800}
-  .pxsign em{font-style:normal;font-size:10px;letter-spacing:2px;color:#8fd3ba;font-weight:700}
-  .pxdoors{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 0}
-  .pxdoor{position:relative;display:flex;flex-direction:column;gap:2px;padding:11px 9px;background:linear-gradient(180deg,#15493c,#0e332b);border:3px solid #1d5c4b;border-radius:3px;font-family:inherit;color:#eaf5f0;cursor:pointer;text-align:center}
+  .pxface{position:relative;display:flex;flex-direction:column;min-height:calc(100vh - 205px);overflow:hidden;border-radius:6px;background:#0b1a15}
+  .pxwallface{position:relative;flex:1;display:flex;flex-direction:column;gap:8px;padding:14px 12px 0;background:linear-gradient(180deg,#15493c 0%,#123f34 55%,#0f3830 100%);border:3px solid #0a2b22;border-bottom:0;box-shadow:inset 0 8px 0 -5px #1d5c4b}
+  .pxawning{height:16px;margin:-14px -12px 4px;background:repeating-linear-gradient(90deg,#b98a2f 0 10px,#8a6620 10px 20px);border-bottom:3px solid #6d4f18}
+  .pxsign{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px;border:3px solid #b98a2f;background:#0b241e;border-radius:3px;font-family:inherit;cursor:pointer;color:#eaf5f0}
+  .pxsign img{height:28px;width:auto}
+  .pxsign span{font-size:14px;font-weight:800}
+  .pxsign em{font-style:normal;font-size:9px;letter-spacing:2px;color:#8fd3ba;font-weight:700}
+  .pxdoors{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .pxdoor{position:relative;display:flex;flex-direction:column;gap:1px;padding:9px 8px;background:linear-gradient(180deg,#0e332b,#0a2b22);border:3px solid #1d5c4b;border-radius:3px;font-family:inherit;color:#eaf5f0;cursor:pointer;text-align:center}
   .pxdoor:active{transform:translateY(1px)}
-  .pxdoor b{font-size:12px}
-  .pxdoor span{font-size:9.5px;color:#a9c9bd}
-  .pxdoor.go{background:linear-gradient(180deg,#b98a2f,#8a6620);border-color:#d8a63f;color:#20160a}
-  .pxdoor.go span{color:#3d2c0c}
-  .pxdoor em{font-style:normal;font-weight:800;color:#ffd98a}
-  .pxhall{position:relative;margin:12px -12px 0;padding:10px 12px 12px;background:#08201a;border-top:3px solid #17493d;display:flex;align-items:center;gap:8px;font-family:inherit;color:#eaf5f0;cursor:pointer;width:calc(100% + 24px);border-left:0;border-right:0;border-bottom:0;text-align:right}
-  .pxhall b{font-size:11.5px}
-  .pxhall span{font-size:9.5px;color:#a9c9bd;display:block}
-  .pxhall .crowd{display:flex;gap:2px;margin-inline-start:auto}
-  .pxhall .crowd svg{width:15px;height:21px;shape-rendering:crispEdges}
-  .pxground{flex:1;min-height:90px;margin:0 -12px;background:repeating-linear-gradient(90deg,#0b1a15 0 16px,#0e241d 16px 32px),repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 22px);border-top:4px solid #17493d;box-shadow:inset 0 8px 0 -4px #0a2b22}
-  .pxroom{position:relative;overflow:hidden;padding:0 8px 8px;border-radius:6px;background:repeating-conic-gradient(#1d5c4b 0 25%,#1a5344 0 50%) 0 0/22px 22px;box-shadow:inset 0 0 0 3px #08201a,inset 0 0 0 7px #123f34,0 10px 22px -16px #000}
-  .pxwall{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0 -8px 8px;padding:6px 8px;background:linear-gradient(180deg,#123f34,#0d3129);border-bottom:3px solid #08201a}
-  .pxwall span{font-size:10px;font-weight:800;color:#dff0e9;background:#0a2b22;border:2px solid #17493d;padding:2px 7px}
-  .pxback{font-family:inherit;font-size:10px;font-weight:700;color:#cfe9df;background:#0a2b22;border:2px solid #17493d;padding:3px 8px;cursor:pointer}
-  .pxnums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:0 0 8px}
-  .pxnum{display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 2px;background:#0a2b22;border:2px solid #17493d;font-family:inherit;color:#cfe9df;cursor:pointer;min-width:0}
+  .pxdoor b{font-size:11.5px}
+  .pxdoor span{font-size:9px;color:#a9c9bd}
+  .pxentrance{margin-top:auto;display:flex;flex-direction:column;align-items:center;background:none;border:0;padding:0;font-family:inherit;cursor:pointer}
+  .pxentrance .doorway{display:flex;align-items:flex-end;justify-content:center;width:104px;height:92px;background:linear-gradient(180deg,#3a2712,#0d1f1a);border:3px solid #b98a2f;border-bottom:0;border-radius:4px 4px 0 0;box-shadow:inset 0 0 16px rgba(255,214,140,.35)}
+  .pxentrance .doorway i{font-style:normal;font-size:8.5px;font-weight:800;color:#ffd98a;padding-bottom:7px}
+  .pxentrance b{font-size:11px;font-weight:800;color:#20160a;background:#b98a2f;padding:3px 10px;border:3px solid #d8a63f;border-bottom:0}
+  .pxwallmid{display:flex;gap:8px;align-items:stretch}
+  .pxwindow{position:relative;flex:1;height:86px;background:linear-gradient(180deg,#cfe6dd,#93c0b1);border:3px solid #0a2b22;box-shadow:inset 0 0 0 2px rgba(255,255,255,.5);display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px}
+  .pxwindow i{display:block;width:3px;height:78px;background:#0a2b22;opacity:.45;position:absolute;left:50%}
+  .pxwindow b{position:relative;z-index:2;font-size:8px;font-weight:800;color:#14463a;background:rgba(255,255,255,.75);padding:1px 5px}
+  .pxwallside{display:flex;flex-direction:column;gap:6px;width:96px}
+  .pxclock{display:flex;align-items:center;justify-content:center;height:38px;background:#0b241e;border:3px solid #1d5c4b;font-size:10px;font-weight:800;color:#8fd3ba}
+  .pxnotice{display:flex;align-items:center;justify-content:center;height:42px;background:#e8dcc0;border:3px solid #8a6a3f;font-size:8px;font-weight:800;color:#4a3413;text-align:center;line-height:1.2}
+  .pxboard{display:flex;flex-direction:column;gap:3px;padding:8px 10px;background:#0b241e;border:3px solid #1d5c4b}
+  .pxboard b{font-size:9.5px;font-weight:800;color:#8fd3ba;letter-spacing:.3px}
+  .pxboard span{font-size:8.5px;color:#cfe9df;line-height:1.35}
+  .pxdecor{display:flex;align-items:flex-end;gap:10px;padding:2px 4px 0}
+  .pxdecor svg{display:block;width:26px;height:30px;shape-rendering:crispEdges}
+  .pxdecor .bench{width:64px;height:14px;background:linear-gradient(180deg,#b98a2f,#8a6620);border:2px solid #6d4f18}
+  .pxkerb{display:flex;align-items:flex-end;gap:6px;height:56px;padding:0 12px 6px;background:linear-gradient(180deg,#0d2c25 0 7px,#0a1a15 7px 100%);border-top:3px solid #17493d}
+  .pxkerb .crowd{display:flex;gap:2px}
+  .pxkerb .crowd svg{width:16px;height:22px;shape-rendering:crispEdges}
+  .pxkerb .lab{display:flex;align-items:center;gap:6px;margin-inline-start:auto;align-self:center;font-size:9px;font-weight:700;color:#a9c9bd}
+  .pxkerb .lab em{font-style:normal;background:#b98a2f;color:#20160a;border-radius:99px;padding:1px 7px;font-weight:800}
+  .pxroom{position:relative;height:calc(100vh - 150px);overflow-y:auto;overflow-x:hidden;border-radius:6px;background:#0a1a15;box-shadow:inset 0 0 0 3px #08201a;scrollbar-width:thin}
+  .pxnums{position:sticky;top:0;z-index:9;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:6px;background:#0b241e;border-bottom:2px solid #17493d}
+  .pxnum{display:flex;flex-direction:column;align-items:center;gap:0;padding:4px 2px;background:#0a2b22;border:2px solid #17493d;font-family:inherit;color:#cfe9df;cursor:pointer;min-width:0}
   .pxnum b{font-size:13px;color:#ffd98a}
   .pxnum span{font-size:7.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-  .pxprops{display:flex;align-items:flex-end;justify-content:center;gap:14px;padding:8px 4px 2px}
-  .pxprops svg{width:26px;height:26px;shape-rendering:crispEdges;display:block}
-  .pxprops .lab{font-size:8px;font-weight:700;color:#9dc4b6;letter-spacing:.5px}
-  .pxdesk.s-manager{grid-column:1/-1;justify-self:center;width:78%;margin-bottom:2px}
-  .pxdesk.s-manager .pxtop{max-width:130px}
-  .pxdesk.s-links .pxtop{max-width:92px}
-  .pxdesk.s-money .pxtop{max-width:88px}
-  .pxdesk.s-mutr .pxtop{max-width:96px}
-  .pxdesk.s-req{transform:translateY(3px)}
-  .pxdesk.s-secretary{transform:translateY(-3px)}
-  .pxdesk.s-contact{transform:translateY(4px)}
-  .pxdesk.s-about{transform:translateY(-2px)}
-  .pxplan{padding:2px 0 0}
-  .pxplan{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px}
-  @media(min-width:820px){.pxplan{grid-template-columns:repeat(4,minmax(0,1fr))}}
-  .pxdesk{position:relative;display:flex;flex-direction:column;align-items:center;min-width:0;padding:3px 0 1px;background:none;border:0;font-family:inherit;cursor:pointer}
+  .pxfloor{position:relative;height:1500px;background:repeating-conic-gradient(#1d5c4b 0 25%,#1a5344 0 50%) 0 0/22px 22px}
+  .pxhall{position:absolute;left:0;right:0;top:0;height:90px;display:flex;align-items:center;gap:8px;padding:0 10px;background:#08201a;border-bottom:3px solid #17493d;font-family:inherit;color:#eaf5f0;cursor:pointer;text-align:right;width:100%}
+  .pxhall .crowd{display:flex;gap:2px}
+  .pxhall .crowd svg{width:16px;height:22px;shape-rendering:crispEdges}
+  .pxhall .txt{display:flex;flex-direction:column;gap:1px}
+  .pxhall .txt b{font-size:11px}
+  .pxhall .txt span{font-size:9px;color:#a9c9bd}
+  .pxhall em{margin-inline-start:auto;font-style:normal;background:#b98a2f;color:#20160a;border-radius:99px;padding:1px 8px;font-weight:800;font-size:11px}
+  .pxwalltop{position:absolute;left:0;right:0;top:90px;height:48px;background:linear-gradient(180deg,#123f34,#0d3129);border-bottom:3px solid #08201a}
+  .pxwalltop .back{position:absolute;right:10px;top:9px;font-family:inherit;font-size:10px;font-weight:700;color:#cfe9df;background:#0a2b22;border:2px solid #17493d;padding:3px 8px;cursor:pointer}
+  .pxwalltop .door{position:absolute;left:44%;top:6px;width:12%;height:42px;background:#3a2712;border:3px solid #b98a2f;border-bottom:0;border-radius:3px 3px 0 0;box-shadow:inset 0 0 10px rgba(255,214,140,.3)}
+  .pxcorridor{position:absolute;left:44%;width:12%;top:138px;bottom:40px;background:linear-gradient(180deg,#215647,#1b4a3d);box-shadow:inset 2px 0 0 rgba(255,255,255,.06),inset -2px 0 0 rgba(255,255,255,.06)}
+  .pxmgr{position:absolute;left:56%;top:150px;width:42%;height:250px;background:#1b4a3d;border:3px solid #17493d;border-radius:3px;box-shadow:inset 0 0 0 3px #0d3129}
+  .pxmgr .tagm{position:absolute;right:6px;top:4px;font-size:8px;font-weight:800;color:#8fd3ba;letter-spacing:.4px}
+  .pxprop{position:absolute;display:block}
+  .pxprop svg{display:block;width:100%;height:100%;shape-rendering:crispEdges}
+  .pxdesk{position:absolute;width:150px;display:flex;flex-direction:column;align-items:center;padding:2px 0 0;background:none;border:0;font-family:inherit;cursor:pointer}
+  .pxdesk.mgrdesk{width:128px}
   .pxdesk:active .pxp{transform:translateY(1px)}
   .pxp{position:relative;z-index:2;margin-bottom:-4px;transition:transform .12s ease}
-  .pxp svg{display:block;width:24px;height:31px;shape-rendering:crispEdges;filter:drop-shadow(0 3px 3px rgba(0,0,0,.45))}
-  .pxtop{position:relative;z-index:1;display:flex;align-items:flex-end;justify-content:center;gap:3px;width:100%;max-width:100px;height:22px;background:linear-gradient(180deg,#d3ab74,#a8823f);border:2px solid #8a6a3f;border-top-width:3px}
-  .pxmon{width:20px;height:13px;background:#1b2b27;border:2px solid #2f4a44;margin-bottom:2px;position:relative}
-  .pxmon::after{content:"";position:absolute;left:2px;right:2px;top:2px;height:5px;background:#5fd0a8;opacity:.55}
-  .pxcup{width:5px;height:6px;background:#e6e6e6}
-  .pxtag{position:relative;z-index:3;margin-top:2px;max-width:100%;background:#0b1f19;color:#f2f8f5;font-size:8px;font-weight:700;padding:2px 5px;border:1px solid #2a5c4e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .pxwait{display:flex;align-items:center;gap:8px;width:100%;margin-top:8px;padding:7px 9px;background:#0a2b22;border:2px solid #17493d;font-family:inherit;color:#eaf5f0;font-size:11px;font-weight:700;cursor:pointer;text-align:right}
-  .pxwait em{font-style:normal;margin-inline-start:auto;background:#b98a2f;color:#20160a;border-radius:99px;padding:1px 8px;font-weight:800}
-  .pxwait em.zero{background:#2a5c4e;color:#cfe9df}
-  .pxstrip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:10px 0 84px;padding:8px;background:#0b241e;border:2px solid #17493d}
-  .pxcard{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;padding:5px 2px;background:#123f34;border:2px solid #1d5c4b;font-family:inherit;cursor:pointer}
-  .pxcard svg{width:18px;height:24px;shape-rendering:crispEdges}
+  .pxp svg{display:block;width:24px;height:30px;shape-rendering:crispEdges;filter:drop-shadow(0 3px 3px rgba(0,0,0,.45))}
+  .pxtop{position:relative;z-index:1;display:flex;align-items:flex-end;justify-content:center;gap:3px;width:100%;height:20px;background:linear-gradient(180deg,#d3ab74,#a8823f);border:2px solid #8a6a3f;border-top-width:3px}
+  .pxmon{width:18px;height:11px;background:#1b2b27;border:2px solid #2f4a44;margin-bottom:2px;position:relative}
+  .pxmon::after{content:"";position:absolute;left:2px;right:2px;top:2px;height:4px;background:#5fd0a8;opacity:.55}
+  .pxcup{width:4px;height:5px;background:#e6e6e6}
+  .pxtag{position:relative;z-index:3;margin-top:1px;max-width:100%;background:#0b1f19;color:#f2f8f5;font-size:8px;font-weight:700;padding:2px 5px;border:1px solid #2a5c4e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pxstrip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:14px 0 86px;padding:6px;background:#0b241e;border:2px solid #17493d}
+  .pxcard{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;padding:4px 2px;background:#123f34;border:2px solid #1d5c4b;font-family:inherit;cursor:pointer}
+  .pxcard svg{width:16px;height:21px;shape-rendering:crispEdges}
   .pxcard b{font-size:7px;font-weight:700;color:#eaf5f0;text-align:center;line-height:1.2;overflow:hidden;max-height:26px}
+  .pxplan{position:absolute;left:0;top:0;right:0;bottom:0;z-index:3}
   .hint{position:absolute;left:0;right:0;bottom:6px;text-align:center;font-size:10.5px;color:#9dc0b5;pointer-events:none}
   .outside{display:flex;align-items:center;gap:10px;width:100%;padding:12px 14px;border:1px solid rgba(255,255,255,.08);border-top:0;border-radius:0 0 20px 20px;background:linear-gradient(180deg,#0c2a22,#071a15);font-family:inherit;cursor:pointer;text-align:right;position:relative}
   .outside::before{content:"";position:absolute;left:50%;top:0;transform:translateX(-50%);width:66px;height:5px;background:#17493d;border-radius:0 0 6px 6px;box-shadow:0 0 0 1px rgba(255,255,255,.07)}
@@ -323,42 +333,66 @@
   <!-- ================= 3D OFFICE (home) ================= -->
   <section class="view" id="view-office">
     <div class="pxface" id="officeFace">
-      <div class="pxbld">
-        <div class="pxroof"></div>
+      <div class="pxwallface">
+        <div class="pxawning"></div>
         <button class="pxsign" id="plaqueBtn" type="button"><img src="data:image/png;base64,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" alt="" data-logo><span id="plaqueName">مكتب أولد وولف</span><em>WOLF DESK</em></button>
         <div class="pxdoors">
           <button class="pxdoor" data-go="links" type="button"><b>العلاقات العامة</b><span>حجوزات وروابط الحجز</span></button>
           <button class="pxdoor" data-go="staff" type="button"><b>الموظفين</b><span>مين شغال في المكتب</span></button>
         </div>
-        <div class="pxdoors" style="margin-top:8px">
-          <button class="pxdoor go" id="btnEnterOffice" type="button"><b>ادخل المكتب</b><span>الخدمات جوه</span></button>
+        <div class="pxdoors">
           <button class="pxdoor" data-go="about" type="button"><b>عننا</b><span>مكتب أولد وولف</span></button>
+          <button class="pxdoor" data-go="contact" type="button"><b>التواصل</b><span>إيميل وعنوان ومواعيد</span></button>
         </div>
+        <div class="pxwallmid">
+          <div class="pxwindow"><i></i><b>مكتب أولد وولف</b></div>
+          <div class="pxwallside">
+            <div class="pxclock">من ٩ لـ ٥</div>
+            <div class="pxnotice">مواعيد<br>العمل</div>
+          </div>
+        </div>
+        <div class="pxdecor" aria-hidden="true">
+          <svg viewBox="0 0 12 15"><rect x="4" y="7" width="4" height="7" fill="#8a6a3f"/><rect x="5" y="1" width="2" height="7" fill="#2f8f6f"/><rect x="2" y="4" width="3" height="4" fill="#2f8f6f"/><rect x="7" y="4" width="3" height="4" fill="#2f8f6f"/></svg>
+          <span class="bench"></span>
+        </div>
+        <div class="pxboard">
+          <b>بنعمل إيه</b>
+          <span>تأشيرات سياحية • مواعيد سفارات • تذاكر طيران • تصاريح • توثيق مستندات</span>
+        </div>
+        <button class="pxentrance" id="btnEnterOffice" type="button"><span class="doorway"><i>ادخل</i></span><b>ادخل المكتب</b></button>
       </div>
-      <button class="pxhall" data-go="waiting" type="button">
+      <button class="pxkerb" data-go="waiting" type="button">
         <span class="crowd" id="hallCrowd" aria-hidden="true"></span>
-        <span><b>صالة الانتظار — عند الباب</b><span><em id="waitCountFace">0</em> مستنيين بره المكتب</span></span>
+        <span class="lab">صالة الانتظار — <em id="waitCountFace">0</em> مستنيين</span>
       </button>
-      <div class="pxground"></div>
     </div>
     <div class="hidden" id="officeInside">
-      <div class="pxroom">
-        <div class="pxwall"><span>مكتب أولد وولف</span><button class="pxback" id="btnOfficeFace" type="button">↩ وش المكتب</button></div>
+      <div class="pxroom" id="pxRoom">
         <div class="pxnums">
           <button class="pxnum" data-go="requests" type="button"><b id="cmdReq">0</b><span>طلبات جديدة</span></button>
           <button class="pxnum" data-go="tasks" type="button"><b id="cmdTask">0</b><span>مهام مفتوحة</span></button>
           <button class="pxnum" data-go="requests" type="button"><b id="cmdExp">0</b><span>جوازات قرب تنتهي</span></button>
           <button class="pxnum" data-go="waiting" type="button"><b id="cmdWait">0</b><span>مستنيين</span></button>
         </div>
-        <div class="pxprops" aria-hidden="true">
-          <svg viewBox="0 0 12 12"><rect x="4" y="6" width="4" height="5" fill="#8a6a3f"/><rect x="5" y="1" width="2" height="5" fill="#2f8f6f"/><rect x="3" y="3" width="2" height="3" fill="#2f8f6f"/><rect x="7" y="3" width="2" height="3" fill="#2f8f6f"/></svg>
-          <svg viewBox="0 0 14 14"><rect x="1" y="2" width="12" height="11" fill="#5b6b66"/><rect x="2" y="3" width="10" height="3" fill="#7d8f89"/><rect x="2" y="7" width="10" height="3" fill="#7d8f89"/><rect x="6" y="4" width="2" height="1" fill="#2b3a36"/><rect x="6" y="8" width="2" height="1" fill="#2b3a36"/></svg>
-          <svg viewBox="0 0 14 12"><rect x="1" y="4" width="12" height="6" fill="#3a4a46"/><rect x="4" y="1" width="6" height="3" fill="#dfe8e4"/><rect x="4" y="6" width="6" height="4" fill="#e8f0ec"/></svg>
-          <svg viewBox="0 0 16 12"><rect x="2" y="3" width="12" height="6" fill="#c69a63"/><rect x="2" y="3" width="12" height="1" fill="#d9b183"/><rect x="0" y="1" width="3" height="2" fill="#20302c"/><rect x="13" y="1" width="3" height="2" fill="#20302c"/><rect x="0" y="9" width="3" height="2" fill="#20302c"/><rect x="13" y="9" width="3" height="2" fill="#20302c"/></svg>
-          <span class="lab">الباب ⟵ صالة الانتظار</span>
+        <div class="pxfloor" id="pxFloor">
+          <button class="pxhall" data-go="waiting" type="button">
+            <span class="crowd" id="hallCrowd2" aria-hidden="true"></span>
+            <span class="txt"><b>صالة الانتظار</b><span>بره باب المكتب</span></span>
+            <em id="waitCount">0</em>
+          </button>
+          <div class="pxwalltop"><span class="door"></span><button class="pxback" id="btnOfficeFace" type="button">↩ وش المكتب</button></div>
+          <div class="pxcorridor"></div>
+          <div class="pxmgr"><span class="tagm">مكتب المدير</span>
+            <span class="pxprop" style="left:6px;bottom:6px;width:26px;height:32px" aria-hidden="true"><svg viewBox="0 0 12 15"><rect x="4" y="7" width="4" height="7" fill="#8a6a3f"/><rect x="5" y="1" width="2" height="7" fill="#2f8f6f"/><rect x="2" y="4" width="3" height="4" fill="#2f8f6f"/><rect x="7" y="4" width="3" height="4" fill="#2f8f6f"/></svg></span>
+          </div>
+          <span class="pxprop" style="left:3%;top:715px;width:150px;height:112px" aria-hidden="true"><svg viewBox="0 0 30 22"><rect x="3" y="5" width="24" height="12" fill="#c69a63"/><rect x="3" y="5" width="24" height="2" fill="#d9b183"/><rect x="0" y="2" width="6" height="4" fill="#20302c"/><rect x="24" y="2" width="6" height="4" fill="#20302c"/><rect x="0" y="16" width="6" height="4" fill="#20302c"/><rect x="24" y="16" width="6" height="4" fill="#20302c"/><rect x="12" y="8" width="6" height="6" fill="#2f8f6f"/></svg></span>
+          <span class="pxprop" style="left:3%;top:1250px;width:64px;height:76px" aria-hidden="true"><svg viewBox="0 0 16 19"><rect x="1" y="1" width="14" height="17" fill="#5b6b66"/><rect x="2" y="2" width="12" height="4" fill="#7d8f89"/><rect x="2" y="7" width="12" height="4" fill="#7d8f89"/><rect x="2" y="12" width="12" height="4" fill="#7d8f89"/><rect x="7" y="3" width="2" height="1" fill="#2b3a36"/><rect x="7" y="8" width="2" height="1" fill="#2b3a36"/><rect x="7" y="13" width="2" height="1" fill="#2b3a36"/></svg></span>
+          <span class="pxprop" style="left:26%;top:1268px;width:38px;height:40px" aria-hidden="true"><svg viewBox="0 0 16 16"><rect x="1" y="5" width="14" height="8" fill="#3a4a46"/><rect x="4" y="1" width="8" height="4" fill="#dfe8e4"/><rect x="4" y="8" width="8" height="5" fill="#e8f0ec"/></svg></span>
+          <span class="pxprop" style="left:3%;top:1360px;width:30px;height:38px" aria-hidden="true"><svg viewBox="0 0 12 15"><rect x="4" y="7" width="4" height="7" fill="#8a6a3f"/><rect x="5" y="1" width="2" height="7" fill="#2f8f6f"/><rect x="2" y="4" width="3" height="4" fill="#2f8f6f"/><rect x="7" y="4" width="3" height="4" fill="#2f8f6f"/></svg></span>
+          <span class="pxprop" style="left:88%;top:1360px;width:30px;height:38px" aria-hidden="true"><svg viewBox="0 0 12 15"><rect x="4" y="7" width="4" height="7" fill="#8a6a3f"/><rect x="5" y="1" width="2" height="7" fill="#2f8f6f"/><rect x="2" y="4" width="3" height="4" fill="#2f8f6f"/><rect x="7" y="4" width="3" height="4" fill="#2f8f6f"/></svg></span>
+          <div class="pxwalltop" style="top:1440px;height:60px"></div>
+          <div class="pxplan" id="pxPlan"></div>
         </div>
-        <div class="pxplan" id="pxPlan"></div>
-        <button class="pxwait" data-go="waiting" type="button"><span>صالة الانتظار — بره المكتب</span><em id="waitCount" class="zero">0</em></button>
       </div>
       <div class="pxstrip" id="peopleStrip" aria-label="الموظفين"></div>
     </div>
@@ -1710,16 +1744,16 @@ window.PX_CONFIG.coreBase = new URL('.', location.href).href;</script>
   var ROLE_DEF = {manager:"المدير", links:"مدير العلاقات العامة للحجوزات", reception:"موظف الاستقبال", passport:"موظف الجوازات", secretary:"السكرتير", money:"المحاسب", translate:"المترجم", contact:"مسؤول التواصل", staff:"مسؤول الموظفين", about:"مسؤول التعريف بالمكتب"};
   function roleTitle(k) { var o = DB.settings.roles || {}; return (o[k] || "").trim() || ROLE_DEF[k]; }
   var PX_PEOPLE = [
-    {k:"manager",  go:"manager",   hair:"#241c15", skin:"#e6b48a", shirt:"#1f6b57", type:"short", badge:null},
-    {k:"links",    go:"links",     hair:"#2a1f18", skin:"#eec0a0", shirt:"#7a4a86", type:"long",  badge:null},
-    {k:"reception",go:"requests",  hair:"#33241a", skin:"#dfa878", shirt:"#265f8a", type:"hijab", badge:"stReqCount"},
-    {k:"passport", go:"passport",  hair:"#151110", skin:"#d9a173", shirt:"#2b8a6f", type:"short", badge:null},
-    {k:"secretary",go:"tasks",     hair:"#1b1613", skin:"#e6b48a", shirt:"#3c7a4f", type:"bald",  badge:"stTaskCount"},
-    {k:"money",    go:"money",     hair:"#3a2a1d", skin:"#c98f62", shirt:"#15493c", type:"short", badge:null},
-    {k:"translate",go:"translate", hair:"#5b3a24", skin:"#e9bb95", shirt:"#1d5c6b", type:"long",  badge:null},
-    {k:"contact",  go:"contact",   hair:"#241a12", skin:"#cf9566", shirt:"#8a6a2f", type:"short", badge:null},
-    {k:"staff",    go:"staff",     hair:"#1a1512", skin:"#d9a173", shirt:"#2f6f5e", type:"bun",   badge:"stStaffCount"},
-    {k:"about",    go:"about",     hair:"#33241a", skin:"#e2ae84", shirt:"#5d4a86", type:"short", badge:null}
+    {k:"manager",  go:"manager",   hair:"#241c15", skin:"#e6b48a", shirt:"#1f6b57", type:"short", x:"60%",   y:250,  mgr:true},
+    {k:"reception",go:"requests",  hair:"#33241a", skin:"#dfa878", shirt:"#265f8a", type:"hijab", x:"3%",    y:175},
+    {k:"links",    go:"links",     hair:"#2a1f18", skin:"#eec0a0", shirt:"#7a4a86", type:"long",  x:"3%",    y:355},
+    {k:"staff",    go:"staff",     hair:"#1a1512", skin:"#d9a173", shirt:"#2f6f5e", type:"bun",   x:"3%",    y:535},
+    {k:"secretary",go:"tasks",     hair:"#1b1613", skin:"#e6b48a", shirt:"#3c7a4f", type:"bald",  x:"56.5%", y:500},
+    {k:"passport", go:"passport",  hair:"#151110", skin:"#d9a173", shirt:"#2b8a6f", type:"short", x:"56.5%", y:680},
+    {k:"money",    go:"money",     hair:"#3a2a1d", skin:"#c98f62", shirt:"#15493c", type:"short", x:"3%",    y:880},
+    {k:"translate",go:"translate", hair:"#5b3a24", skin:"#e9bb95", shirt:"#1d5c6b", type:"long",  x:"3%",    y:1060},
+    {k:"contact",  go:"contact",   hair:"#241a12", skin:"#cf9566", shirt:"#8a6a2f", type:"short", x:"56.5%", y:880},
+    {k:"about",    go:"about",     hair:"#33241a", skin:"#e2ae84", shirt:"#5d4a86", type:"short", x:"56.5%", y:1060}
   ];
   function pxSprite(p) {
     var hairH = 4, hairW = 10, sideHair = 0, top = 1;
@@ -1743,7 +1777,7 @@ window.PX_CONFIG.coreBase = new URL('.', location.href).href;</script>
   function renderRoles() {
     var plan = $("pxPlan");
     if (plan) plan.innerHTML = PX_PEOPLE.map(function (p) {
-      return '<button class="pxdesk s-' + p.k + '" data-go="' + p.go + '" type="button">' +
+      return '<button class="pxdesk s-' + p.k + (p.mgr ? " mgrdesk" : "") + '" data-go="' + p.go + '" style="left:' + p.x + ";top:" + p.y + 'px" type="button">' +
         '<span class="pxp">' + pxSprite(p) + '</span>' +
         '<span class="pxtop"><i class="pxmon"></i><i class="pxcup"></i></span>' +
         '<span class="pxtag" id="lbl-' + p.k + '">' + esc(roleTitle(p.k)) + "</span></button>";
@@ -1753,11 +1787,13 @@ window.PX_CONFIG.coreBase = new URL('.', location.href).href;</script>
       return '<button class="pxcard" data-go="' + p.go + '" type="button">' + pxSprite(p) +
         "<b>" + esc(roleTitle(p.k)) + "</b></button>";
     }).join("");
-    var hall = $("hallCrowd");
-    if (hall) hall.innerHTML = [0, 1, 2, 3].map(function (i) {
-      var q = PX_PEOPLE[(i + 2) % PX_PEOPLE.length];
-      return pxSprite({hair: q.hair, skin: q.skin, shirt: q.shirt, type: q.type});
-    }).join("");
+    ["hallCrowd", "hallCrowd2"].forEach(function (id) {
+      var hall = $(id);
+      if (hall) hall.innerHTML = [0, 1, 2, 3].map(function (i) {
+        var q = PX_PEOPLE[(i + 1) % PX_PEOPLE.length];
+        return pxSprite({hair: q.hair, skin: q.skin, shirt: q.shirt, type: q.type});
+      }).join("");
+    });
     renderNums();
     var rl = $("roleList");
     if (rl) rl.innerHTML = Object.keys(ROLE_DEF).filter(function (k) { return k !== "manager"; }).map(function (k) {
